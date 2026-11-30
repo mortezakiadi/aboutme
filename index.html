@@ -212,6 +212,69 @@
   .big .note-title { font-size: 1.9rem; }
   .big .note-body  { font-size: 1.16rem; max-width: 42ch; }
 
+  /* ---------- Page menu ---------- */
+  .menu { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem 1.4rem; padding-top: 1.4rem; font-family: var(--hand); font-weight: 700; font-size: 1.08rem; }
+  .menu a { text-decoration: none; }
+  .menu a:hover { text-decoration: underline wavy; text-underline-offset: 5px; }
+
+  /* ---------- Paper cards for the blog sections ---------- */
+  .blog { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 4vw, 2.5rem); }
+  .blog-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.4rem; margin-bottom: clamp(1.8rem, 4vw, 2.6rem); }
+  .blog-head p { margin: 0; max-width: 62ch; color: var(--ink-soft); }
+  .blog-head a { font-family: var(--hand); font-weight: 700; color: var(--ink); }
+
+  .card {
+    position: relative;
+    background: #fff;
+    padding: 2rem clamp(1.1rem, 3vw, 2rem) 1.5rem;
+    box-shadow: 0 1px 1px rgba(31, 42, 77, .08), 0 18px 28px -20px rgba(31, 42, 77, .5);
+  }
+  /* a strip of masking tape holding each card to the board */
+  .card::before {
+    content: "";
+    position: absolute; top: -11px; left: 50%;
+    width: 7rem; height: 1.45rem;
+    background: rgba(255, 222, 140, .78);
+    transform: translateX(-50%) rotate(-2.5deg);
+    box-shadow: 0 1px 2px rgba(31, 42, 77, .12);
+  }
+  .card h3 { display: block; font-family: var(--hand); font-weight: 700; font-size: 1.4rem; line-height: 1.2; margin: 0 0 1rem; }
+  .card h3::before { content: none; }
+
+  .dd-layout { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 2.5rem 2rem; align-items: start; }
+  .dd-list { list-style: none; margin: 0; padding: 0; columns: 2 18rem; column-gap: 2.4rem; }
+  .dd-list li { break-inside: avoid; border-bottom: 1.5px dashed #E3E8EF; }
+  .dd-list a { display: grid; grid-template-columns: 2.4rem 1fr; gap: .6rem; padding: .7rem 0; text-decoration: none; }
+  .dd-list a:hover .dd-name { text-decoration: underline wavy; text-underline-offset: 4px; }
+  .dd-num { font-family: var(--hand); font-weight: 700; font-size: 1.35rem; line-height: 1.2; color: var(--red); }
+  .dd-name { display: block; font-weight: 600; line-height: 1.3; }
+  .dd-sub { display: block; font-size: .93rem; line-height: 1.4; color: var(--ink-soft); }
+  .notes-list { margin: 0; padding-left: 1.1rem; }
+  .notes-list li { margin-bottom: .6rem; line-height: 1.4; }
+  .notes-list a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .card-note { margin: 1.2rem 0 0; font-size: .93rem; color: var(--ink-soft); }
+
+  .design-groups { columns: 3 19rem; column-gap: 2rem; }
+  .design-groups .card { display: inline-block; width: 100%; break-inside: avoid; margin: 12px 0 2.6rem; }
+  .design-list { list-style: none; margin: 0; padding: 0; }
+  .design-list li { display: grid; grid-template-columns: 2.2rem 1fr; gap: .5rem; padding: .65rem 0; border-bottom: 1.5px dashed #E3E8EF; }
+  .design-list li:last-child { border-bottom: 0; }
+  .d-num { font-family: var(--hand); font-weight: 700; font-size: 1.2rem; line-height: 1.3; color: var(--red); }
+  .d-title { display: block; font-weight: 600; line-height: 1.3; text-decoration: none; }
+  a.d-title:hover { text-decoration: underline wavy; text-underline-offset: 4px; }
+  .d-sub { display: block; font-size: .9rem; line-height: 1.4; color: var(--ink-soft); margin-top: .15rem; }
+  .d-meta { display: block; margin-top: .3rem; font-family: var(--hand); font-weight: 700; font-size: .98rem; line-height: 1.3; }
+  .d-tested { color: #2E7D4F; text-decoration: none; }
+  .d-tested::before { content: "\2713  "; }
+  .d-tested:hover { text-decoration: underline; }
+  .d-contact { display: none; color: var(--red); }
+  /* A design marked data-private keeps its name but no longer links to the blog */
+  li[data-private] .d-title { pointer-events: none; cursor: default; }
+  li[data-private] .d-tested { display: none; }
+  li[data-private] .d-contact { display: inline; }
+  .legend { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: -1rem 0 2.2rem; font-family: var(--hand); font-weight: 700; font-size: 1rem; }
+  .legend .d-tested::before { content: "\2713  "; }
+
   /* ---------- Skills and interests ---------- */
   .know {
     display: grid;
@@ -259,12 +322,14 @@
 
   @media (max-width: 820px) {
     .hero { grid-template-columns: 1fr; }
+    .dd-layout { grid-template-columns: 1fr; }
     .stack { justify-self: start; max-width: 30rem; }
     .know { grid-template-columns: 1fr; }
   }
 
   /* On phones each group becomes a row of notes you swipe through */
   @media (max-width: 640px) {
+    .menu { justify-content: flex-start; }
     .swipe { display: block; }
     .cluster-head { margin-bottom: .4rem; }
     .notes {
@@ -298,6 +363,14 @@
 <body>
 
 <main>
+  <nav class="wrap menu" aria-label="On this page">
+    <a href="#projects">Projects</a>
+    <a href="#deep-dives">Deep dives</a>
+    <a href="#designs">Designs</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
   <header class="wrap hero">
     <div>
       <h1><span>Morteza</span><span>Kiadi</span></h1>
@@ -366,7 +439,7 @@
     </svg>
   </header>
 
-  <section class="wrap wall" aria-labelledby="wall-title">
+  <section class="wrap wall" id="projects" aria-labelledby="wall-title">
     <div class="wall-head">
       <h2 id="wall-title">Things I've worked on</h2>
       <p>Each note opens the project on GitHub.</p>
@@ -529,7 +602,472 @@
     </div>
   </section>
 
-  <section class="wrap know" aria-label="Skills and interests">
+  <section class="wrap blog" id="deep-dives" aria-labelledby="dd-title">
+    <div class="blog-head">
+      <h2 id="dd-title">Kubernetes deep dives</h2>
+      <p>My blog on how Kubernetes and Amazon EKS schedule, isolate and run workloads, from kube-scheduler and gang scheduling down to cgroups, ENIs and EBS. Every post starts with a real scenario, then the diagram that explains it. <a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/">Open the blog</a></p>
+    </div>
+    <div class="dd-layout">
+      <div class="card">
+            <ol class="dd-list">
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-scheduler"><span class="dd-num">01</span><span class="dd-text"><span class="dd-name">Kubernetes Scheduler</span><span class="dd-sub">How kube-scheduler picks a node</span></span></a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-gpu"><span class="dd-num">02</span><span class="dd-text"><span class="dd-name">Kubernetes and GPU</span><span class="dd-sub">How GPUs become schedulable</span></span></a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-multischeduler"><span class="dd-num">03</span><span class="dd-text"><span class="dd-name">Kubernetes Multi-Scheduler</span><span class="dd-sub">When one scheduler isn&#x27;t enough</span></span></a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-batch-realtime"><span class="dd-num">04</span><span class="dd-text"><span class="dd-name">Batch and real-time: sharing a cluster</span><span class="dd-sub">Batch and real-time on one cluster</span></span></a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-cgroups"><span class="dd-num">05</span><span class="dd-text"><span class="dd-name">cgroups</span><span class="dd-sub">From a YAML limit to a kernel quota</span></span></a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-challenges-1"><span class="dd-num">06</span><span class="dd-text"><span class="dd-name">Challenges 1</span><span class="dd-sub">Failure modes: storage, memory and controller loops</span></span></a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-multitenancy"><span class="dd-num">07</span><span class="dd-text"><span class="dd-name">Kubernetes Multi-tenancy</span><span class="dd-sub">Multi-tenancy on Kubernetes: soft vs. hard isolation</span></span></a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-stateful"><span class="dd-num">08</span><span class="dd-text"><span class="dd-name">Kubernetes Stateful workloads</span><span class="dd-sub">Stateful workloads: databases on Kubernetes</span></span></a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-pod-networking"><span class="dd-num">09</span><span class="dd-text"><span class="dd-name">EKS Pod Networking</span><span class="dd-sub">EKS pod networking: VPC CNI to Cilium</span></span></a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-networking"><span class="dd-num">10</span><span class="dd-text"><span class="dd-name">Kubernetes Networking</span><span class="dd-sub">Node networking and the high-performance path</span></span></a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-challenges-2"><span class="dd-num">11</span><span class="dd-text"><span class="dd-name">Challenges 2</span><span class="dd-sub">Troubleshooting networking</span></span></a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-optimization"><span class="dd-num">12</span><span class="dd-text"><span class="dd-name">EKS Optimization</span><span class="dd-sub">Cost optimization on EKS</span></span></a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-security"><span class="dd-num">13</span><span class="dd-text"><span class="dd-name">Kubernetes Security</span><span class="dd-sub">Kubernetes security from build to runtime</span></span></a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-storage-basics"><span class="dd-num">14</span><span class="dd-text"><span class="dd-name">StorageClass, PV and PVC</span><span class="dd-sub">StorageClass, PV and PVC in one analogy</span></span></a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-ai-path"><span class="dd-num">15</span><span class="dd-text"><span class="dd-name">AI hardware and network path</span><span class="dd-sub">Where the time and the money go</span></span></a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-data-path"><span class="dd-num">16</span><span class="dd-text"><span class="dd-name">Training data and model loading</span><span class="dd-sub">Storage and the data path: training data, checkpoints and heavy models</span></span></a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-ai-recipes"><span class="dd-num">17</span><span class="dd-text"><span class="dd-name">Fine-tuning and worked examples</span><span class="dd-sub">Fine-tuning on Kubernetes, worked examples and the symptom-to-rung cheat sheet</span></span></a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-data-platforms"><span class="dd-num">18</span><span class="dd-text"><span class="dd-name">Data and pipeline platforms</span><span class="dd-sub">Data and pipeline platforms on Kubernetes</span></span></a></li>
+            </ol>
+      </div>
+      <div class="card">
+        <h3>Notes on LLMs in production</h3>
+            <ul class="notes-list">
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#post-serving">Serving LLMs on Kubernetes</a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#post-model-data">Getting model weights into pods</a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#post-production">Running LLMs in production</a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#post-observability">Observing LLMs</a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#post-customizing">Customizing models: prompts, RAG, LoRA and training jobs</a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#post-ai-apps">RAG and agents on Kubernetes</a></li>
+              <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#post-agents-prod">Running agents in production</a></li>
+            </ul>
+        <p class="card-note">Shorter research notes that sit next to the deep dives.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap blog" id="designs" aria-labelledby="designs-title">
+    <div class="blog-head">
+      <h2 id="designs-title">Platform designs</h2>
+      <p>Complete platform designs, one use case at a time: requirements, threat model, architecture, configuration and the trade-offs behind each choice.</p>
+    </div>
+    <p class="legend"><span class="d-tested">Built and tested on AWS, with the full implementation in the blog's appendix</span></p>
+    <!--
+      To make a design private, add data-private to its <li>, for example:
+        <li id="design-sandboxing" data-private>
+      Its name stays on the page, but it stops linking to the blog and shows
+      "Contact me for more information" instead.
+    -->
+    <div class="design-groups">
+        <div class="card design-group">
+          <h3 class="group-name">Agents and sandboxes</h3>
+          <ul class="design-list">
+            <li id="design-sandboxing"><span class="d-num">01</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-sandboxing">Sandboxing and secure execution</a>
+                <span class="d-sub">Sandboxing and secure execution for agents and untrusted code</span>
+                <span class="d-meta">
+                  <a class="d-tested" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#appendix-design-01-eks">Built and tested on Amazon EKS</a>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-agent-state"><span class="d-num">04</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-agent-state">Long-running agent state</a>
+                <span class="d-sub">State management for long-running agents</span>
+                <span class="d-meta">
+                  <a class="d-tested" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#appendix-design-04-eks">Built and tested on Amazon EKS</a>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-sandbox-worlds"><span class="d-num">30</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-sandbox-worlds">Sandboxed multi-agent worlds</a>
+                <span class="d-sub">Scalable sandboxed worlds for realistic multi-agent, multi-node, multi-user tasks</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-agent-inspection"><span class="d-num">34</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-agent-inspection">Agent-assisted behavior inspection</a>
+                <span class="d-sub">Agent-assisted workflows for inspecting model behavior</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-ai-for-ml-rnd"><span class="d-num">35</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-ai-for-ml-rnd">AI that automates ML R&amp;D</a>
+                <span class="d-sub">Autonomous agents that speed up AI research and engineering</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-coding-agents"><span class="d-num">37</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-coding-agents">Infrastructure for coding agents</a>
+                <span class="d-sub">Infrastructure for coding agents: identity, task environments, verification and a company knowledge base</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="card design-group">
+          <h3 class="group-name">Platform and networking</h3>
+          <ul class="design-list">
+            <li id="design-multicluster"><span class="d-num">02</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-multicluster">Multi-cluster CPU and GPU platform</a>
+                <span class="d-sub">Operating CPU and GPU clusters as one compute platform</span>
+                <span class="d-meta">
+                  <a class="d-tested" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#appendix-design-02-eks">Built and tested on Amazon EKS</a>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-networking"><span class="d-num">05</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-networking">Networking across clouds and clusters</a>
+                <span class="d-sub">The networking layer across clouds, clusters and hosts</span>
+                <span class="d-meta">
+                  <a class="d-tested" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#appendix-design-05-eks">Built and tested on AWS (EKS, Cloud WAN, VPC Lattice)</a>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-multicloud-fleet"><span class="d-num">18</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-multicloud-fleet">Multi-cloud GPU fleet</a>
+                <span class="d-sub">A multi-cloud GPU fleet that researchers don&#x27;t have to think about</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-tenant-platform"><span class="d-num">27</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-tenant-platform">Multi-tenant platform services</a>
+                <span class="d-sub">A multi-tenant platform between engineers and the outside world</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="card design-group">
+          <h3 class="group-name">Training and post-training</h3>
+          <ul class="design-list">
+            <li id="design-training-inference"><span class="d-num">03</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-training-inference">Training and inference infrastructure</a>
+                <span class="d-meta">
+                  <a class="d-tested" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#appendix-design-03-eks">Built and tested on Amazon EKS</a>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-post-training"><span class="d-num">06</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-post-training">Post-training recipes</a>
+                <span class="d-sub">A platform for post-training recipes (SFT, RL and distillation)</span>
+                <span class="d-meta">
+                  <a class="d-tested" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#appendix-design-06-eks">Built and tested on Amazon EKS</a>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-scaling-rl"><span class="d-num">07</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-scaling-rl">Scaling RL</a>
+                <span class="d-sub">Scaling RL beyond the small-run regime</span>
+                <span class="d-meta">
+                  <a class="d-tested" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#appendix-design-07-eks">Built and tested on AWS (EKS, vLLM, asynchronous GRPO)</a>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-long-horizon"><span class="d-num">08</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-long-horizon">Long-horizon reasoning</a>
+                <span class="d-sub">Training for long-horizon reasoning</span>
+                <span class="d-meta">
+                  <a class="d-tested" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#appendix-design-08-eks">Built and tested on Amazon EKS</a>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-off-policy"><span class="d-num">09</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-off-policy">Off-policy and async training</a>
+                <span class="d-sub">Off-policy and asynchronous training</span>
+                <span class="d-meta">
+                  <a class="d-tested" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#appendix-design-09-eks">Built and tested on AWS (EKS, vLLM, off-policy GRPO)</a>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-multi-task"><span class="d-num">11</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-multi-task">Multi-task post-training</a>
+                <span class="d-sub">Multi-task post-training across task families</span>
+                <span class="d-meta">
+                  <a class="d-tested" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#appendix-design-11-eks">Built and tested on AWS (EKS, vLLM, multi-task GRPO)</a>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-experiment-analysis"><span class="d-num">12</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-experiment-analysis">Experiment analysis and debugging</a>
+                <span class="d-sub">Experiment analysis and debugging for post-training</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-end-to-end"><span class="d-num">13</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-end-to-end">End-to-end execution</a>
+                <span class="d-sub">End-to-end execution, from idea to production-scale runs</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-reliable-rl-infra"><span class="d-num">14</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-reliable-rl-infra">Reliable RL infrastructure</a>
+                <span class="d-sub">Reliable infrastructure for large-scale RL training</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-distributed-training"><span class="d-num">20</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-distributed-training">Distributed training, fast checkpoints</a>
+                <span class="d-sub">Distributed training on PyTorch, Ray and Megatron with fast checkpointing and model loading</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="card design-group">
+          <h3 class="group-name">Data, rewards and feedback</h3>
+          <ul class="design-list">
+            <li id="design-verification"><span class="d-num">10</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-verification">Verification and reward quality</a>
+                <span class="d-meta">
+                  <a class="d-tested" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#appendix-design-10-eks">Built and tested on Amazon EKS</a>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-feedback-loop"><span class="d-num">16</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-feedback-loop">Human feedback pipelines</a>
+                <span class="d-sub">Data collection and feedback pipelines: from human signal to reward models to training</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-lh-data-pipelines"><span class="d-num">28</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-lh-data-pipelines">Long-horizon RL data pipelines</a>
+                <span class="d-sub">Automated data collection pipelines for long-horizon RL tasks</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-reward-hacking"><span class="d-num">29</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-reward-hacking">Defending against reward hacking</a>
+                <span class="d-sub">Systems that identify and prevent reward hacking</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="card design-group">
+          <h3 class="group-name">Evaluation</h3>
+          <ul class="design-list">
+            <li id="design-eval-infra"><span class="d-num">15</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-eval-infra">Evaluation and benchmarking infrastructure</a>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-env-influence"><span class="d-num">31</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-env-influence">Environment influence on behavior</a>
+                <span class="d-sub">Estimating how training environments shape production model behavior</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-realistic-evals"><span class="d-num">32</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-realistic-evals">Realistic capability evaluation</a>
+                <span class="d-sub">Evaluation frameworks that measure capabilities along realistic axes</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-continuous-evals"><span class="d-num">33</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-continuous-evals">Continuous evals and regression detection</a>
+                <span class="d-sub">Continuous eval pipelines and fast regression detection</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="card design-group">
+          <h3 class="group-name">Serving and inference</h3>
+          <ul class="design-list">
+            <li id="design-llm-serving"><span class="d-num">21</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-llm-serving">High-throughput LLM serving</a>
+                <span class="d-sub">Deploying and tuning high-throughput LLM serving</span>
+                <span class="d-meta">
+                  <a class="d-tested" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#appendix-design-21-eks">Built and tested on AWS (EKS, vLLM, four T4 GPUs)</a>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-serving-benchmarks"><span class="d-num">22</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-serving-benchmarks">Serving benchmarks and baselines</a>
+                <span class="d-sub">Benchmarking and traffic replay for LLM serving, with per-config baselines</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-inference-cloud-parity"><span class="d-num">39</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-inference-cloud-parity">Inference on cloud platforms in lockstep</a>
+                <span class="d-sub">Shipping inference to cloud platforms in lockstep: new architectures, feature parity, drift, CI/CD with shadow traffic, and validation on a shared accelerator pool (on AWS)</span>
+                <span class="d-meta">
+                  <a class="d-tested" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#appendix-design-39-eks">Built and tested on AWS (EKS, one serving release on two platforms)</a>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-engine-comparison"><span class="d-num">40</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-engine-comparison">Comparing inference engines</a>
+                <span class="d-sub">Running and comparing multiple inference engines fairly</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="card design-group">
+          <h3 class="group-name">GPU scheduling, reliability and cost</h3>
+          <ul class="design-list">
+            <li id="design-gpu-scheduling"><span class="d-num">17</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-gpu-scheduling">Scheduling that keeps accelerators busy</a>
+                <span class="d-meta">
+                  <a class="d-tested" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#appendix-design-17-eks">Built and tested on Amazon EKS</a>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-scheduling-impact"><span class="d-num">19</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-scheduling-impact">Proving utilization gains</a>
+                <span class="d-sub">Building a scheduling layer that measurably raises accelerator utilization</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-health-remediation"><span class="d-num">23</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-health-remediation">Health checks and remediation</a>
+                <span class="d-sub">Health checks across layers and automated remediation that survives fault storms</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-gpu-observability"><span class="d-num">24</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-gpu-observability">GPU observability: rules and alerts</a>
+                <span class="d-sub">Instrumenting fleet utilization with DCGM, Prometheus and Grafana</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-cost-capacity"><span class="d-num">25</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-cost-capacity">Cost attribution and capacity</a>
+                <span class="d-sub">A warehouse for utilization and spend: attribution to teams and workloads, and capacity planning</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-cost-programs"><span class="d-num">26</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-cost-programs">Cost programs with measured savings</a>
+                <span class="d-sub">Autoscaling, rightsizing and idle-capacity recovery with measurable cost results</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-cross-stack"><span class="d-num">36</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-cross-stack">Cross-stack optimization</a>
+                <span class="d-sub">Closing loops across the stack: finding the highest-leverage improvements and optimizing across layers</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-efficiency-programs"><span class="d-num">38</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-efficiency-programs">Efficiency programs and per-config baselines</a>
+                <span class="d-sub">Efficiency programs: per-config baselines, stranding, unused capacity and job-level utilization across training, inference and eval</span>
+                <span class="d-meta">
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+    </div>
+  </section>
+
+  <section class="wrap know" id="skills" aria-label="Skills and interests">
     <div>
       <h2>What I work with</h2>
       <dl class="skills">
@@ -572,7 +1110,7 @@
     </div>
   </section>
 
-  <footer class="wrap">
+  <footer class="wrap" id="contact">
     <div class="foot">
       <div>
         <h2>Let's talk</h2>
@@ -588,5 +1126,11 @@
   </footer>
 </main>
 
+<script>
+  // Private designs: take their links out of the tab order and away from screen readers.
+  document.querySelectorAll("li[data-private] a.d-title, li[data-private] a.d-tested").forEach(function (a) {
+    a.removeAttribute("href");
+  });
+</script>
 </body>
 </html>
