@@ -277,6 +277,19 @@
   .d-tested::before { content: "\2713  "; }
   .d-tested:hover { text-decoration: underline; }
   .d-contact { display: none; color: var(--red); }
+  /* A design with a link is public on the blog: it gets a blue marker highlight and a "Read it on the blog" tag */
+  .design-list li:has(> .d-body > a.d-title) {
+    background: linear-gradient(100deg, rgba(166,220,247,.55), rgba(166,220,247,.25));
+    border-radius: 10px 4px 12px 5px; border-bottom-color: transparent;
+    padding-left: .55rem; padding-right: .55rem; margin: .35rem -.55rem;
+  }
+  .design-list li:has(> .d-body > a.d-title) .d-title { color: #135C8A; }
+  .design-list li:has(> .d-body > a.d-title) .d-title::after {
+    content: "Read it on the blog \2192"; display: block; width: fit-content; margin-top: .2rem;
+    font-family: var(--hand); font-weight: 700; font-size: .95rem; color: #135C8A;
+  }
+  .legend .d-public { color: #135C8A; padding: 0 .45rem; border-radius: 6px;
+    background: linear-gradient(100deg, rgba(166,220,247,.75), rgba(166,220,247,.35)); }
   /* A design marked data-private keeps its name but no longer links to the blog */
   li[data-private] .d-title { pointer-events: none; cursor: default; }
   li[data-private] .d-tested { display: none; }
@@ -412,9 +425,9 @@
       <div class="actions">
         <a class="btn btn--solid" href="https://github.com/mortezakiadi">Open my GitHub</a>
         <a class="btn" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/">Read my Kubernetes blog</a>
+        <a class="btn" href="mailto:morteza.kiadi@gmail.com">Email me</a>
         <!-- Add more when ready, for example:
         <a class="btn" href="https://www.linkedin.com/in/YOUR-NAME/">LinkedIn</a>
-        <a class="btn" href="mailto:you@example.com">Email me</a>
         -->
       </div>
     </div>
@@ -818,7 +831,7 @@
       <h2 id="designs-title">Platform designs</h2>
       <p>Complete platform designs, one use case at a time: requirements, threat model, architecture, configuration and the trade-offs behind each choice.</p>
     </div>
-    <p class="legend"><span class="d-tested">Built and tested on AWS</span></p>
+    <p class="legend"><span class="d-public">Highlighted in blue: public, read it on the blog</span><span class="d-tested">Built and tested on AWS</span></p>
     <!--
       To make a design private, add data-private to its <li>, for example:
         <li id="design-sandboxing" data-private>
@@ -1296,7 +1309,7 @@
     <div class="foot">
       <div>
         <h2>Let's talk</h2>
-        <p>I'm always happy to compare notes on AI agents, LLM infrastructure or Kubernetes. The quickest way to reach me is through GitHub.</p>
+        <p>I'm always happy to compare notes on AI agents, LLM infrastructure or Kubernetes. The quickest way to reach me is by email at <a href="mailto:morteza.kiadi@gmail.com">morteza.kiadi@gmail.com</a>.</p>
       </div>
       <a class="note" href="https://github.com/mortezakiadi">
         <span class="note-title">Everything else</span>
