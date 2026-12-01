@@ -570,6 +570,22 @@
       </div>
       <ul class="notes">
         <li>
+          <a class="note" style="--r:-1.8deg" href="https://mortezakiadi.github.io/Research/">
+            <span class="note-title">Frontier AI research foundations</span>
+            <span class="note-body">How frontier labs train and serve LLMs: memory, precision, optimizers, scaling laws, attention, the KV cache, tokenization and MoE, with the numbers worked out.</span>
+            <span class="note-tags">Guide series, 20 parts, 174 original diagrams</span>
+            <span class="note-cta">Read the guides</span>
+          </a>
+        </li>
+        <li>
+          <a class="note" style="--r:1.2deg" href="https://mortezakiadi.github.io/Fine-Tuning/">
+            <span class="note-title">Fine-tuning LLMs on one GPU</span>
+            <span class="note-body">My notes on Daniel Voigt Godoy's hands-on guide, and the Phi-3 Mini adapter I trained while reading it.</span>
+            <span class="note-tags">Book notes, PyTorch, Hugging Face</span>
+            <span class="note-cta">Read the notes</span>
+          </a>
+        </li>
+        <li>
           <a class="note" style="--r:2.5deg" href="https://github.com/mortezakiadi/Alignment_Framework">
             <span class="note-title">Alignment framework</span>
             <span class="note-body">A one-page roadmap of a sample framework for aligning LLMs.</span>
@@ -588,27 +604,27 @@
       </div>
       <ul class="notes">
         <li>
-          <a class="note" style="--r:1.8deg" href="https://github.com/mortezakiadi/MLOPs-Maturity">
+          <a class="note" style="--r:1.8deg" href="https://mortezakiadi.github.io/MLOPs-Maturity/">
             <span class="note-title">MLOps maturity</span>
-            <span class="note-body">The four phases of MLOps on SageMaker, from initial to scalable, one diagram each.</span>
-            <span class="note-tags">Amazon SageMaker, diagrams</span>
-            <span class="note-cta">See the repo</span>
+            <span class="note-body">The four phases of MLOps on SageMaker, one diagram each, and a self-assessment that scores 28 practices.</span>
+            <span class="note-tags">Amazon SageMaker, diagrams, self-assessment</span>
+            <span class="note-cta">Open the site</span>
           </a>
         </li>
         <li>
-          <a class="note" style="--r:-2.2deg" href="https://github.com/mortezakiadi/SageMaker-Deployment-Patterns">
+          <a class="note" style="--r:-2.2deg" href="https://mortezakiadi.github.io/SageMaker-Deployment-Patterns/">
             <span class="note-title">SageMaker deployment patterns</span>
-            <span class="note-body">Hosting patterns for testing and updating models in production.</span>
-            <span class="note-tags">Amazon SageMaker, diagram</span>
-            <span class="note-cta">See the repo</span>
+            <span class="note-body">A/B and shadow tests, canary, linear and rolling updates with auto-rollback, as Python functions and a CLI with a dry-run mode.</span>
+            <span class="note-tags">Amazon SageMaker, Python, CLI</span>
+            <span class="note-cta">Open the site</span>
           </a>
         </li>
         <li>
-          <a class="note" style="--r:.8deg" href="https://github.com/mortezakiadi/secured-data-science-env">
+          <a class="note" style="--r:.8deg" href="https://mortezakiadi.github.io/secured-data-science-env/">
             <span class="note-title">Secured data science environment</span>
-            <span class="note-body">An architecture for a locked-down data science workspace on AWS.</span>
-            <span class="note-tags">AWS, security, diagram</span>
-            <span class="note-cta">See the repo</span>
+            <span class="note-body">SageMaker Studio with no direct internet, firewall-inspected egress, private VPC endpoints and an S3 data perimeter.</span>
+            <span class="note-tags">SageMaker Studio, AWS Network Firewall, security</span>
+            <span class="note-cta">Open the site</span>
           </a>
         </li>
       </ul>
@@ -730,6 +746,7 @@
                 <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-sandbox-worlds">Sandboxed multi-agent worlds</a>
                 <span class="d-sub">Scalable sandboxed worlds for realistic multi-agent, multi-node, multi-user tasks</span>
                 <span class="d-meta">
+                  <a class="d-tested" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#appendix-design-30-eks">Built and tested on Amazon EKS</a>
                   <a class="d-contact" href="#contact">Contact me for more information</a>
                 </span>
               </div>
@@ -748,6 +765,7 @@
                 <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-ai-for-ml-rnd">AI that automates ML R&amp;D</a>
                 <span class="d-sub">Autonomous agents that speed up AI research and engineering</span>
                 <span class="d-meta">
+                  <a class="d-tested" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#appendix-design-35-eks">Built and tested on Amazon EKS</a>
                   <a class="d-contact" href="#contact">Contact me for more information</a>
                 </span>
               </div>
@@ -1024,6 +1042,7 @@
                 <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-engine-comparison">Comparing inference engines</a>
                 <span class="d-sub">Running and comparing multiple inference engines fairly</span>
                 <span class="d-meta">
+                  <a class="d-tested" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#appendix-design-40-eks">Built and tested on AWS (EKS, vLLM, SGLang and TensorRT-LLM)</a>
                   <a class="d-contact" href="#contact">Contact me for more information</a>
                 </span>
               </div>
@@ -1120,7 +1139,7 @@
         </div>
         <div>
           <dt>LLMs</dt>
-          <dd>Amazon Bedrock, LangChain, vLLM serving, evaluation, RL post-training (GRPO)</dd>
+          <dd>Amazon Bedrock, LangChain, vLLM serving, evaluation, LoRA fine-tuning, RL post-training (GRPO)</dd>
         </div>
         <div>
           <dt>Kubernetes</dt>
