@@ -132,7 +132,7 @@
   .wall-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.4rem; margin-bottom: clamp(1.8rem, 4vw, 3rem); }
   .wall-head p { margin: 0; color: var(--ink-soft); }
 
-  .cluster { margin-bottom: clamp(2.75rem, 6vw, 4.25rem); }
+  .cluster { scroll-margin-top: 1.5rem; margin-bottom: clamp(2.75rem, 6vw, 4.25rem); }
   .cluster--yellow { --c: var(--yellow); }
   .cluster--blue   { --c: var(--blue); }
   .cluster--green  { --c: var(--green); }
@@ -365,7 +365,11 @@
 
 <main>
   <nav class="wrap menu" aria-label="On this page">
-    <a href="#projects">Projects</a>
+    <a href="#agents">AI agents</a>
+    <a href="#deep-learning">Deep learning</a>
+    <a href="#llms">LLMs</a>
+    <a href="#aws">AWS</a>
+    <a href="#kubernetes">Kubernetes</a>
     <a href="#deep-dives">Deep dives</a>
     <a href="#designs">Designs</a>
     <a href="#skills">Skills</a>
@@ -447,7 +451,7 @@
     </div>
 
     <!-- AI: agents -->
-    <div class="cluster cluster--yellow">
+    <div class="cluster cluster--yellow" id="agents">
       <div class="cluster-head">
         <h3>AI agents</h3>
         <p class="swipe">Swipe for more</p>
@@ -489,7 +493,7 @@
     </div>
 
     <!-- AI: deep learning -->
-    <div class="cluster cluster--pink">
+    <div class="cluster cluster--pink" id="deep-learning">
       <div class="cluster-head">
         <h3>Deep learning and transformer architecture</h3>
         <p class="swipe">Swipe for more</p>
@@ -563,7 +567,7 @@
     </div>
 
     <!-- LLMs -->
-    <div class="cluster cluster--orange">
+    <div class="cluster cluster--orange" id="llms">
       <div class="cluster-head">
         <h3>Large language models</h3>
         <p class="swipe">Swipe for more</p>
@@ -597,7 +601,7 @@
     </div>
 
     <!-- AWS -->
-    <div class="cluster cluster--green">
+    <div class="cluster cluster--green" id="aws">
       <div class="cluster-head">
         <h3>Machine learning on AWS</h3>
         <p class="swipe">Swipe for more</p>
@@ -631,7 +635,7 @@
     </div>
 
     <!-- Kubernetes: sits right above the deep dives and designs -->
-    <div class="cluster cluster--blue">
+    <div class="cluster cluster--blue" id="kubernetes">
       <div class="cluster-head">
         <h3>Kubernetes and GPUs</h3>
         <p class="aside">
