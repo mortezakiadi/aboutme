@@ -114,6 +114,7 @@
   .f-green  { fill: var(--green); }
   .f-blue   { fill: var(--blue); }
   .f-orange { fill: var(--orange); }
+  .f-pink   { fill: var(--pink); }
 
   /* The one orchestrated moment: the stack is drawn from the GPUs up */
   @media (prefers-reduced-motion: no-preference) {
@@ -383,6 +384,7 @@
     <a href="https://mortezakiadi.github.io/Research/">Research</a>
     <a href="https://mortezakiadi.github.io/Fine-Tuning/">Fine-tuning</a>
     <a href="#agents">AI agents</a>
+    <a href="#data">Data</a>
     <a href="#deep-learning">Deep learning</a>
     <a href="#llms">LLMs</a>
     <a href="#aws">AWS</a>
@@ -414,15 +416,18 @@
       </div>
     </div>
 
-    <svg class="stack" viewBox="0 0 490 418" role="group" aria-labelledby="stack-title stack-desc">
+    <svg class="stack" viewBox="0 0 490 484" role="group" aria-labelledby="stack-title stack-desc">
       <title id="stack-title">The stack I work across</title>
-      <desc id="stack-desc">A hand-drawn diagram of six layers. From top to bottom: AI agents, LLMs, training and serving, MLOps, Kubernetes and GPUs. Each layer links to its projects on this page. A red bracket beside them says: I work across all of it.</desc>
+      <desc id="stack-desc">A hand-drawn diagram of seven layers. From top to bottom: AI agents, data, LLMs, training and serving, MLOps, Kubernetes and GPUs. Each layer links to its projects on this page. A red bracket beside them says: I work across all of it.</desc>
       <defs>
         <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/>
           <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
         </filter>
       </defs>
+
+      <!-- Everything below the data layer moves down one layer -->
+      <g transform="translate(0 66)">
 
       <!-- GPUs (drawn first) -->
       <a class="layer" href="#designs-gpu" aria-label="GPUs: GPU scheduling, reliability and cost designs">
@@ -472,6 +477,16 @@
         <text class="s pop" style="--d:.75s" x="58" y="133">transformers, attention, LoRA, DPO</text>
       </a>
 
+      </g>
+
+      <!-- Data -->
+      <a class="layer" href="#data" aria-label="Data: data tools for agents">
+        <rect class="pop f-pink" style="--d:.88s" x="47" y="92" width="288" height="54"/>
+        <path class="draw" pathLength="1" style="--d:.52s" d="M40 86 L331 88 L332 142 L39 143 Z"/>
+        <text class="t pop" style="--d:.84s" x="58" y="112">Data</text>
+        <text class="s pop" style="--d:.84s" x="58" y="133">DuckDB, AWS Context, context graphs</text>
+      </a>
+
       <!-- AI agents (drawn last, on top) -->
       <a class="layer" href="#agents" aria-label="AI agents: agent projects">
         <rect class="pop f-yellow" style="--d:.95s" x="47" y="26" width="288" height="54"/>
@@ -481,10 +496,10 @@
       </a>
 
       <!-- Bracket and note -->
-      <path class="draw brace" pathLength="1" style="--d:1.1s" d="M350 22 C 363 24, 363 42, 363 108 C 363 183, 363 203, 379 213 C 363 223, 363 243, 363 318 C 363 384, 363 402, 350 404"/>
-      <text class="note-text pop" style="--d:1.5s" x="392" y="199">I work</text>
-      <text class="note-text pop" style="--d:1.5s" x="392" y="223">across</text>
-      <text class="note-text pop" style="--d:1.5s" x="392" y="247">all of it</text>
+      <path class="draw brace" pathLength="1" style="--d:1.1s" d="M350 22 C 363 24, 363 42, 363 130 C 363 216, 363 236, 379 246 C 363 256, 363 276, 363 362 C 363 450, 363 468, 350 470"/>
+      <text class="note-text pop" style="--d:1.5s" x="392" y="232">I work</text>
+      <text class="note-text pop" style="--d:1.5s" x="392" y="256">across</text>
+      <text class="note-text pop" style="--d:1.5s" x="392" y="280">all of it</text>
     </svg>
   </header>
 
@@ -531,6 +546,32 @@
             <span class="note-body">A live demo: build a Claude agent loop in about 20 lines of Python, break it, fix it, then publish its tools as an MCP server.</span>
             <span class="note-tags">Python, Claude tool use, MCP, demo</span>
             <span class="note-cta">Read the guide</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Data for agents -->
+    <div class="cluster cluster--pink" id="data">
+      <div class="cluster-head">
+        <h3>Data for agents</h3>
+        <p class="swipe">Swipe for more</p>
+      </div>
+      <ul class="notes">
+        <li>
+          <a class="note" style="--r:1.4deg" href="https://mortezakiadi.github.io/Data-and-Agents/">
+            <span class="note-title">Why agents pick DuckDB</span>
+            <span class="note-body">A real agent run that answers a business question across CSV, Parquet and JSON files, with no setup.</span>
+            <span class="note-tags">DuckDB 2.0, SQL, Python, landing page</span>
+            <span class="note-cta">Open the page</span>
+          </a>
+        </li>
+        <li>
+          <a class="note" style="--r:-1.8deg" href="https://mortezakiadi.github.io/Data-and-Agents/aws-context.html">
+            <span class="note-title">How AWS Context helps agents</span>
+            <span class="note-body">How a shared context graph gives agents your business terms, metrics and rules, with permissions and citations.</span>
+            <span class="note-tags">AWS Context, MCP, context graphs, landing page</span>
+            <span class="note-cta">Open the page</span>
           </a>
         </li>
       </ul>
