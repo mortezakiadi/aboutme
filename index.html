@@ -137,6 +137,7 @@
   .cluster--blue   { --c: var(--blue); }
   .cluster--green  { --c: var(--green); }
   .cluster--pink   { --c: var(--pink); }
+  .cluster--orange { --c: var(--orange); }
 
   .cluster-head { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.2rem; margin-bottom: 1.5rem; }
   h3 {
@@ -442,13 +443,13 @@
   <section class="wrap wall" id="projects" aria-labelledby="wall-title">
     <div class="wall-head">
       <h2 id="wall-title">Things I've worked on</h2>
-      <p>Each note opens the project on GitHub.</p>
+      <p>Each note opens the project.</p>
     </div>
 
-    <!-- Group 1 -->
+    <!-- AI: agents -->
     <div class="cluster cluster--yellow">
       <div class="cluster-head">
-        <h3>AI agents and LLMs</h3>
+        <h3>AI agents</h3>
         <p class="swipe">Swipe for more</p>
       </div>
       <ul class="notes">
@@ -468,6 +469,58 @@
             <span class="note-cta">See the repo</span>
           </a>
         </li>
+      </ul>
+    </div>
+
+    <!-- AI: deep learning -->
+    <div class="cluster cluster--pink">
+      <div class="cluster-head">
+        <h3>Deep learning, drawn out</h3>
+        <p class="swipe">Swipe for more</p>
+      </div>
+      <ul class="notes">
+        <li>
+          <a class="note" style="--r:-1.6deg" href="https://github.com/mortezakiadi/attention">
+            <span class="note-title">Attention</span>
+            <span class="note-body">The attention mechanism, explained in one diagram.</span>
+            <span class="note-tags">Diagram</span>
+            <span class="note-cta">See the repo</span>
+          </a>
+        </li>
+        <li>
+          <a class="note" style="--r:2deg" href="https://github.com/mortezakiadi/Siamese-Network">
+            <span class="note-title">Siamese networks</span>
+            <span class="note-body">How twin networks learn to tell whether two inputs are alike.</span>
+            <span class="note-tags">Diagram</span>
+            <span class="note-cta">See the repo</span>
+          </a>
+        </li>
+        <li>
+          <a class="note" style="--r:-.6deg" href="https://github.com/mortezakiadi/zero-shot-classification">
+            <span class="note-title">Zero-shot classification</span>
+            <span class="note-body">Sorting text into labels the model was never trained on.</span>
+            <span class="note-tags">Diagram</span>
+            <span class="note-cta">See the repo</span>
+          </a>
+        </li>
+        <li>
+          <a class="note" style="--r:1.3deg" href="https://github.com/mortezakiadi/encoder-customization">
+            <span class="note-title">Encoder customization</span>
+            <span class="note-body">A decision map for when and how to customize an encoder model.</span>
+            <span class="note-tags">Diagram</span>
+            <span class="note-cta">See the repo</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- LLMs -->
+    <div class="cluster cluster--orange">
+      <div class="cluster-head">
+        <h3>Large language models</h3>
+        <p class="swipe">Swipe for more</p>
+      </div>
+      <ul class="notes">
         <li>
           <a class="note" style="--r:-1deg" href="https://github.com/mortezakiadi/LLM-as-Judge">
             <span class="note-title">LLM-as-Judge</span>
@@ -487,37 +540,7 @@
       </ul>
     </div>
 
-    <!-- Group 2 -->
-    <div class="cluster cluster--blue">
-      <div class="cluster-head">
-        <h3>Kubernetes and GPUs</h3>
-        <p class="aside">
-          <svg viewBox="0 0 42 30" aria-hidden="true"><path d="M38 4 C 26 4, 12 8, 8 24 M3 18 L8 25 L14 19"/></svg>
-          both built and tested on real Amazon EKS clusters
-        </p>
-        <p class="swipe">Swipe for more</p>
-      </div>
-      <ul class="notes">
-        <li class="big">
-          <a class="note" style="--r:-1.2deg" href="https://github.com/mortezakiadi/kube-sched-advisor">
-            <span class="note-title">kube-sched-advisor</span>
-            <span class="note-body">Describe a GPU workload in plain English. It reads your live cluster, simulates the scheduler, and writes the manifests with a report that explains each choice. Proposed to Kubernetes SIG Scheduling.</span>
-            <span class="note-tags">Python, Claude tool use, Kueue, Volcano, Amazon EKS</span>
-            <span class="note-cta">See the repo</span>
-          </a>
-        </li>
-        <li class="big">
-          <a class="note" style="--r:1deg" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/">
-            <span class="note-title">Kubernetes deep dives</span>
-            <span class="note-body">My blog on how Kubernetes and EKS schedule, isolate and run AI workloads: 18 deep dives and 40 platform designs, each starting from a real scenario and the diagram that explains it.</span>
-            <span class="note-tags">Blog, Amazon EKS, vLLM, GRPO, GPU scheduling</span>
-            <span class="note-cta">Read the blog</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-
-    <!-- Group 3 -->
+    <!-- AWS -->
     <div class="cluster cluster--green">
       <div class="cluster-head">
         <h3>Machine learning on AWS</h3>
@@ -559,43 +582,31 @@
       </ul>
     </div>
 
-    <!-- Group 4 -->
-    <div class="cluster cluster--pink">
+    <!-- Kubernetes: sits right above the deep dives and designs -->
+    <div class="cluster cluster--blue">
       <div class="cluster-head">
-        <h3>Deep learning, drawn out</h3>
+        <h3>Kubernetes and GPUs</h3>
+        <p class="aside">
+          <svg viewBox="0 0 42 30" aria-hidden="true"><path d="M38 4 C 26 4, 12 8, 8 24 M3 18 L8 25 L14 19"/></svg>
+          both built and tested on real Amazon EKS clusters
+        </p>
         <p class="swipe">Swipe for more</p>
       </div>
       <ul class="notes">
-        <li>
-          <a class="note" style="--r:-1.6deg" href="https://github.com/mortezakiadi/attention">
-            <span class="note-title">Attention</span>
-            <span class="note-body">The attention mechanism, explained in one diagram.</span>
-            <span class="note-tags">Diagram</span>
+        <li class="big">
+          <a class="note" style="--r:-1.2deg" href="https://github.com/mortezakiadi/kube-sched-advisor">
+            <span class="note-title">kube-sched-advisor</span>
+            <span class="note-body">Describe a GPU workload in plain English. It reads your live cluster, simulates the scheduler, and writes the manifests with a report that explains each choice. Proposed to Kubernetes SIG Scheduling.</span>
+            <span class="note-tags">Python, Claude tool use, Kueue, Volcano, Amazon EKS</span>
             <span class="note-cta">See the repo</span>
           </a>
         </li>
-        <li>
-          <a class="note" style="--r:2deg" href="https://github.com/mortezakiadi/Siamese-Network">
-            <span class="note-title">Siamese networks</span>
-            <span class="note-body">How twin networks learn to tell whether two inputs are alike.</span>
-            <span class="note-tags">Diagram</span>
-            <span class="note-cta">See the repo</span>
-          </a>
-        </li>
-        <li>
-          <a class="note" style="--r:-.6deg" href="https://github.com/mortezakiadi/zero-shot-classification">
-            <span class="note-title">Zero-shot classification</span>
-            <span class="note-body">Sorting text into labels the model was never trained on.</span>
-            <span class="note-tags">Diagram</span>
-            <span class="note-cta">See the repo</span>
-          </a>
-        </li>
-        <li>
-          <a class="note" style="--r:1.3deg" href="https://github.com/mortezakiadi/encoder-customization">
-            <span class="note-title">Encoder customization</span>
-            <span class="note-body">A decision map for when and how to customize an encoder model.</span>
-            <span class="note-tags">Diagram</span>
-            <span class="note-cta">See the repo</span>
+        <li class="big">
+          <a class="note" style="--r:1deg" href="#deep-dives">
+            <span class="note-title">Kubernetes deep dives</span>
+            <span class="note-body">My blog on how Kubernetes and EKS schedule, isolate and run AI workloads: 18 deep dives and 40 platform designs, each starting from a real scenario and the diagram that explains it.</span>
+            <span class="note-tags">Blog, Amazon EKS, vLLM, GRPO, GPU scheduling</span>
+            <span class="note-cta">See the deep dives</span>
           </a>
         </li>
       </ul>
