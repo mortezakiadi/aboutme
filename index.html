@@ -1535,7 +1535,7 @@
     }
 
     var path, len = 0, samples = [], pins = [], car, carKinds = [], maskPath, current = -1;
-    var log = document.querySelector(".triplog"); var logTimer = 0;
+    var log = document.querySelector(".triplog");
     function build() {
       while (svg.firstChild) svg.removeChild(svg.firstChild);
       var mr = main.getBoundingClientRect();
@@ -1655,8 +1655,6 @@
         log.querySelector(".tl-body").textContent = s.say;
         log.classList.add("off");
         requestAnimationFrame(function () { requestAnimationFrame(function () { log.classList.remove("off"); }); });
-        clearTimeout(logTimer);
-        logTimer = setTimeout(function () { log.classList.add("off"); }, 5000);   // step aside so it doesn't cover the cards
       }
     }
 
