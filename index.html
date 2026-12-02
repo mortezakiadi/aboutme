@@ -1382,6 +1382,7 @@
     transform: rotate(-1.5deg); pointer-events: none;
     transition: opacity .35s ease, transform .35s cubic-bezier(.2, .8, .3, 1.3), background-color .35s ease;
   }
+  .triplog.right { left: auto; right: clamp(.8rem, 2vw, 1.6rem); transform: rotate(1.5deg); }
   .triplog.off { opacity: 0; transform: rotate(-1.5deg) translateY(1.5rem); }
   .triplog .tl-num { display: block; font-weight: 700; font-size: .95rem; color: var(--red); }
   .triplog .tl-title { display: block; font-weight: 700; font-size: 1.25rem; line-height: 1.15; margin: .1rem 0 .3rem; }
@@ -1413,30 +1414,30 @@
   // show a roadside sign, slide each card in, and write a line in the trip log about the stop just reached.
   (function () {
     var STOPS = [
-      { sel: "#agents", c: "#FFE873", v: "robot", icon: "robot", title: "AI agents",
-        say: "Four projects, from illustrated guides on coding agents and loops to a live demo that turns an agent's tools into an MCP server." },
+      { sel: "#agents", c: "#FFE873", v: "robot", icon: "robot", title: "Hi, welcome aboard!",
+        say: "This is how I work with AI agents. I wrote three illustrated guide series on coding agents, context and loops, and built a live demo that turns an agent's tools into an MCP server." },
       { sel: "#data", c: "#FFB3CF", v: "tanker", icon: "db", title: "Data for agents",
-        say: "Why agents keep reaching for DuckDB: one SQL engine that answers questions across CSV, Parquet and JSON files." },
+        say: "I dug into why agents keep picking DuckDB and how AWS Context helps an agent understand a business, and built a landing page for each." },
       { sel: "#deep-learning", c: "#FFB3CF", v: "car", icon: "net", title: "Deep learning",
-        say: "Eight illustrated parts: tokens, positions, self-attention, the transformer block, and what you can build with it." },
+        say: "I drew the transformer one idea at a time: eight illustrated parts, from tokens and positions to attention and the full block." },
       { sel: "#llms", c: "#FFC777", v: "van", icon: "chat", title: "Large language models",
-        say: "Two guide series with 174 and 74 original diagrams, including a course that builds a small GPT from scratch." },
+        say: "Some of my favourite work lives here: 20 parts of AI research notes with 174 diagrams, a 13-lesson PyTorch course where you build a small GPT, and an alignment pipeline with SFT and DPO." },
       { sel: "#aws", c: "#BDEBA3", v: "jeep", icon: "cloud", title: "Machine learning on AWS",
-        say: "Three SageMaker projects: how mature your MLOps is, how to deploy models, and a secured data science environment." },
+        say: "From my SageMaker work: an MLOps maturity self-assessment, deployment patterns you can run, and a locked-down data science environment." },
       { sel: "#kubernetes", c: "#A6DCF7", v: "containers", icon: "helm", title: "Kubernetes and GPUs",
-        say: "kube-sched-advisor reads a live cluster, simulates the scheduler and writes the manifests for you." },
+        say: "I built kube-sched-advisor: describe a GPU workload in plain English and it reads your cluster and writes the manifests. I proposed it to Kubernetes SIG Scheduling." },
       { sel: "#distributed-systems", c: "#FFB3CF", v: "bus", icon: "nodes", title: "Distributed systems",
-        say: "Fourteen parts and 96 diagrams on how machines agree when the network, the clock and each other can't be trusted." },
+        say: "I wrote and drew 14 guides with 96 diagrams on how big systems keep giving correct answers when machines and networks fail." },
       { sel: "#deep-dives", c: "#A6DCF7", v: "containers", icon: "helm", title: "Kubernetes deep dives",
-        say: "Eighteen deep dives, each starting from a real scenario and the diagram that explains it." },
+        say: "My Kubernetes blog: 18 deep dives where I start from a real problem and draw the diagram that explains it." },
       { sel: "#designs", c: "#FFE873", v: "van", icon: "blueprint", title: "Platform designs",
-        say: "Forty platform designs. The blue ones are public on the blog, and a tick marks the ones built and tested on AWS." },
+        say: "I wrote 40 platform designs and built and tested 17 of them on AWS. The blue ones are open on my blog. For the rest, just email me." },
       { sel: "#publications", c: "#BDEBA3", v: "car", icon: "doc", title: "Publications",
-        say: "Five papers, from path planning for teams of robots to cloud computing and machine learning." },
+        say: "I've also published research: five papers between 2018 and 2025, on path planning for teams of robots, cloud computing and machine learning." },
       { sel: "#skills", c: "#FFC777", v: "truck", icon: "wrench", title: "Skills",
-        say: "The tools I reach for every day, and what I want to learn next." },
+        say: "These are the tools I use every day, and the things I'm curious to learn next." },
       { sel: "#contact", c: "#FFB3CF", v: "car", icon: "mail", title: "End of the road",
-        say: "Thanks for the ride. Say hi at morteza.kiadi@gmail.com." }
+        say: "Thanks for coming along for the ride! If anything here is useful to you, I'd love to hear from you at morteza.kiadi@gmail.com." }
     ];
     var main = document.querySelector("main");
     var NS = "http://www.w3.org/2000/svg";
@@ -1609,6 +1610,18 @@
       update();
     }
 
+    // The note sits in a bottom corner. Pick the corner with more empty room beside whatever is at the bottom of the screen.
+    function placeLog() {
+      var H = window.innerHeight, W = window.innerWidth, roomLeft = W, roomRight = W, seen = false;
+      stops.forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        if (r.bottom < H * 0.6 || r.top > H) return;      // only what shares the bottom band with the note
+        seen = true;
+        roomLeft = Math.min(roomLeft, Math.max(r.left, 0));
+        roomRight = Math.min(roomRight, Math.max(W - r.right, 0));
+      });
+      if (seen) log.classList.toggle("right", roomRight > roomLeft);
+    }
     function update() {
       if (!len) return;
       var mr = main.getBoundingClientRect();
@@ -1630,6 +1643,7 @@
         pn.sign.classList.toggle("reached", on);
         if (on) at = k;
       });
+      placeLog();
       if (at !== current) {
         current = at;
         carKinds.forEach(function (v, k) { v.classList.toggle("on", k === at + 1); });
