@@ -1449,29 +1449,41 @@
   (function () {
     var STOPS = [
       { sel: "#agents", c: "#FFE873", icon: "robot", title: "Hi, welcome aboard!",
-        say: "This is how I work with AI agents. I wrote three illustrated guide series on coding agents, context and loops, and built a live demo that turns an agent's tools into an MCP server." },
+        say: "This is how I work with AI agents. I wrote three illustrated guide series on coding agents, context and loops, and built a live demo that turns an agent's tools into an MCP server.",
+        say2: "My loop engineering guides cover the parts people skip: limits, owners, and a way to stop an agent that keeps trying." },
       { sel: "#data", c: "#FFB3CF", icon: "db", title: "Data for agents",
-        say: "I dug into why agents keep picking DuckDB and how AWS Context helps an agent understand a business, and built a landing page for each." },
+        say: "I dug into why agents keep picking DuckDB and how AWS Context helps an agent understand a business, and built a landing page for each.",
+        say2: "The DuckDB page follows a real agent run that answers a business question across CSV, Parquet and JSON files, with no setup." },
       { sel: "#deep-learning", c: "#FFB3CF", icon: "net", title: "Deep learning",
-        say: "I drew the transformer one idea at a time: eight illustrated parts, from tokens and positions to attention and the full block." },
+        say: "I drew the transformer one idea at a time: eight illustrated parts, from tokens and positions to attention and the full block.",
+        say2: "It goes past GPT too. The later parts cover Siamese networks, zero-shot classification, and how to choose a way to customise an encoder." },
       { sel: "#llms", c: "#FFC777", icon: "chat", title: "Large language models",
-        say: "Some of my favourite work lives here: 20 parts of AI research notes with 174 diagrams, a 13-lesson PyTorch course where you build a small GPT, and an alignment pipeline with SFT and DPO." },
+        say: "Some of my favourite work lives here: 20 parts of AI research notes with 174 diagrams, a 13-lesson PyTorch course where you build a small GPT, and an alignment pipeline with SFT and DPO.",
+        say2: "New to all this? Start with Illustrated PyTorch. It begins with one number in a box and ends with a small working GPT." },
       { sel: "#aws", c: "#BDEBA3", icon: "cloud", title: "Machine learning on AWS",
-        say: "From my SageMaker work: an MLOps maturity self-assessment, deployment patterns you can run, and a locked-down data science environment." },
+        say: "From my SageMaker work: an MLOps maturity self-assessment, deployment patterns you can run, and a locked-down data science environment.",
+        say2: "The deployment patterns run as Python functions and a CLI with a dry-run mode: A/B and shadow tests, canary, and rolling updates with auto-rollback." },
       { sel: "#kubernetes", c: "#A6DCF7", icon: "helm", title: "Kubernetes and GPUs",
-        say: "I built kube-sched-advisor: describe a GPU workload in plain English and it reads your cluster and writes the manifests. I proposed it to Kubernetes SIG Scheduling." },
+        say: "I built kube-sched-advisor: describe a GPU workload in plain English and it reads your cluster and writes the manifests. I proposed it to Kubernetes SIG Scheduling.",
+        say2: "Both projects here were built and tested on real Amazon EKS clusters, not just drawn on paper." },
       { sel: "#distributed-systems", c: "#FFB3CF", icon: "nodes", title: "Distributed systems",
-        say: "I wrote and drew 14 guides with 96 diagrams on how big systems keep giving correct answers when machines and networks fail." },
+        say: "I wrote and drew 14 guides with 96 diagrams on how big systems keep giving correct answers when machines and networks fail.",
+        say2: "Every guide works the numbers out: quorums, Raft, consistent hashing, CRDTs, retries and multi-region failover." },
       { sel: "#deep-dives", c: "#A6DCF7", icon: "helm", title: "Kubernetes deep dives",
-        say: "My Kubernetes blog: 18 deep dives where I start from a real problem and draw the diagram that explains it." },
+        say: "My Kubernetes blog: 18 deep dives where I start from a real problem and draw the diagram that explains it.",
+        say2: "They go from kube-scheduler and gang scheduling all the way down to cgroups, ENIs and EBS. Every post starts with a real scenario." },
       { sel: "#designs", c: "#FFE873", icon: "blueprint", title: "Platform designs",
-        say: "I wrote 40 platform designs and built and tested 17 of them on AWS. The blue ones are open on my blog. For the rest, just email me." },
+        say: "I wrote 40 platform designs and built and tested 17 of them on AWS. The blue ones are open on my blog. For the rest, just email me.",
+        say2: "Each design covers the requirements, a threat model, the architecture, the configuration and the trade-offs behind each choice." },
       { sel: "#publications", c: "#BDEBA3", icon: "doc", title: "Publications",
-        say: "I've also published research: five papers between 2018 and 2025, on path planning for teams of robots, cloud computing and machine learning." },
+        say: "I've also published research: five papers between 2018 and 2025, on path planning for teams of robots, cloud computing and machine learning.",
+        say2: "Three of them are about path planning: finding collision-free routes for teams of robots with the A* algorithm. Each title opens the paper." },
       { sel: "#skills", c: "#FFC777", icon: "wrench", title: "Skills",
-        say: "These are the tools I use every day, and the things I'm curious to learn next." },
+        say: "These are the tools I use every day, and the things I'm curious to learn next.",
+        say2: "What I'm curious about next: agents that work for hours without losing the thread, and sharing GPUs fairly between teams." },
       { sel: "#contact", c: "#FFB3CF", icon: "mail", title: "End of the road",
-        say: "Thanks for coming along for the ride! If anything here is useful to you, I'd love to hear from you at morteza.kiadi@gmail.com." }
+        say: "Thanks for coming along for the ride! If anything here is useful to you, I'd love to hear from you at morteza.kiadi@gmail.com.",
+        say2: "Want more? My GitHub has older repos too: GitOps, EKS, serverless and ML pipelines." }
     ];
     var main = document.querySelector("main");
     var NS = "http://www.w3.org/2000/svg";
@@ -1534,7 +1546,7 @@
       mail: [["rect", { x: 7, y: 11, width: 26, height: 18, rx: 2, class: "f" }], ["path", { d: "M7 12 L20 22 L33 12" }]]
     };
 
-    var path, len = 0, samples = [], pins = [], maskPath, current = -1;
+    var path, len = 0, samples = [], pins = [], maskPath, current = -1, aspect = 0;
     var log = document.querySelector(".triplog");
     function build() {
       while (svg.firstChild) svg.removeChild(svg.firstChild);
@@ -1624,7 +1636,9 @@
         roomLeft = Math.min(roomLeft, Math.max(r.left, 0));
         roomRight = Math.min(roomRight, Math.max(W - r.right, 0));
       });
-      if (seen) log.classList.toggle("right", roomRight > roomLeft);
+      if (!seen || log.classList.contains("right") === (roomRight > roomLeft)) return false;
+      log.classList.toggle("right", roomRight > roomLeft);
+      return true;                                       // the note moved to the other side
     }
     function update() {
       if (!len) return;
@@ -1646,9 +1660,16 @@
       // The note follows the section you are reading: the last one whose top has come up past 70% of the window.
       var line = window.innerHeight * 0.7;
       stops.forEach(function (s, k) { if (s.getBoundingClientRect().top <= line) at = k; });
-      placeLog();
+      var moved = placeLog();
+      // Same stop, but the note hopped to the other side: show the other thing I want to say about it.
+      if (at === current && at >= 0 && moved) {
+        aspect = 1 - aspect;
+        log.querySelector(".tl-body").textContent = aspect ? STOPS[at].say2 : STOPS[at].say;
+        log.classList.add("off");
+        requestAnimationFrame(function () { requestAnimationFrame(function () { log.classList.remove("off"); }); });
+      }
       if (at !== current) {
-        current = at;
+        current = at; aspect = 0;
         if (at < 0) { log.classList.add("off"); return; }
         var s = STOPS[at];
         log.style.setProperty("--tl", s.c);
