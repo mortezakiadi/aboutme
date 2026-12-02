@@ -71,13 +71,24 @@
   }
   h1 span { display: block; }
 
+  /* Avatar: an open-eyes and a closed-eyes picture stacked; the closed one flashes on briefly to blink */
+  .face {
+    position: relative; display: block; overflow: hidden;
+    border: 3px solid var(--ink); border-radius: 50%;
+    background: var(--face-bg, #E3E1E3);
+  }
+  .face img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .face .blink { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .face .blink { animation: blink 4.6s infinite; animation-delay: var(--blink-delay, 1.2s); }
+  }
+  @keyframes blink {
+    0%, 91%, 95%, 100% { opacity: 0; }
+    92%, 94% { opacity: 1; }
+  }
   .me {
-    display: block;
-    width: clamp(6.5rem, 10vw, 8.5rem);
-    height: auto;
+    width: clamp(6.5rem, 10vw, 8.5rem); aspect-ratio: 1;
     margin: 0 0 1.1rem;
-    border: 3px solid var(--ink);
-    border-radius: 50%;
     box-shadow: 5px 5px 0 var(--red);
     transform: rotate(-3deg);
   }
@@ -428,7 +439,7 @@
 
   <header class="wrap hero">
     <div>
-      <img class="me" src="avatar.jpg" width="420" height="420" alt="Cartoon avatar of Morteza Kiadi in a black cap and round glasses">
+      <span class="face me" role="img" aria-label="Cartoon avatar of Morteza Kiadi in a black cap and round glasses"><img src="avatar.png" width="360" height="360" alt=""><img class="blink" src="avatar-blink.png" width="360" height="360" alt=""></span>
       <h1><span>Morteza</span><span>Kiadi</span></h1>
       <svg class="underline" viewBox="0 0 400 22" aria-hidden="true">
         <path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/>
@@ -1396,6 +1407,14 @@
   }
   .triplog.right { left: auto; right: clamp(.8rem, 2vw, 1.6rem); transform: rotate(1.5deg); }
   .triplog.off { opacity: 0; transform: rotate(-1.5deg) translateY(1.5rem); }
+  /* My face peeks over the top of the note, on a circle the same colour as the note */
+  .triplog .tl-face {
+    position: absolute; top: -4.3rem; right: 1rem; width: 4.8rem; aspect-ratio: 1;
+    --face-bg: var(--tl, var(--yellow)); --blink-delay: 2.3s;
+    box-shadow: 0 10px 14px -10px rgba(31, 42, 77, .55);
+    transform: rotate(4deg); transition: background-color .35s ease;
+  }
+  .triplog.right .tl-face { right: auto; left: 1rem; transform: rotate(-4deg); }
   .triplog .tl-num { display: block; font-weight: 700; font-size: .95rem; color: var(--red); }
   .triplog .tl-title { display: block; font-weight: 700; font-size: 1.25rem; line-height: 1.15; margin: .1rem 0 .3rem; }
   .triplog .tl-body { display: block; font-size: 1.02rem; line-height: 1.35; }
@@ -1417,10 +1436,11 @@
     .road .sign { display: none; }
     .triplog { width: calc(100vw - 1.6rem); padding: .6rem .9rem .7rem; }
     .triplog .tl-title { font-size: 1.1rem; }
+    .triplog .tl-face { width: 3.8rem; top: -3.5rem; }
     .triplog .tl-body { font-size: .95rem; }
   }
 </style>
-<div class="triplog off" aria-live="polite"><span class="tl-num"></span><span class="tl-title"></span><span class="tl-body"></span></div>
+<div class="triplog off" aria-live="polite"><span class="face tl-face" aria-hidden="true"><img src="avatar.png" width="360" height="360" alt=""><img class="blink" src="avatar-blink.png" width="360" height="360" alt=""></span><span class="tl-num"></span><span class="tl-title"></span><span class="tl-body"></span></div>
 <script>
   // Roadmap: build the road from the stops' positions, draw it as you scroll, change the vehicle at each stop,
   // show a roadside sign, slide each card in, and write a line in the trip log about the stop just reached.
