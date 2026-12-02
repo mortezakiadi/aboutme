@@ -1641,8 +1641,10 @@
         var on = pn.y <= p.y + 2;
         pn.g.classList.toggle("reached", on);
         pn.sign.classList.toggle("reached", on);
-        if (on) at = k;
       });
+      // The note follows the section you are reading: the last one whose top has come up past 70% of the window.
+      var line = window.innerHeight * 0.7;
+      stops.forEach(function (s, k) { if (s.getBoundingClientRect().top <= line) at = k; });
       placeLog();
       if (at !== current) {
         current = at;
