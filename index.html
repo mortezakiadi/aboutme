@@ -1366,13 +1366,18 @@
   main { position: relative; }
   main > *:not(.road) { position: relative; z-index: 1; }
   .road { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; overflow: visible; }
-  .road .todo { fill: none; stroke: #C9D2DE; stroke-width: 4; stroke-dasharray: 2 12; stroke-linecap: round; }
+  /* The road ahead is grey; the part you have travelled is painted in each stop's note colour */
+  .road .ahead .edge { stroke: #C9D0DA; }
+  .road .ahead .asphalt { stroke: #E3E7ED; }
+  .road .ahead .lane { stroke: #FFFFFF; }
+  .road .paved .asphalt { stroke-linecap: butt; transition: none; }
+  .road .paved .lane { stroke: var(--ink); opacity: .45; }
   .road .edge { fill: none; stroke: var(--ink); stroke-width: 34; stroke-linecap: round; stroke-linejoin: round; }
   .road .asphalt { fill: none; stroke: #3B4466; stroke-width: 28; stroke-linecap: round; stroke-linejoin: round; }
   .road .lane { fill: none; stroke: var(--yellow); stroke-width: 3.5; stroke-dasharray: 16 14; stroke-linecap: round; }
   .road .pin circle.dot { fill: #FFFFFF; stroke: var(--ink); stroke-width: 3; transition: fill .35s ease; }
   .road .pin text { font: 700 17px var(--hand); fill: var(--ink); text-anchor: middle; }
-  .road .pin.reached circle.dot { fill: var(--yellow); }
+  .road .pin.reached circle.dot { fill: var(--c, var(--yellow)); }
   .road .sign { opacity: .35; transition: opacity .4s ease, transform .4s cubic-bezier(.2, .8, .3, 1.4); transform-box: fill-box; transform-origin: center bottom; }
   .road .sign.reached { opacity: 1; }
   .road .sign .post { stroke: var(--ink); stroke-width: 3; }
@@ -1380,9 +1385,6 @@
   .road .ico { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .road .ico .f { fill: var(--c, var(--yellow)); }
   .road .flag path { stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
-  .road .vehicle > g { display: none; }
-  .road .vehicle > g.on { display: inline; }
-  .road .vehicle * { stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; }
 
   /* Each stop sits on one side; the road runs in the space on the other side */
   .stop { width: 76%; margin-bottom: clamp(7rem, 11vw, 9rem) !important; }
@@ -1442,33 +1444,33 @@
 </style>
 <div class="triplog off" aria-live="polite"><span class="face tl-face" aria-hidden="true"><img src="avatar.png" width="360" height="360" alt=""><img class="blink" src="avatar-blink.png" width="360" height="360" alt=""></span><span class="tl-num"></span><span class="tl-title"></span><span class="tl-body"></span></div>
 <script>
-  // Roadmap: build the road from the stops' positions, draw it as you scroll, change the vehicle at each stop,
+  // Roadmap: build the road from the stops' positions, draw it as you scroll, paint it in each stop's colour,
   // show a roadside sign, slide each card in, and write a line in the trip log about the stop just reached.
   (function () {
     var STOPS = [
-      { sel: "#agents", c: "#FFE873", v: "robot", icon: "robot", title: "Hi, welcome aboard!",
+      { sel: "#agents", c: "#FFE873", icon: "robot", title: "Hi, welcome aboard!",
         say: "This is how I work with AI agents. I wrote three illustrated guide series on coding agents, context and loops, and built a live demo that turns an agent's tools into an MCP server." },
-      { sel: "#data", c: "#FFB3CF", v: "tanker", icon: "db", title: "Data for agents",
+      { sel: "#data", c: "#FFB3CF", icon: "db", title: "Data for agents",
         say: "I dug into why agents keep picking DuckDB and how AWS Context helps an agent understand a business, and built a landing page for each." },
-      { sel: "#deep-learning", c: "#FFB3CF", v: "car", icon: "net", title: "Deep learning",
+      { sel: "#deep-learning", c: "#FFB3CF", icon: "net", title: "Deep learning",
         say: "I drew the transformer one idea at a time: eight illustrated parts, from tokens and positions to attention and the full block." },
-      { sel: "#llms", c: "#FFC777", v: "van", icon: "chat", title: "Large language models",
+      { sel: "#llms", c: "#FFC777", icon: "chat", title: "Large language models",
         say: "Some of my favourite work lives here: 20 parts of AI research notes with 174 diagrams, a 13-lesson PyTorch course where you build a small GPT, and an alignment pipeline with SFT and DPO." },
-      { sel: "#aws", c: "#BDEBA3", v: "jeep", icon: "cloud", title: "Machine learning on AWS",
+      { sel: "#aws", c: "#BDEBA3", icon: "cloud", title: "Machine learning on AWS",
         say: "From my SageMaker work: an MLOps maturity self-assessment, deployment patterns you can run, and a locked-down data science environment." },
-      { sel: "#kubernetes", c: "#A6DCF7", v: "containers", icon: "helm", title: "Kubernetes and GPUs",
+      { sel: "#kubernetes", c: "#A6DCF7", icon: "helm", title: "Kubernetes and GPUs",
         say: "I built kube-sched-advisor: describe a GPU workload in plain English and it reads your cluster and writes the manifests. I proposed it to Kubernetes SIG Scheduling." },
-      { sel: "#distributed-systems", c: "#FFB3CF", v: "bus", icon: "nodes", title: "Distributed systems",
+      { sel: "#distributed-systems", c: "#FFB3CF", icon: "nodes", title: "Distributed systems",
         say: "I wrote and drew 14 guides with 96 diagrams on how big systems keep giving correct answers when machines and networks fail." },
-      { sel: "#deep-dives", c: "#A6DCF7", v: "containers", icon: "helm", title: "Kubernetes deep dives",
+      { sel: "#deep-dives", c: "#A6DCF7", icon: "helm", title: "Kubernetes deep dives",
         say: "My Kubernetes blog: 18 deep dives where I start from a real problem and draw the diagram that explains it." },
-      { sel: "#designs", c: "#FFE873", v: "van", icon: "blueprint", title: "Platform designs",
+      { sel: "#designs", c: "#FFE873", icon: "blueprint", title: "Platform designs",
         say: "I wrote 40 platform designs and built and tested 17 of them on AWS. The blue ones are open on my blog. For the rest, just email me." },
-      { sel: "#publications", c: "#BDEBA3", v: "car", icon: "doc", title: "Publications",
+      { sel: "#publications", c: "#BDEBA3", icon: "doc", title: "Publications",
         say: "I've also published research: five papers between 2018 and 2025, on path planning for teams of robots, cloud computing and machine learning." },
-      { sel: "#skills", c: "#FFC777", v: "truck", icon: "wrench", title: "Skills",
+      { sel: "#skills", c: "#FFC777", icon: "wrench", title: "Skills",
         say: "These are the tools I use every day, and the things I'm curious to learn next." },
-      { sel: "#contact", c: "#FFB3CF", v: "car", icon: "mail", title: "End of the road",
+      { sel: "#contact", c: "#FFB3CF", icon: "mail", title: "End of the road",
         say: "Thanks for coming along for the ride! If anything here is useful to you, I'd love to hear from you at morteza.kiadi@gmail.com." }
     ];
     var main = document.querySelector("main");
@@ -1532,41 +1534,7 @@
       mail: [["rect", { x: 7, y: 11, width: 26, height: 18, rx: 2, class: "f" }], ["path", { d: "M7 12 L20 22 L33 12" }]]
     };
 
-    // Vehicles, seen from above, pointing down the road. One shape per kind, painted in the stop's colour.
-    function vehicle(parent, kind, c) {
-      var g = el("g", {}, parent);
-      var body = { fill: c };
-      if (kind === "bus") {
-        shapes(g, [["rect", Object.assign({ x: -14, y: -34, width: 28, height: 68, rx: 6 }, body)]]);
-        for (var i = 0; i < 4; i++) el("rect", { x: -10, y: -24 + i * 13, width: 20, height: 8, rx: 2, fill: "#A6DCF7" }, g);
-      } else if (kind === "containers" || kind === "tanker" || kind === "truck") {
-        el("rect", { x: -13, y: 12, width: 26, height: 18, rx: 5, fill: c }, g);
-        el("rect", { x: -9, y: 20, width: 18, height: 7, rx: 2, fill: "#A6DCF7" }, g);
-        if (kind === "containers") {
-          [["#A6DCF7", -34], ["#FFC777", -19], ["#BDEBA3", -4]].forEach(function (b) { el("rect", { x: -14, y: b[1], width: 28, height: 13, rx: 1.5, fill: b[0] }, g); });
-        } else if (kind === "tanker") {
-          el("rect", { x: -13, y: -34, width: 26, height: 42, rx: 13, fill: "#E9EDF5" }, g);
-          el("path", { d: "M-13 -20 L13 -20 M-13 -6 L13 -6", fill: "none" }, g);
-        } else {
-          el("rect", { x: -14, y: -32, width: 28, height: 40, rx: 3, fill: "#E9EDF5" }, g);
-          el("path", { d: "M-6 -24 L6 -10 M6 -24 L-6 -10", fill: "none" }, g);
-        }
-      } else if (kind === "van") {
-        el("rect", { x: -14, y: -26, width: 28, height: 52, rx: 7, fill: c }, g);
-        el("rect", { x: -10, y: 12, width: 20, height: 9, rx: 3, fill: "#A6DCF7" }, g);
-      } else if (kind === "jeep") {
-        el("rect", { x: -15, y: -22, width: 30, height: 44, rx: 5, fill: c }, g);
-        el("rect", { x: -11, y: 6, width: 22, height: 9, rx: 2, fill: "#A6DCF7" }, g);
-        el("rect", { x: -11, y: -16, width: 22, height: 16, rx: 2, fill: "none" }, g);
-      } else {
-        el("rect", { x: -13, y: -21, width: 26, height: 42, rx: 9, fill: c }, g);
-        el("rect", { x: -9, y: 4, width: 18, height: 10, rx: 3, fill: "#A6DCF7" }, g);
-        if (kind === "robot") { el("path", { d: "M0 -21 L0 -30", fill: "none" }, g); el("circle", { cx: 0, cy: -32, r: 3, fill: "#C42E2E" }, g); }
-      }
-      return g;
-    }
-
-    var path, len = 0, samples = [], pins = [], car, carKinds = [], maskPath, current = -1;
+    var path, len = 0, samples = [], pins = [], maskPath, current = -1;
     var log = document.querySelector(".triplog");
     function build() {
       while (svg.firstChild) svg.removeChild(svg.firstChild);
@@ -1591,8 +1559,9 @@
       });
       var startX = pts[0].x;
       var d = "M" + startX + "," + (top(hero) + hero.height + 10);
-      var prevX = startX, prevBottom = top(hero) + hero.height + 10;
+      var prevX = startX, prevBottom = top(hero) + hero.height + 10, segs = [];
       pts.forEach(function (p) {
+        var d0 = d.length;
         var gap = (prevBottom + p.top) / 2;
         var r = Math.min(70, Math.max(20, (p.top - prevBottom) / 2 - 6));
         if (narrow || Math.abs(p.x - prevX) < 4) {
@@ -1601,16 +1570,20 @@
           d += " L" + prevX + "," + (gap - r) + " C" + prevX + "," + (gap + r * .2) + " " + p.x + "," + (gap - r * .2) + " " + p.x + "," + (gap + r) + " L" + p.x + "," + p.y;
         }
         d += " L" + p.x + "," + (p.bottom - 10);
+        segs.push("M" + prevX + "," + (prevBottom - 10) + " L" + prevX + "," + prevBottom + d.slice(d0));
         prevX = p.x; prevBottom = p.bottom;
       });
 
       var defs = el("defs", {});
       var mask = el("mask", { id: "road-mask", maskUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H }, defs);
       maskPath = el("path", { d: d, fill: "none", stroke: "#fff", "stroke-width": 60, "stroke-linecap": "round", "stroke-linejoin": "round" }, mask);
-      el("path", { d: d, class: "todo" });
-      var g = el("g", { mask: "url(#road-mask)" });
+      var ahead = el("g", { class: "ahead" });
+      el("path", { d: d, class: "edge" }, ahead);
+      el("path", { d: d, class: "asphalt" }, ahead);
+      el("path", { d: d, class: "lane" }, ahead);
+      var g = el("g", { class: "paved", mask: "url(#road-mask)" });
       el("path", { d: d, class: "edge" }, g);
-      el("path", { d: d, class: "asphalt" }, g);
+      segs.forEach(function (sd, i) { el("path", { d: sd, class: "asphalt", style: "stroke:" + STOPS[i].c }, g); });
       path = el("path", { d: d, class: "lane" }, g);
       len = path.getTotalLength();
       maskPath.setAttribute("stroke-dasharray", len + " " + len);
@@ -1627,6 +1600,7 @@
         ig.style.setProperty("--c", info.c);
         shapes(ig, ICONS[info.icon]);
         var pg = el("g", { class: "pin", transform: "translate(" + p.x + "," + p.y + ")" });
+        pg.style.setProperty("--c", info.c);
         el("circle", { class: "dot", r: narrow ? 14 : 19 }, pg);
         var t = el("text", { y: narrow ? 5 : 6 }, pg);
         t.textContent = i + 1;
@@ -1636,8 +1610,6 @@
       var flag = el("g", { class: "flag", transform: "translate(" + last.x + "," + (last.bottom - 10) + ")" });
       el("path", { d: "M0 0 L0 -54", fill: "none" }, flag);
       el("path", { d: "M0 -54 L30 -46 L0 -36 Z", fill: "#C42E2E" }, flag);
-      car = el("g", { class: "vehicle" });
-      carKinds = [vehicle(car, "car", "#C42E2E")].concat(STOPS.map(function (s) { return vehicle(car, s.v, s.c); }));
       current = -2;
       update();
     }
@@ -1664,10 +1636,7 @@
         for (var i = 0; i < samples.length; i++) { if (samples[i][1].y > target) break; L = samples[i][0]; }
       }
       maskPath.setAttribute("stroke-dashoffset", len - L);
-      var p = path.getPointAtLength(Math.max(L, 1)), q = path.getPointAtLength(Math.max(L - 8, 0));
-      var ang = Math.atan2(p.y - q.y, p.x - q.x) * 180 / Math.PI - 90;
-      car.setAttribute("transform", "translate(" + p.x + "," + p.y + ") rotate(" + ang + ")");
-      car.style.opacity = L > 4 && L < len - 4 ? 1 : 0;
+      var p = path.getPointAtLength(Math.max(L, 1));
       var at = -1;
       pins.forEach(function (pn, k) {
         var on = pn.y <= p.y + 2;
@@ -1680,7 +1649,6 @@
       placeLog();
       if (at !== current) {
         current = at;
-        carKinds.forEach(function (v, k) { v.classList.toggle("on", k === at + 1); });
         if (at < 0) { log.classList.add("off"); return; }
         var s = STOPS[at];
         log.style.setProperty("--tl", s.c);
