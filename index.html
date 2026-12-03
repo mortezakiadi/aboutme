@@ -63,90 +63,83 @@
       </div>
     </div>
 
-    <svg class="stack" viewBox="0 0 490 484" role="group" aria-labelledby="stack-title stack-desc">
+    <svg class="stack" viewBox="0 0 490 562" role="group" aria-labelledby="stack-title stack-desc">
       <title id="stack-title">The stack I work across</title>
-      <desc id="stack-desc">A hand-drawn diagram of seven layers. From top to bottom: AI agents, data, LLMs, training and serving, MLOps, Kubernetes and GPUs. Each layer opens the page with its projects. A red bracket beside them says: I work across all of it.</desc>
+      <desc id="stack-desc">A hand-drawn diagram of 8 layers, one for each page of this site. From top to bottom: AI agents, Data, LLMs, Research, Machine learning on AWS, Platform designs, Kubernetes deep dives, Foundations. Each layer opens its page. A red bracket beside them says: I work across all of it.</desc>
       <defs>
         <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/>
           <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
         </filter>
       </defs>
-
-      <!-- Everything below the data layer moves down one layer -->
-      <g transform="translate(0 66)">
-
-      <!-- GPUs (drawn first) -->
-      <a class="layer" href="designs/index.html#designs-gpu" aria-label="GPUs: GPU scheduling, reliability and cost designs">
-        <g transform="translate(0 66)">
-          <rect class="pop f-blue" style="--d:.35s" x="47" y="290" width="288" height="54"/>
-          <path class="draw" pathLength="1" style="--d:0s" d="M40 285 L331 283 L333 340 L39 341 Z"/>
-          <text class="t pop" style="--d:.3s" x="58" y="310">GPUs</text>
-          <text class="s pop" style="--d:.3s" x="58" y="331">scheduling, health, observability, cost</text>
+      <a class="layer" href="foundations/index.html" aria-label="Foundations: Python, PyTorch, transformers, Raft">
+        <g transform="translate(0 488)">
+          <rect class="pop f-pink" style="--d:0.35s" x="47" y="0" width="288" height="54"/>
+          <path class="draw" pathLength="1" style="--d:0.00s" d="M41 -8 L330 -6 L331 49 L40 48 Z"/>
+          <text class="t pop" style="--d:0.30s" x="58" y="20">Foundations</text>
+          <text class="s pop" style="--d:0.30s" x="58" y="41">Python, PyTorch, transformers, Raft</text>
         </g>
       </a>
-
-      <!-- Kubernetes -->
-      <a class="layer" href="kubernetes/index.html" aria-label="Kubernetes: projects and deep dives">
-        <g transform="translate(0 66)">
-          <rect class="pop f-blue" style="--d:.5s" x="47" y="224" width="288" height="54"/>
-          <path class="draw" pathLength="1" style="--d:.15s" d="M41 218 L330 220 L331 275 L40 274 Z"/>
-          <text class="t pop" style="--d:.45s" x="58" y="244">Kubernetes</text>
-          <text class="s pop" style="--d:.45s" x="58" y="265">EKS, Kueue, networking, isolation</text>
+      <a class="layer" href="kubernetes/index.html" aria-label="Kubernetes deep dives: scheduler, GPUs, networking, EKS">
+        <g transform="translate(0 422)">
+          <rect class="pop f-blue" style="--d:0.47s" x="47" y="0" width="288" height="54"/>
+          <path class="draw" pathLength="1" style="--d:0.12s" d="M39 -1 L332 -3 L330 54 L41 55 Z"/>
+          <text class="t pop" style="--d:0.42s" x="58" y="20">Kubernetes deep dives</text>
+          <text class="s pop" style="--d:0.42s" x="58" y="41">scheduler, GPUs, networking, EKS</text>
         </g>
       </a>
-
-      <!-- MLOps -->
-      <a class="layer" href="aws/index.html" aria-label="MLOps: machine learning on AWS">
-        <g transform="translate(0 66)">
-          <rect class="pop f-green" style="--d:.65s" x="47" y="158" width="288" height="54"/>
-          <path class="draw" pathLength="1" style="--d:.3s" d="M39 153 L332 151 L330 208 L41 209 Z"/>
-          <text class="t pop" style="--d:.6s" x="58" y="178">MLOps</text>
-          <text class="s pop" style="--d:.6s" x="58" y="199">SageMaker, pipelines, deployment</text>
+      <a class="layer" href="designs/index.html" aria-label="Platform designs: training, serving, RL, GPU cost">
+        <g transform="translate(0 356)">
+          <rect class="pop f-blue" style="--d:0.59s" x="47" y="0" width="288" height="54"/>
+          <path class="draw" pathLength="1" style="--d:0.24s" d="M40 -6 L331 -4 L332 50 L39 51 Z"/>
+          <text class="t pop" style="--d:0.54s" x="58" y="20">Platform designs</text>
+          <text class="s pop" style="--d:0.54s" x="58" y="41">training, serving, RL, GPU cost</text>
         </g>
       </a>
-
-      <!-- Training and serving -->
-      <a class="layer" href="designs/index.html#designs-training" aria-label="Training and serving: training, post-training and serving designs">
-        <g transform="translate(0 66)">
-          <rect class="pop f-orange" style="--d:.72s" x="47" y="92" width="288" height="54"/>
-          <path class="draw" pathLength="1" style="--d:.45s" d="M40 86 L331 88 L332 142 L39 143 Z"/>
-          <text class="t pop" style="--d:.68s" x="58" y="112">Training and serving</text>
-          <text class="s pop" style="--d:.68s" x="58" y="133">RL, evals, checkpoints, vLLM</text>
+      <a class="layer" href="aws/index.html" aria-label="Machine learning on AWS: SageMaker, MLOps, deployment">
+        <g transform="translate(0 290)">
+          <rect class="pop f-green" style="--d:0.71s" x="47" y="0" width="288" height="54"/>
+          <path class="draw" pathLength="1" style="--d:0.36s" d="M41 -5 L330 -7 L332 50 L39 51 Z"/>
+          <text class="t pop" style="--d:0.66s" x="58" y="20">Machine learning on AWS</text>
+          <text class="s pop" style="--d:0.66s" x="58" y="41">SageMaker, MLOps, deployment</text>
         </g>
       </a>
-
-      <!-- LLMs -->
-      <a class="layer" href="llms/index.html" aria-label="LLMs: large language model projects">
-        <rect class="pop f-yellow" style="--d:.8s" x="47" y="92" width="288" height="54"/>
-        <path class="draw" pathLength="1" style="--d:.45s" d="M40 86 L331 88 L332 142 L39 143 Z"/>
-        <text class="t pop" style="--d:.75s" x="58" y="112">LLMs</text>
-        <text class="s pop" style="--d:.75s" x="58" y="133">transformers, attention, LoRA, DPO</text>
+      <a class="layer" href="research/index.html" aria-label="Research: scaling laws, KV cache, MoE, papers">
+        <g transform="translate(0 224)">
+          <rect class="pop f-yellow" style="--d:0.83s" x="47" y="0" width="288" height="54"/>
+          <path class="draw" pathLength="1" style="--d:0.48s" d="M41 -8 L330 -6 L331 49 L40 48 Z"/>
+          <text class="t pop" style="--d:0.78s" x="58" y="20">Research</text>
+          <text class="s pop" style="--d:0.78s" x="58" y="41">scaling laws, KV cache, MoE, papers</text>
+        </g>
       </a>
-
-      </g>
-
-      <!-- Data -->
-      <a class="layer" href="data/index.html" aria-label="Data: data tools for agents">
-        <rect class="pop f-pink" style="--d:.88s" x="47" y="92" width="288" height="54"/>
-        <path class="draw" pathLength="1" style="--d:.52s" d="M40 86 L331 88 L332 142 L39 143 Z"/>
-        <text class="t pop" style="--d:.84s" x="58" y="112">Data</text>
-        <text class="s pop" style="--d:.84s" x="58" y="133">DuckDB, AWS Context, context graphs</text>
+      <a class="layer" href="llms/index.html" aria-label="LLMs: fine-tuning, LoRA, SFT, DPO">
+        <g transform="translate(0 158)">
+          <rect class="pop f-orange" style="--d:0.95s" x="47" y="0" width="288" height="54"/>
+          <path class="draw" pathLength="1" style="--d:0.60s" d="M39 -1 L332 -3 L330 54 L41 55 Z"/>
+          <text class="t pop" style="--d:0.90s" x="58" y="20">LLMs</text>
+          <text class="s pop" style="--d:0.90s" x="58" y="41">fine-tuning, LoRA, SFT, DPO</text>
+        </g>
       </a>
-
-      <!-- AI agents (drawn last, on top) -->
-      <a class="layer" href="agents/index.html" aria-label="AI agents: agent projects">
-        <rect class="pop f-yellow" style="--d:.95s" x="47" y="26" width="288" height="54"/>
-        <path class="draw" pathLength="1" style="--d:.6s" d="M41 21 L330 19 L332 76 L39 77 Z"/>
-        <text class="t pop" style="--d:.9s" x="58" y="46">AI agents</text>
-        <text class="s pop" style="--d:.9s" x="58" y="67">harnesses, context, loops, MCP</text>
+      <a class="layer" href="data/index.html" aria-label="Data: DuckDB, AWS Context, context graphs">
+        <g transform="translate(0 92)">
+          <rect class="pop f-pink" style="--d:1.07s" x="47" y="0" width="288" height="54"/>
+          <path class="draw" pathLength="1" style="--d:0.72s" d="M40 -6 L331 -4 L332 50 L39 51 Z"/>
+          <text class="t pop" style="--d:1.02s" x="58" y="20">Data</text>
+          <text class="s pop" style="--d:1.02s" x="58" y="41">DuckDB, AWS Context, context graphs</text>
+        </g>
       </a>
-
-      <!-- Bracket and note -->
-      <path class="draw brace" pathLength="1" style="--d:1.1s" d="M350 22 C 363 24, 363 42, 363 130 C 363 216, 363 236, 379 246 C 363 256, 363 276, 363 362 C 363 450, 363 468, 350 470"/>
-      <text class="note-text pop" style="--d:1.5s" x="392" y="232">I work</text>
-      <text class="note-text pop" style="--d:1.5s" x="392" y="256">across</text>
-      <text class="note-text pop" style="--d:1.5s" x="392" y="280">all of it</text>
+      <a class="layer" href="agents/index.html" aria-label="AI agents: harnesses, context, loops, MCP">
+        <g transform="translate(0 26)">
+          <rect class="pop f-yellow" style="--d:1.19s" x="47" y="0" width="288" height="54"/>
+          <path class="draw" pathLength="1" style="--d:0.84s" d="M41 -5 L330 -7 L332 50 L39 51 Z"/>
+          <text class="t pop" style="--d:1.14s" x="58" y="20">AI agents</text>
+          <text class="s pop" style="--d:1.14s" x="58" y="41">harnesses, context, loops, MCP</text>
+        </g>
+      </a>
+      <path class="draw brace" pathLength="1" style="--d:1.06s" d="M350 22 C 363 24, 363 42, 363 163 C 363 249, 363 269, 379 279 C 363 289, 363 309, 363 395 C 363 516, 363 534, 350 536"/>
+      <text class="note-text pop" style="--d:1.46s" x="392" y="265">I work</text>
+      <text class="note-text pop" style="--d:1.46s" x="392" y="289">across</text>
+      <text class="note-text pop" style="--d:1.46s" x="392" y="313">all of it</text>
     </svg>
   </header>
 
