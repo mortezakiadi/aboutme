@@ -18,10 +18,10 @@
   // Links from before the split (for example /aboutme/#designs) go to the page that now holds that part.
   (function () {
     var h = location.hash.slice(1); if (!h) return;
-    var map = { agents: "agents/", data: "data/", "deep-learning": "foundations/#deep-learning", llms: "llms/",
-      aws: "aws/", kubernetes: "kubernetes/", "distributed-systems": "foundations/#distributed-systems",
-      "deep-dives": "kubernetes/#deep-dives", designs: "designs/", publications: "research/#publications" };
-    var to = map[h] || (/^designs?-/.test(h) ? "designs/#" + h : null);
+    var map = { agents: "agents/index.html", data: "data/index.html", "deep-learning": "foundations/index.html#deep-learning", llms: "llms/index.html",
+      aws: "aws/index.html", kubernetes: "kubernetes/index.html", "distributed-systems": "foundations/index.html#distributed-systems",
+      "deep-dives": "kubernetes/index.html#deep-dives", designs: "designs/index.html", publications: "research/index.html#publications" };
+    var to = map[h] || (/^designs?-/.test(h) ? "designs/index.html#" + h : null);
     if (to) location.replace(to);
   })();
 </script>
@@ -30,15 +30,15 @@
 
 <main>
   <nav class="wrap menu" aria-label="Site">
-    <a href="./" aria-current="page">Home</a>
-    <a href="foundations/">Foundations</a>
-    <a href="agents/">AI agents</a>
-    <a href="data/">Data</a>
-    <a href="llms/">LLMs</a>
-    <a href="research/">Research</a>
-    <a href="kubernetes/">Kubernetes deep dives</a>
-    <a href="designs/">Platform designs</a>
-    <a href="aws/">AWS</a>
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="foundations/index.html">Foundations</a>
+    <a href="agents/index.html">AI agents</a>
+    <a href="data/index.html">Data</a>
+    <a href="llms/index.html">LLMs</a>
+    <a href="research/index.html">Research</a>
+    <a href="kubernetes/index.html">Kubernetes deep dives</a>
+    <a href="designs/index.html">Platform designs</a>
+    <a href="aws/index.html">AWS</a>
     <a href="#skills">Skills</a>
     <a href="mailto:morteza.kiadi@gmail.com">Email: morteza.kiadi@gmail.com</a>
   </nav>
@@ -77,7 +77,7 @@
       <g transform="translate(0 66)">
 
       <!-- GPUs (drawn first) -->
-      <a class="layer" href="designs/#designs-gpu" aria-label="GPUs: GPU scheduling, reliability and cost designs">
+      <a class="layer" href="designs/index.html#designs-gpu" aria-label="GPUs: GPU scheduling, reliability and cost designs">
         <g transform="translate(0 66)">
           <rect class="pop f-blue" style="--d:.35s" x="47" y="290" width="288" height="54"/>
           <path class="draw" pathLength="1" style="--d:0s" d="M40 285 L331 283 L333 340 L39 341 Z"/>
@@ -87,7 +87,7 @@
       </a>
 
       <!-- Kubernetes -->
-      <a class="layer" href="kubernetes/" aria-label="Kubernetes: projects and deep dives">
+      <a class="layer" href="kubernetes/index.html" aria-label="Kubernetes: projects and deep dives">
         <g transform="translate(0 66)">
           <rect class="pop f-blue" style="--d:.5s" x="47" y="224" width="288" height="54"/>
           <path class="draw" pathLength="1" style="--d:.15s" d="M41 218 L330 220 L331 275 L40 274 Z"/>
@@ -97,7 +97,7 @@
       </a>
 
       <!-- MLOps -->
-      <a class="layer" href="aws/" aria-label="MLOps: machine learning on AWS">
+      <a class="layer" href="aws/index.html" aria-label="MLOps: machine learning on AWS">
         <g transform="translate(0 66)">
           <rect class="pop f-green" style="--d:.65s" x="47" y="158" width="288" height="54"/>
           <path class="draw" pathLength="1" style="--d:.3s" d="M39 153 L332 151 L330 208 L41 209 Z"/>
@@ -107,7 +107,7 @@
       </a>
 
       <!-- Training and serving -->
-      <a class="layer" href="designs/#designs-training" aria-label="Training and serving: training, post-training and serving designs">
+      <a class="layer" href="designs/index.html#designs-training" aria-label="Training and serving: training, post-training and serving designs">
         <g transform="translate(0 66)">
           <rect class="pop f-orange" style="--d:.72s" x="47" y="92" width="288" height="54"/>
           <path class="draw" pathLength="1" style="--d:.45s" d="M40 86 L331 88 L332 142 L39 143 Z"/>
@@ -117,7 +117,7 @@
       </a>
 
       <!-- LLMs -->
-      <a class="layer" href="llms/" aria-label="LLMs: large language model projects">
+      <a class="layer" href="llms/index.html" aria-label="LLMs: large language model projects">
         <rect class="pop f-yellow" style="--d:.8s" x="47" y="92" width="288" height="54"/>
         <path class="draw" pathLength="1" style="--d:.45s" d="M40 86 L331 88 L332 142 L39 143 Z"/>
         <text class="t pop" style="--d:.75s" x="58" y="112">LLMs</text>
@@ -127,7 +127,7 @@
       </g>
 
       <!-- Data -->
-      <a class="layer" href="data/" aria-label="Data: data tools for agents">
+      <a class="layer" href="data/index.html" aria-label="Data: data tools for agents">
         <rect class="pop f-pink" style="--d:.88s" x="47" y="92" width="288" height="54"/>
         <path class="draw" pathLength="1" style="--d:.52s" d="M40 86 L331 88 L332 142 L39 143 Z"/>
         <text class="t pop" style="--d:.84s" x="58" y="112">Data</text>
@@ -135,7 +135,7 @@
       </a>
 
       <!-- AI agents (drawn last, on top) -->
-      <a class="layer" href="agents/" aria-label="AI agents: agent projects">
+      <a class="layer" href="agents/index.html" aria-label="AI agents: agent projects">
         <rect class="pop f-yellow" style="--d:.95s" x="47" y="26" width="288" height="54"/>
         <path class="draw" pathLength="1" style="--d:.6s" d="M41 21 L330 19 L332 76 L39 77 Z"/>
         <text class="t pop" style="--d:.9s" x="58" y="46">AI agents</text>
@@ -162,7 +162,7 @@
       </div>
       <ul class="notes">
         <li class="big">
-          <a class="note" style="--r:-1.2deg" href="foundations/">
+          <a class="note" style="--r:-1.2deg" href="foundations/index.html">
             <span class="note-title">Foundations</span>
             <span class="note-body">The groundwork the rest builds on.</span>
             <ul class="inside"><li>Illustrated Advanced Python (being written)</li><li>Illustrated PyTorch, 13 lessons</li><li>Deep learning and transformers, 8 parts</li><li>Distributed systems, 14 parts</li></ul>
@@ -178,7 +178,7 @@
       </div>
       <ul class="notes">
         <li class="big">
-          <a class="note" style="--r:1deg" href="agents/">
+          <a class="note" style="--r:1deg" href="agents/index.html">
             <span class="note-title">AI agents</span>
             <span class="note-body">Working with agents, and the loops that run them.</span>
             <ul class="inside"><li>Working with AI coding agents</li><li>Context management in agents</li><li>Loop engineering</li><li>Agent to MCP demo</li></ul>
@@ -194,7 +194,7 @@
       </div>
       <ul class="notes">
         <li class="big">
-          <a class="note" style="--r:-1.5deg" href="data/">
+          <a class="note" style="--r:-1.5deg" href="data/index.html">
             <span class="note-title">Data</span>
             <span class="note-body">How agents find and use data.</span>
             <ul class="inside"><li>Why agents pick DuckDB</li><li>How AWS Context helps agents</li></ul>
@@ -210,7 +210,7 @@
       </div>
       <ul class="notes">
         <li class="big">
-          <a class="note" style="--r:1.4deg" href="llms/">
+          <a class="note" style="--r:1.4deg" href="llms/index.html">
             <span class="note-title">Large language models</span>
             <span class="note-body">Fine-tuning and aligning models, hands on.</span>
             <ul class="inside"><li>Fine-tuning LLMs on one GPU</li><li>Alignment framework</li></ul>
@@ -226,7 +226,7 @@
       </div>
       <ul class="notes">
         <li class="big">
-          <a class="note" style="--r:-1deg" href="research/">
+          <a class="note" style="--r:-1deg" href="research/index.html">
             <span class="note-title">Research</span>
             <span class="note-body">Illustrated research notes and my papers.</span>
             <ul class="inside"><li>My AI research, 20 parts</li><li>5 publications</li></ul>
@@ -242,7 +242,7 @@
       </div>
       <ul class="notes">
         <li class="big">
-          <a class="note" style="--r:1.6deg" href="kubernetes/">
+          <a class="note" style="--r:1.6deg" href="kubernetes/index.html">
             <span class="note-title">Kubernetes deep dives</span>
             <span class="note-body">How Kubernetes and EKS run AI workloads.</span>
             <ul class="inside"><li>kube-sched-advisor</li><li>18 deep dives</li><li>7 notes on LLMs in production</li></ul>
@@ -258,7 +258,7 @@
       </div>
       <ul class="notes">
         <li class="big">
-          <a class="note" style="--r:-1.4deg" href="designs/">
+          <a class="note" style="--r:-1.4deg" href="designs/index.html">
             <span class="note-title">Platform designs</span>
             <span class="note-body">Complete designs, one use case at a time.</span>
             <ul class="inside"><li>40 designs in 7 groups</li><li>17 built and tested on AWS</li></ul>
@@ -274,7 +274,7 @@
       </div>
       <ul class="notes">
         <li class="big">
-          <a class="note" style="--r:1.1deg" href="aws/">
+          <a class="note" style="--r:1.1deg" href="aws/index.html">
             <span class="note-title">Machine learning on AWS</span>
             <span class="note-body">Patterns I reuse on Amazon SageMaker.</span>
             <ul class="inside"><li>MLOps maturity</li><li>SageMaker deployment patterns</li><li>Secured data science environment</li></ul>
