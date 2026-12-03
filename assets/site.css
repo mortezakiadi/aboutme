@@ -480,6 +480,9 @@ section.stop, footer.stop { padding-inline: 0; max-width: none; }
 }
 
 /* ---------- Topic pages ---------- */
+/* Bigger menu; it wraps onto a second line when the window is too narrow */
+.menu { flex-wrap: wrap; font-size: clamp(1.1rem, 1.45vw, 1.4rem); gap: .35rem clamp(.8rem, 1.3vw, 1.5rem); padding-top: 1.6rem; }
+@media (max-width: 1000px) { .menu { font-size: 1.12rem; gap: .35rem 1rem; } }
 .menu a[aria-current="page"] { color: var(--red); text-decoration: underline wavy; text-underline-offset: 5px; }
 .page-hero { grid-template-columns: 1fr; padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 3vw, 2rem); }
 .page-hero h1 { font-size: clamp(2.6rem, 6.5vw, 4.8rem); }
