@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data | Morteza Kiadi</title>
-<meta name="description" content="How agents work with data: querying files with DuckDB, and getting business terms, metrics and rules from a shared context graph.">
+<meta name="description" content="Two experiments in getting agents to work with real data. One uses DuckDB to query plain files. The other gives agents a shared map of business terms, metrics and rules.">
 <meta property="og:title" content="Morteza Kiadi">
 <meta property="og:description" content="AI agents, LLMs and the Kubernetes clusters that run them. Projects, notes and diagrams.">
 <meta property="og:type" content="website">
@@ -39,18 +39,18 @@
       <svg class="underline" viewBox="0 0 400 22" aria-hidden="true">
         <path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/>
       </svg>
-      <p class="lede">How agents work with data: querying files with DuckDB, and getting business terms, metrics and rules from a shared context graph.</p>
+      <p class="lede">Two experiments in getting agents to work with real data. One uses DuckDB to query plain files. The other gives agents a shared map of business terms, metrics and rules.</p>
     </div>
   </header>
 
   <section class="wrap wall" id="projects" aria-labelledby="wall-title">
     <div class="wall-head">
       <h2 id="wall-title">Things I've worked on</h2>
-      <p>Each note opens the project.</p>
+      <p>Click a note to open it.</p>
     </div>
 
     <!-- Data for agents -->
-    <div class="cluster cluster--pink" id="data" data-stop data-c="#FFB3CF" data-icon="db" data-title="Data for agents" data-say="My notes on agents and data were spread over many small experiments. These pages keep what actually worked." data-say2="Writing it up made me check my own assumptions, instead of trusting a half-remembered test.">
+    <div class="cluster cluster--pink" id="data" data-stop data-c="#FFB3CF" data-icon="db" data-title="Data for agents" data-say="I ran a lot of small experiments with agents and data. These two are the ones that worked." data-say2="Writing them up made me rerun a few tests I'd only half remembered.">
       <div class="cluster-head">
         <h3>Data for agents</h3>
         <p class="swipe">Swipe for more</p>
@@ -59,7 +59,7 @@
         <li>
           <a class="note" style="--r:1.4deg" href="https://mortezakiadi.github.io/Data-and-Agents/">
             <span class="note-title">Why agents pick DuckDB</span>
-            <span class="note-body">A real agent run that answers a business question across CSV, Parquet and JSON files, with no setup.</span>
+            <span class="note-body">I gave an agent a business question and a folder of CSV, Parquet and JSON files. It found the answer with DuckDB and no setup.</span>
             <span class="note-tags">DuckDB 2.0, SQL, Python, landing page</span>
             <span class="note-cta">Open the page</span>
           </a>
@@ -67,7 +67,7 @@
         <li>
           <a class="note" style="--r:-1.8deg" href="https://mortezakiadi.github.io/Data-and-Agents/aws-context.html">
             <span class="note-title">How AWS Context helps agents</span>
-            <span class="note-body">How a shared context graph gives agents your business terms, metrics and rules, with permissions and citations.</span>
+            <span class="note-body">How a shared context graph teaches agents your business terms, metrics and rules, and keeps permissions and citations attached.</span>
             <span class="note-tags">AWS Context, MCP, context graphs, landing page</span>
             <span class="note-cta">Open the page</span>
           </a>
@@ -77,15 +77,15 @@
 
   </section>
 
-  <footer class="wrap" id="contact" data-stop data-c="#FFB3CF" data-icon="mail" data-title="End of the road" data-say="Thanks for coming along! If something here helps you, I&#x27;d love to hear about it at morteza.kiadi@gmail.com." data-say2="Anything older or still messy lives on my GitHub. That&#x27;s the part of the map I haven&#x27;t tidied yet.">
+  <footer class="wrap" id="contact" data-stop data-c="#FFB3CF" data-icon="mail" data-title="End of the road" data-say="Thanks for making it this far. If any of this helped you, drop me a line at morteza.kiadi@gmail.com." data-say2="Older and messier stuff is on my GitHub.">
     <div class="foot">
       <div>
         <h2>Let's talk</h2>
-        <p>I'm always happy to compare notes on AI agents, LLM infrastructure or Kubernetes. The quickest way to reach me is by email at <a href="mailto:morteza.kiadi@gmail.com">morteza.kiadi@gmail.com</a>.</p>
+        <p>If you're working on agents, LLM infrastructure or Kubernetes, I'd like to hear about it. Email is the best way to reach me: <a href="mailto:morteza.kiadi@gmail.com">morteza.kiadi@gmail.com</a>.</p>
       </div>
       <a class="note" href="https://github.com/mortezakiadi">
         <span class="note-title">Everything else</span>
-        <span class="note-body">More repos on GitHub: GitOps, EKS, serverless, ML pipelines and older experiments.</span>
+        <span class="note-body">The rest of my repos live on GitHub. There's GitOps, EKS, serverless and ML pipeline work, and some old experiments.</span>
         <span class="note-cta">Open my GitHub</span>
       </a>
     </div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Large language models | Morteza Kiadi</title>
-<meta name="description" content="Hands-on LLM work: fine-tuning a model on one GPU, and a pipeline that aligns a model with SFT and DPO.">
+<meta name="description" content="Two hands-on projects. In one I fine-tuned a small model on a single GPU. In the other I built a pipeline that aligns a model with SFT and DPO.">
 <meta property="og:title" content="Morteza Kiadi">
 <meta property="og:description" content="AI agents, LLMs and the Kubernetes clusters that run them. Projects, notes and diagrams.">
 <meta property="og:type" content="website">
@@ -39,18 +39,18 @@
       <svg class="underline" viewBox="0 0 400 22" aria-hidden="true">
         <path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/>
       </svg>
-      <p class="lede">Hands-on LLM work: fine-tuning a model on one GPU, and a pipeline that aligns a model with SFT and DPO.</p>
+      <p class="lede">Two hands-on projects. In one I fine-tuned a small model on a single GPU. In the other I built a pipeline that aligns a model with SFT and DPO.</p>
     </div>
   </header>
 
   <section class="wrap wall" id="projects" aria-labelledby="wall-title">
     <div class="wall-head">
       <h2 id="wall-title">Things I've worked on</h2>
-      <p>Each note opens the project.</p>
+      <p>Click a note to open it.</p>
     </div>
 
     <!-- LLMs -->
-    <div class="cluster cluster--orange" id="llms" data-stop data-c="#FFC777" data-icon="chat" data-title="Large language models" data-say="My LLM notes used to live in notebooks, bookmarks and scraps of code. Putting them here gave me one place to look things up." data-say2="I trained the adapter and ran the alignment pipeline myself, so the notes match what really happened.">
+    <div class="cluster cluster--orange" id="llms" data-stop data-c="#FFC777" data-icon="chat" data-title="Large language models" data-say="My LLM notes used to be all over the place, in notebooks, bookmarks and bits of code. Now they live here." data-say2="I trained the adapter and ran the alignment pipeline myself, so everything here comes from real runs.">
       <div class="cluster-head">
         <h3>Large language models</h3>
         <p class="swipe">Swipe for more</p>
@@ -59,7 +59,7 @@
         <li>
           <a class="note" style="--r:1.2deg" href="https://mortezakiadi.github.io/Fine-Tuning/">
             <span class="note-title">Fine-tuning LLMs on one GPU</span>
-            <span class="note-body">My notes on Daniel Voigt Godoy's hands-on guide, and the Phi-3 Mini adapter I trained while reading it.</span>
+            <span class="note-body">My notes from reading Daniel Voigt Godoy's hands-on book, plus the Phi-3 Mini adapter I trained along the way.</span>
             <span class="note-tags">Book notes, PyTorch, Hugging Face</span>
             <span class="note-cta">Read the notes</span>
           </a>
@@ -67,7 +67,7 @@
         <li>
           <a class="note" style="--r:2.5deg" href="https://github.com/mortezakiadi/Alignment_Framework">
             <span class="note-title">Alignment framework</span>
-            <span class="note-body">An end-to-end pipeline for aligning a model from one YAML file: SFT, preference labelling, DPO, then a helpfulness and safety evaluation.</span>
+            <span class="note-body">Give it one YAML file and it aligns a model end to end. It runs SFT, labels preferences, runs DPO, then checks the result for helpfulness and safety.</span>
             <span class="note-tags">Python, SFT, DPO, safety evals</span>
             <span class="note-cta">See the repo</span>
           </a>
@@ -77,15 +77,15 @@
 
   </section>
 
-  <footer class="wrap" id="contact" data-stop data-c="#FFB3CF" data-icon="mail" data-title="End of the road" data-say="Thanks for coming along! If something here helps you, I&#x27;d love to hear about it at morteza.kiadi@gmail.com." data-say2="Anything older or still messy lives on my GitHub. That&#x27;s the part of the map I haven&#x27;t tidied yet.">
+  <footer class="wrap" id="contact" data-stop data-c="#FFB3CF" data-icon="mail" data-title="End of the road" data-say="Thanks for making it this far. If any of this helped you, drop me a line at morteza.kiadi@gmail.com." data-say2="Older and messier stuff is on my GitHub.">
     <div class="foot">
       <div>
         <h2>Let's talk</h2>
-        <p>I'm always happy to compare notes on AI agents, LLM infrastructure or Kubernetes. The quickest way to reach me is by email at <a href="mailto:morteza.kiadi@gmail.com">morteza.kiadi@gmail.com</a>.</p>
+        <p>If you're working on agents, LLM infrastructure or Kubernetes, I'd like to hear about it. Email is the best way to reach me: <a href="mailto:morteza.kiadi@gmail.com">morteza.kiadi@gmail.com</a>.</p>
       </div>
       <a class="note" href="https://github.com/mortezakiadi">
         <span class="note-title">Everything else</span>
-        <span class="note-body">More repos on GitHub: GitOps, EKS, serverless, ML pipelines and older experiments.</span>
+        <span class="note-body">The rest of my repos live on GitHub. There's GitOps, EKS, serverless and ML pipeline work, and some old experiments.</span>
         <span class="note-cta">Open my GitHub</span>
       </a>
     </div>

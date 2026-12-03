@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kubernetes deep dives | Morteza Kiadi</title>
-<meta name="description" content="How Kubernetes and Amazon EKS schedule, isolate and run AI workloads: a GPU scheduling tool, 18 deep dives and 7 notes on LLMs in production.">
+<meta name="description" content="How Kubernetes and Amazon EKS actually schedule, isolate and run AI workloads. There's a GPU scheduling tool I built, 18 deep dives and 7 shorter notes on running LLMs in production.">
 <meta property="og:title" content="Morteza Kiadi">
 <meta property="og:description" content="AI agents, LLMs and the Kubernetes clusters that run them. Projects, notes and diagrams.">
 <meta property="og:type" content="website">
@@ -39,23 +39,23 @@
       <svg class="underline" viewBox="0 0 400 22" aria-hidden="true">
         <path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/>
       </svg>
-      <p class="lede">How Kubernetes and Amazon EKS schedule, isolate and run AI workloads: a GPU scheduling tool, 18 deep dives and 7 notes on LLMs in production.</p>
+      <p class="lede">How Kubernetes and Amazon EKS actually schedule, isolate and run AI workloads. There's a GPU scheduling tool I built, 18 deep dives and 7 shorter notes on running LLMs in production.</p>
     </div>
   </header>
 
   <section class="wrap wall" id="projects" aria-labelledby="wall-title">
     <div class="wall-head">
       <h2 id="wall-title">Things I've worked on</h2>
-      <p>Each note opens the project.</p>
+      <p>Click a note to open it.</p>
     </div>
 
     <!-- Kubernetes: sits right above the deep dives and designs -->
-    <div class="cluster cluster--blue" id="kubernetes" data-stop data-c="#A6DCF7" data-icon="helm" data-title="Kubernetes and GPUs" data-say="The same GPU scheduling questions kept coming back. I built kube-sched-advisor so the answers live in a tool, not only in my head." data-say2="I tested both on real EKS clusters because I wanted notes I can rely on, not ones that only work on paper.">
+    <div class="cluster cluster--blue" id="kubernetes" data-stop data-c="#A6DCF7" data-icon="helm" data-title="Kubernetes and GPUs" data-say="I kept running into the same GPU scheduling questions, so I built kube-sched-advisor to answer them for me." data-say2="I built and tested both on real EKS clusters.">
       <div class="cluster-head">
         <h3>Kubernetes and GPUs</h3>
         <p class="aside">
           <svg viewBox="0 0 42 30" aria-hidden="true"><path d="M38 4 C 26 4, 12 8, 8 24 M3 18 L8 25 L14 19"/></svg>
-          both built and tested on real Amazon EKS clusters
+          I built and tested the tool and the blog on real Amazon EKS clusters
         </p>
         <p class="swipe">Swipe for more</p>
       </div>
@@ -63,7 +63,7 @@
         <li class="big">
           <a class="note" style="--r:-1.2deg" href="https://github.com/mortezakiadi/kube-sched-advisor">
             <span class="note-title">kube-sched-advisor</span>
-            <span class="note-body">Describe a GPU workload in plain English. It reads your live cluster, simulates the scheduler, and writes the manifests with a report that explains each choice. Proposed to Kubernetes SIG Scheduling.</span>
+            <span class="note-body">You describe a GPU workload in plain English. It looks at your live cluster, simulates the scheduler and writes the manifests, with a report on why it chose each setting. I've proposed it to Kubernetes SIG Scheduling.</span>
             <span class="note-tags">Python, Claude tool use, Kueue, Volcano, Amazon EKS</span>
             <span class="note-cta">See the repo</span>
           </a>
@@ -71,19 +71,27 @@
         <li class="big">
           <a class="note" style="--r:1deg" href="#deep-dives">
             <span class="note-title">Kubernetes deep dives</span>
-            <span class="note-body">My blog on how Kubernetes and EKS schedule, isolate and run AI workloads: 18 deep dives and 40 platform designs, each starting from a real scenario and the diagram that explains it.</span>
+            <span class="note-body">My blog about how Kubernetes and EKS really run AI workloads. It has 18 deep dives and 40 platform designs, and each one starts from a real situation and a diagram.</span>
             <span class="note-tags">Blog, Amazon EKS, vLLM, GRPO, GPU scheduling</span>
             <span class="note-cta">See the deep dives</span>
+          </a>
+        </li>
+        <li class="big">
+          <a class="note" style="--r:-.8deg" href="../k8s-scheduling/index.html">
+            <span class="note-title">Kubernetes scheduling decision tree</span>
+            <span class="note-body">My first three deep dives on one page, as a tree you can open branch by branch. How the default scheduler picks a node, how GPUs become schedulable, and what to reach for when one scheduler isn't enough.</span>
+            <span class="note-tags">Summary of deep dives 01 to 03, 18 methods</span>
+            <span class="note-cta">Open the tree</span>
           </a>
         </li>
       </ul>
     </div>
   </section>
 
-  <section class="wrap blog" id="deep-dives" data-stop data-c="#A6DCF7" data-icon="helm" data-title="Kubernetes deep dives" data-say="Each deep dive started as a problem I had to dig into. I wrote it down so the digging only happens once." data-say2="Before this blog the answers were buried in chat threads and scratch files. Now each one has a home and a diagram." aria-labelledby="dd-title">
+  <section class="wrap blog" id="deep-dives" data-stop data-c="#A6DCF7" data-icon="helm" data-title="Kubernetes deep dives" data-say="Every deep dive started as a problem I had to dig into. Writing it up means I don't have to dig again." data-say2="Before the blog, these answers were buried in chat threads and scratch files." aria-labelledby="dd-title">
     <div class="blog-head">
       <h2 id="dd-title">Kubernetes deep dives</h2>
-      <p>My blog on how Kubernetes and Amazon EKS schedule, isolate and run workloads, from kube-scheduler and gang scheduling down to cgroups, ENIs and EBS. Every post starts with a real scenario, then the diagram that explains it. <a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/">Open the blog</a></p>
+      <p>These posts go from kube-scheduler and gang scheduling all the way down to cgroups, ENIs and EBS. Each one starts with a real problem and the diagram that explains it. <a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/">Open the blog</a></p>
     </div>
     <div class="dd-layout">
       <div class="card">
@@ -119,20 +127,20 @@
               <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#post-ai-apps">RAG and agents on Kubernetes</a></li>
               <li><a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#post-agents-prod">Running agents in production</a></li>
             </ul>
-        <p class="card-note">Shorter research notes that sit next to the deep dives.</p>
+        <p class="card-note">Shorter notes that go with the deep dives.</p>
       </div>
     </div>
   </section>
 
-  <footer class="wrap" id="contact" data-stop data-c="#FFB3CF" data-icon="mail" data-title="End of the road" data-say="Thanks for coming along! If something here helps you, I&#x27;d love to hear about it at morteza.kiadi@gmail.com." data-say2="Anything older or still messy lives on my GitHub. That&#x27;s the part of the map I haven&#x27;t tidied yet.">
+  <footer class="wrap" id="contact" data-stop data-c="#FFB3CF" data-icon="mail" data-title="End of the road" data-say="Thanks for making it this far. If any of this helped you, drop me a line at morteza.kiadi@gmail.com." data-say2="Older and messier stuff is on my GitHub.">
     <div class="foot">
       <div>
         <h2>Let's talk</h2>
-        <p>I'm always happy to compare notes on AI agents, LLM infrastructure or Kubernetes. The quickest way to reach me is by email at <a href="mailto:morteza.kiadi@gmail.com">morteza.kiadi@gmail.com</a>.</p>
+        <p>If you're working on agents, LLM infrastructure or Kubernetes, I'd like to hear about it. Email is the best way to reach me: <a href="mailto:morteza.kiadi@gmail.com">morteza.kiadi@gmail.com</a>.</p>
       </div>
       <a class="note" href="https://github.com/mortezakiadi">
         <span class="note-title">Everything else</span>
-        <span class="note-body">More repos on GitHub: GitOps, EKS, serverless, ML pipelines and older experiments.</span>
+        <span class="note-body">The rest of my repos live on GitHub. There's GitOps, EKS, serverless and ML pipeline work, and some old experiments.</span>
         <span class="note-cta">Open my GitHub</span>
       </a>
     </div>

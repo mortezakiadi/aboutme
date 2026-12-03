@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes scheduling decision tree | Morteza Kiadi</title>
+<meta name="description" content="Deep dives 01 to 03 on Kubernetes scheduling as one tree: the default scheduler, GPUs, and multiple schedulers.">
+<meta property="og:title" content="Morteza Kiadi">
+<meta property="og:description" content="AI agents, LLMs and the Kubernetes clusters that run them. Projects, notes and diagrams.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFE873' transform='rotate(-7 16 16)'/%3E%3Cpath d='M9 13h13M9 18h9' stroke='%231F2A4D' stroke-width='2' stroke-linecap='round' transform='rotate(-7 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<main>
+  <nav class="wrap menu" aria-label="Site">
+    <a href="../index.html">Home</a>
+    <a href="../foundations/index.html">Foundations</a>
+    <a href="../agents/index.html">AI agents</a>
+    <a href="../data/index.html">Data</a>
+    <a href="../llms/index.html">LLMs</a>
+    <a href="../research/index.html">Research</a>
+    <a href="../kubernetes/index.html" aria-current="page">Kubernetes deep dives</a>
+    <a href="../designs/index.html">Platform designs</a>
+    <a href="../aws/index.html">AWS</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="#contact">Contact me</a>
+  </nav>
+
+  <header class="wrap hero page-hero">
+    <div>
+      <a class="back" href="../kubernetes/index.html">&larr; Back to Kubernetes deep dives</a>
+      <h1>Kubernetes scheduling decision tree</h1>
+      <svg class="underline" viewBox="0 0 400 22" aria-hidden="true">
+        <path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/>
+      </svg>
+      <p class="lede">My first three Kubernetes deep dives, boiled down to one tree. Each branch is one deep dive, and each line under it is a way the scheduling decision gets made. Click a line to see the details.</p>
+    </div>
+  </header>
+
+  <section class="wrap blog" id="branch-default" data-stop data-c="#A6DCF7" data-icon="helm" data-title="How the default scheduler picks a node" data-say="The default scheduler first throws out nodes that break a hard rule, then gives points to the rest." data-say2="A preferred rule is only one vote among several, so other plugins can outvote it." style="--c:#A6DCF7">
+    <div class="blog-head">
+      <h2>How the default scheduler picks a node</h2>
+      <p>From deep dive 01. <a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-scheduler">Read the full post</a></p>
+    </div>
+    <p class="tree-tools"><button type="button" data-open>Open all</button><button type="button" data-close>Close all</button></p>
+    <ul class="tree">
+      <li><details class="method">
+        <summary><span class="m-num">1.1</span><span class="m-title">Filtering (hard rules, pass/fail)</span><span class="m-sum">Every node runs through filter plugins. Failing one check removes it. If none pass, the pod stays Pending.</span></summary>
+        <ul><li><strong>Resource fit</strong> (NodeResourcesFit): counts requests, not real usage. A node at 35% CPU can still be full on paper.</li><li><strong>nodeSelector</strong>: nodes without the exact label are dropped.</li><li><strong>Taints and tolerations</strong>: a NoSchedule taint keeps out every pod without a matching toleration.</li><li><strong>Required node affinity</strong>: terms are OR, expressions inside a term are AND.</li><li><strong>Required pod anti-affinity</strong>: never two matching pods in the same topologyKey place (node or zone).</li><li><strong>Topology spread, DoNotSchedule</strong>: removes nodes that would push skew above maxSkew.</li></ul>
+      </details></li>
+      <li><details class="method">
+        <summary><span class="m-num">1.2</span><span class="m-title">Scoring (soft rules, points)</span><span class="m-sum">Each surviving node gets 0 to 100 from each score plugin. Each score is multiplied by the plugin&#x27;s weight, and the highest total wins.</span></summary>
+        <ul><li><strong>LeastAllocated</strong> (default) spreads pods. MostAllocated bin-packs and must be turned on on purpose.</li><li><strong>BalancedResourceAllocation</strong>: keeps CPU and memory use even on a node.</li><li><strong>ImageLocality</strong>: favors nodes that already have the image, scaled by how widely it is cached.</li><li><strong>Preferred node affinity / pod affinity</strong>: rule weights 1 to 100, then normalized so the best node gets 100.</li><li><strong>Topology spread, ScheduleAnyway</strong> and PreferNoSchedule taints only lower scores.</li><li>Default plugin weights: TaintToleration 3; NodeAffinity, InterPodAffinity, PodTopologySpread 2; the rest 1.</li></ul>
+      </details></li>
+      <li><details class="method">
+        <summary><span class="m-num">1.3</span><span class="m-title">Score × weight in practice</span><span class="m-sum">A preferred affinity is one vote among several, not a guarantee.</span></summary>
+        <ul><li>Worked example: a spread rule plus three built-in plugins gave 464.8 points against 318.8 for the affinity&#x27;s node.</li><li>To make a preference win, raise its weight or turn it into a required rule.</li></ul>
+      </details></li>
+      <li><details class="method">
+        <summary><span class="m-num">1.4</span><span class="m-title">Binding</span><span class="m-sum">A separate final step that records the chosen node on the pod.</span></summary>
+      </details></li>
+      <li><details class="method">
+        <summary><span class="m-num">1.5</span><span class="m-title">After placement (rules are not re-checked)</span><span class="m-sum">IgnoredDuringExecution means a running pod is not moved when labels change.</span></summary>
+        <ul><li><strong>NoExecute taint</strong>: evicts running pods without a toleration, after tolerationSeconds if set.</li><li><strong>Descheduler</strong> add-on: evicts pods that now break affinity rules so the scheduler places them again.</li><li><strong>kubectl drain</strong>: empties a node for maintenance and respects PodDisruptionBudgets.</li></ul>
+      </details></li>
+      <li><details class="method">
+        <summary><span class="m-num">1.6</span><span class="m-title">Changing the scheduler&#x27;s behaviour</span><span class="m-sum">A KubeSchedulerConfiguration file sets plugins and weights. It is not a kubectl object.</span></summary>
+        <ul><li>Self-managed clusters: edit the scheduler&#x27;s config.</li><li>EKS: one cluster setting switches spread or pack. Anything else needs a second scheduler chosen with schedulerName.</li></ul>
+      </details></li>
+    </ul>
+  </section>
+
+  <section class="wrap blog" id="branch-gpu" data-stop data-c="#BDEBA3" data-icon="chat" data-title="How GPUs become schedulable" data-say="A GPU is invisible to the scheduler until something counts it or labels the node." data-say2="Counts reserve a GPU, labels only pick the node. DRA is the first thing that can pick the exact device." style="--c:#BDEBA3">
+    <div class="blog-head">
+      <h2>How GPUs become schedulable</h2>
+      <p>From deep dive 02. <a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-gpu">Read the full post</a></p>
+    </div>
+    <p class="tree-tools"><button type="button" data-open>Open all</button><button type="button" data-close>Close all</button></p>
+    <ul class="tree">
+      <li><details class="method">
+        <summary><span class="m-num">2.1</span><span class="m-title">Count: the device plugin</span><span class="m-sum">Runs as a DaemonSet and reports nvidia.com/gpu: N to the kubelet. Without it every GPU pod fails the fit check.</span></summary>
+        <ul><li>Pods ask for a number under resources.limits. The scheduler reserves against the count like CPU.</li><li>The plugin, not the scheduler, picks the exact GPU when the container starts.</li></ul>
+      </details></li>
+      <li><details class="method">
+        <summary><span class="m-num">2.2</span><span class="m-title">Labels: NFD, GPU Feature Discovery, Karpenter</span><span class="m-sum">Write GPU facts (model, memory, family) onto the Node. Pods match them with nodeSelector or node affinity.</span></summary>
+        <ul><li>Labels only choose the node. Nothing is reserved.</li><li>Classic setup: labels to pick the node plus the count to reserve a GPU on it.</li></ul>
+      </details></li>
+      <li><details class="method">
+        <summary><span class="m-num">2.3</span><span class="m-title">Steering pods to the right GPU</span><span class="m-sum">Combine filters and scores per team.</span></summary>
+        <ul><li>Pin a model: exact nodeSelector on nvidia.com/gpu.product.</li><li>Range plus preference: required memory &gt; 40000, preferred Hopper family.</li><li>Keep ordinary pods off: taint every GPU node, so pods without a toleration go to CPU nodes.</li></ul>
+      </details></li>
+      <li><details class="method">
+        <summary><span class="m-num">2.4</span><span class="m-title">Dynamic Resource Allocation (DRA)</span><span class="m-sum">Each device is its own ResourceSlice entry with attributes. A pod&#x27;s ResourceClaim describes the device, using CEL selectors.</span></summary>
+        <ul><li>The scheduler picks the exact device and records it in the claim.</li><li>Works like storage: DeviceClass ≈ StorageClass, ResourceClaim ≈ PersistentVolumeClaim.</li><li>Can express &quot;at least 40 GB&quot; or &quot;same PCIe root as the network card&quot;, which a count cannot.</li></ul>
+      </details></li>
+      <li><details class="method">
+        <summary><span class="m-num">2.5</span><span class="m-title">Mixed GPUs in one server, and MIG</span><span class="m-sum">Labels and counts cannot tell mixed GPUs apart. DRA can.</span></summary>
+        <ul><li>MIG cuts one GPU into slices, and every mechanism then reports slices instead of whole GPUs.</li></ul>
+      </details></li>
+    </ul>
+  </section>
+
+  <section class="wrap blog" id="branch-multi" data-stop data-c="#FFB3CF" data-icon="nodes" data-title="When one scheduler isn&#x27;t enough" data-say="Big training jobs need things the default scheduler doesn&#x27;t do, like starting all workers together." data-say2="Every tool here now covers the basics. Picking one is about how it fits your cluster, not features." style="--c:#FFB3CF">
+    <div class="blog-head">
+      <h2>When one scheduler isn&#x27;t enough</h2>
+      <p>From deep dive 03. <a href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#d-multischeduler">Read the full post</a></p>
+    </div>
+    <p class="tree-tools"><button type="button" data-open>Open all</button><button type="button" data-close>Close all</button></p>
+    <ul class="tree">
+      <li><details class="method">
+        <summary><span class="m-num">3.1</span><span class="m-title">The scheduler&#x27;s stages, plugins and profiles</span><span class="m-sum">kube-scheduler is a pipeline of fixed stages, each filled with plugins.</span></summary>
+        <ul><li>preEnqueue / queueSort: SchedulingGates hold pods back; PrioritySort takes higher priority first.</li><li>filter → postFilter: when no node passes, DefaultPreemption evicts lower-priority pods.</li><li>score is the only stage with weights. Profiles give one scheduler several behaviours.</li></ul>
+      </details></li>
+      <li><details class="method">
+        <summary><span class="m-num">3.2</span><span class="m-title">Routing a pod to its scheduler</span><span class="m-sum">Each scheduler takes only pods whose schedulerName matches its own. The API server does not route.</span></summary>
+        <ul><li>EKS Fargate example: a mutating webhook injects schedulerName: fargate-scheduler for matching pods.</li></ul>
+      </details></li>
+      <li><details class="method">
+        <summary><span class="m-num">3.3</span><span class="m-title">Gang scheduling (all or nothing)</span><span class="m-sum">Start none of a job&#x27;s pods until all of them fit, so 6 of 8 workers do not sit idle on GPUs.</span></summary>
+        <ul><li>Option 1: scheduler-plugins coscheduling, run as a second scheduler.</li><li>Option 2: Kueue holds the whole job suspended until its quota covers every pod.</li><li>Option 3: Volcano or KAI replace the scheduler for those pods.</li><li>Option 4: native Workload API, beta in 1.37 and off by default. No documented way to enable it on EKS.</li></ul>
+      </details></li>
+      <li><details class="method">
+        <summary><span class="m-num">3.4</span><span class="m-title">Topology bin-packing</span><span class="m-sum">Pack chatty training pods onto one node (MostAllocated) so they talk over NVLink, not the network.</span></summary>
+        <ul><li>Topology-aware tools also look at NVLink groups and PCIe roots, which are different groupings.</li></ul>
+      </details></li>
+      <li><details class="method">
+        <summary><span class="m-num">3.5</span><span class="m-title">Queueing and fair sharing</span><span class="m-sum">Stops one user from locking everyone else out. The default scheduler only offers static quotas.</span></summary>
+        <ul><li>Priority queues: jobs wait in line instead of failing (Kueue).</li><li>Preemption: PriorityClasses already allow it; custom tools add quota- and job-aware preemption.</li><li>Fair sharing: idle capacity can be borrowed and is reclaimed when its owner submits work.</li></ul>
+      </details></li>
+      <li><details class="method">
+        <summary><span class="m-num">3.6</span><span class="m-title">Hardware-aware scheduling</span><span class="m-sum">Place work by InfiniBand switch or number-format support (FP8, FP4).</span></summary>
+        <ul><li>Hand labels plus nodeSelectors and taints work well, and most teams start there.</li><li>A custom scheduler (for example KAI for rack-scale NVLink) pays off at thousands of nodes.</li><li>Kueue ResourceFlavors map labels to a premium flavor with a fallback.</li></ul>
+      </details></li>
+      <li><details class="method">
+        <summary><span class="m-num">3.7</span><span class="m-title">Choosing a tool</span><span class="m-sum">All of them now cover gang, bin-packing, fair share and some hardware awareness. The choice is architecture and fit.</span></summary>
+        <ul><li><strong>Volcano</strong>: replacement scheduler for batch and HPC, gang via vcjob.</li><li><strong>Kueue</strong>: quota gate in front of the default scheduler, for multi-team sharing.</li><li><strong>KAI</strong>: topology-aware for large NVIDIA clusters. YuniKorn: hierarchical queues, Spark.</li><li><strong>Armada</strong>: picks across clusters. Run:ai: fractional GPUs and a fair-share dashboard.</li><li>Every option still relies on the device plugin or GPU Operator to know the hardware.</li></ul>
+      </details></li>
+    </ul>
+  </section>
+
+  <footer class="wrap" id="contact" data-stop data-c="#FFB3CF" data-icon="mail" data-title="End of the road" data-say="Thanks for making it this far. If any of this helped you, drop me a line at morteza.kiadi@gmail.com." data-say2="Older and messier stuff is on my GitHub.">
+    <div class="foot">
+      <div>
+        <h2>Let's talk</h2>
+        <p>If you're working on agents, LLM infrastructure or Kubernetes, I'd like to hear about it. Email is the best way to reach me: <a href="mailto:morteza.kiadi@gmail.com">morteza.kiadi@gmail.com</a>.</p>
+      </div>
+      <a class="note" href="https://github.com/mortezakiadi">
+        <span class="note-title">Everything else</span>
+        <span class="note-body">The rest of my repos live on GitHub. There's GitOps, EKS, serverless and ML pipeline work, and some old experiments.</span>
+        <span class="note-cta">Open my GitHub</span>
+      </a>
+    </div>
+    <p class="fine">Morteza Kiadi, 2026. The source for this page lives in the <a href="https://github.com/mortezakiadi/aboutme">aboutme repo</a>.</p>
+  </footer>
+</main>
+
+<div class="triplog off" aria-live="polite"><span class="face tl-face" aria-hidden="true"><img src="../avatar.png" width="360" height="360" alt=""><img class="blink" src="../avatar-blink.png" width="360" height="360" alt=""></span><span class="tl-num"></span><span class="tl-title"></span><span class="tl-body"></span></div>
+<script src="../assets/road.js"></script>
+
+<script>
+  // Open all and Close all buttons for each branch
+  document.querySelectorAll(".tree-tools").forEach(function (t) {
+    var list = t.nextElementSibling;
+    t.querySelector("[data-open]").onclick = function () { list.querySelectorAll("details").forEach(function (d) { d.open = true; }); };
+    t.querySelector("[data-close]").onclick = function () { list.querySelectorAll("details").forEach(function (d) { d.open = false; }); };
+  });
+</script>
+</body>
+</html>

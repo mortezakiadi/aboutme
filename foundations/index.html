@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foundations | Morteza Kiadi</title>
-<meta name="description" content="The basics everything else is built on: PyTorch from scratch, how a transformer works, and the ideas behind large distributed systems.">
+<meta name="description" content="The basics I keep coming back to. Python under the hood, PyTorch from scratch, how transformers work, and how big distributed systems stay up.">
 <meta property="og:title" content="Morteza Kiadi">
 <meta property="og:description" content="AI agents, LLMs and the Kubernetes clusters that run them. Projects, notes and diagrams.">
 <meta property="og:type" content="website">
@@ -39,18 +39,18 @@
       <svg class="underline" viewBox="0 0 400 22" aria-hidden="true">
         <path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/>
       </svg>
-      <p class="lede">The basics everything else is built on: PyTorch from scratch, how a transformer works, and the ideas behind large distributed systems.</p>
+      <p class="lede">The basics I keep coming back to. Python under the hood, PyTorch from scratch, how transformers work, and how big distributed systems stay up.</p>
     </div>
   </header>
 
   <section class="wrap wall" id="projects" aria-labelledby="wall-title">
     <div class="wall-head">
       <h2 id="wall-title">The groundwork</h2>
-      <p>Each note opens the guide.</p>
+      <p>Click a note to open it.</p>
     </div>
 
     <!-- Illustrated Advanced Python -->
-    <div class="cluster cluster--green" id="python" data-stop data-c="#BDEBA3" data-icon="wrench" data-title="Illustrated Advanced Python" data-say="I used Python for years before I knew what len(x) or a decorator really does underneath. This course is me finally looking under the hood." data-say2="Every code block in it runs while the course is built, so the output you see is the real output.">
+    <div class="cluster cluster--green" id="python" data-stop data-c="#BDEBA3" data-icon="wrench" data-title="Illustrated Advanced Python" data-say="I wrote Python for years before I knew what len(x) or a decorator actually does. This course is me finally finding out." data-say2="All the code in it runs when the course is built, so the output you see is real.">
       <div class="cluster-head">
         <h3>Illustrated Advanced Python</h3>
       </div>
@@ -58,7 +58,7 @@
         <li class="big">
           <a class="note" style="--r:1.2deg" href="https://mortezakiadi.github.io/advanced-python/">
             <span class="note-title">Illustrated Advanced Python</span>
-            <span class="note-body">A picture-first course for people who already write Python: see what Python does when you write len(x), @decorator, yield or await. It climbs from objects to functions, classes, concurrency and a capstone.</span>
+            <span class="note-body">For people who already write Python and want to know what happens underneath when they write len(x), @decorator, yield or await. It moves from objects to functions, classes and concurrency, and ends with a capstone.</span>
             <span class="note-tags">Guide series, runnable code</span>
             <span class="note-cta">Start the course</span>
           </a>
@@ -67,7 +67,7 @@
     </div>
 
     <!-- Illustrated PyTorch -->
-    <div class="cluster cluster--orange" id="pytorch" data-stop data-c="#FFC777" data-icon="chat" data-title="Illustrated PyTorch" data-say="Building a course from one number in a box made me prove I really understood each step, not just used it." data-say2="Every new word is explained the first time it appears, because that is where I used to get lost.">
+    <div class="cluster cluster--orange" id="pytorch" data-stop data-c="#FFC777" data-icon="chat" data-title="Illustrated PyTorch" data-say="Going from a single number all the way to a small GPT meant I couldn't skip any step I didn't understand." data-say2="I explain each new word the first time it shows up. That's exactly where I used to get lost.">
       <div class="cluster-head">
         <h3>Illustrated PyTorch</h3>
       </div>
@@ -75,7 +75,7 @@
         <li class="big">
           <a class="note" style="--r:-1deg" href="https://mortezakiadi.github.io/pytorch/">
             <span class="note-title">Illustrated PyTorch</span>
-            <span class="note-body">A picture-first course for complete beginners: start with one number in a box and build a small working GPT, one piece per lesson, with every new word explained.</span>
+            <span class="note-body">A course for complete beginners. You start with one number in a box and add a piece each lesson until you have a small working GPT.</span>
             <span class="note-tags">Guide series, 13 lessons, 74 original diagrams, runnable code</span>
             <span class="note-cta">Start the course</span>
           </a>
@@ -84,7 +84,7 @@
     </div>
 
     <!-- AI: deep learning -->
-    <div class="cluster cluster--pink" id="deep-learning" data-stop data-c="#FFB3CF" data-icon="net" data-title="Deep learning" data-say="I understood transformers in pieces, from papers, talks and code. Drawing them one part at a time was how I joined the pieces up." data-say2="Now when I need to check how attention or a mask works, I open my own diagram instead of searching again.">
+    <div class="cluster cluster--pink" id="deep-learning" data-stop data-c="#FFB3CF" data-icon="net" data-title="Deep learning" data-say="I picked up transformers in bits, from papers, talks and other people's code. Drawing each part myself is what finally made it click." data-say2="These days, when I forget how a mask works, I just open my own drawing.">
       <div class="cluster-head">
         <h3>Deep learning and transformer architecture</h3>
         <p class="swipe">Swipe for more</p>
@@ -93,7 +93,7 @@
         <li>
           <a class="note" style="--r:-1.6deg" href="https://mortezakiadi.github.io/attention/tokenization/">
             <span class="note-title">Tokenization and embeddings</span>
-            <span class="note-body">From text to token IDs to learned vectors, with the vocabularies of BERT and GPT-2.</span>
+            <span class="note-body">How text turns into token IDs and then into vectors, using the real BERT and GPT-2 vocabularies.</span>
             <span class="note-tags">Part 1 of 8, diagram</span>
             <span class="note-cta">Read the guide</span>
           </a>
@@ -101,7 +101,7 @@
         <li>
           <a class="note" style="--r:2deg" href="https://mortezakiadi.github.io/attention/positional-encoding/">
             <span class="note-title">Positional encoding</span>
-            <span class="note-body">How a transformer knows word order: the sine and cosine waves, computed and drawn.</span>
+            <span class="note-body">How a transformer knows which word came first. I compute the sine and cosine waves and draw them.</span>
             <span class="note-tags">Part 2 of 8, diagram</span>
             <span class="note-cta">Read the guide</span>
           </a>
@@ -109,7 +109,7 @@
         <li>
           <a class="note" style="--r:-.6deg" href="https://mortezakiadi.github.io/attention/">
             <span class="note-title">Self-attention</span>
-            <span class="note-body">Queries, keys and values with real numbers, the causal mask and multi-head attention.</span>
+            <span class="note-body">Queries, keys and values worked through with real numbers, then the causal mask and multi-head attention.</span>
             <span class="note-tags">Part 3 of 8, diagram</span>
             <span class="note-cta">Read the guide</span>
           </a>
@@ -117,7 +117,7 @@
         <li>
           <a class="note" style="--r:1.3deg" href="https://mortezakiadi.github.io/attention/transformer-block/">
             <span class="note-title">The transformer block</span>
-            <span class="note-body">Attention, feed-forward, residuals and layer norm, post-LN versus pre-LN.</span>
+            <span class="note-body">Attention, feed-forward, residuals and layer norm put together, and why it matters where the norm goes.</span>
             <span class="note-tags">Part 4 of 8, diagram</span>
             <span class="note-cta">Read the guide</span>
           </a>
@@ -141,7 +141,7 @@
         <li>
           <a class="note" style="--r:-2deg" href="https://mortezakiadi.github.io/zero-shot-classification/">
             <span class="note-title">Zero-shot classification</span>
-            <span class="note-body">Three ways to classify into labels the model never trained on.</span>
+            <span class="note-body">Three ways to sort text into labels the model never saw in training.</span>
             <span class="note-tags">Part 7 of 8, diagram</span>
             <span class="note-cta">Read the guide</span>
           </a>
@@ -149,7 +149,7 @@
         <li>
           <a class="note" style="--r:.8deg" href="https://mortezakiadi.github.io/encoder-customization/">
             <span class="note-title">Encoder customization</span>
-            <span class="note-body">A decision guide: use as is, add a classifier, fine-tune, or go zero-shot.</span>
+            <span class="note-body">Should you use an encoder as is, add a classifier, fine-tune it or go zero-shot? This helps you choose.</span>
             <span class="note-tags">Part 8 of 8, diagram</span>
             <span class="note-cta">Read the guide</span>
           </a>
@@ -159,7 +159,7 @@
 
 
     <!-- Distributed systems -->
-    <div class="cluster cluster--pink" id="distributed-systems" data-stop data-c="#FFB3CF" data-icon="nodes" data-title="Distributed systems" data-say="Ideas like quorums and Raft were scattered across books, papers and old notes. I drew them in one place so they connect." data-say2="Working the numbers out myself is how I know I&#x27;ve understood a topic, rather than just read about it.">
+    <div class="cluster cluster--pink" id="distributed-systems" data-stop data-c="#FFB3CF" data-icon="nodes" data-title="Distributed systems" data-say="I'd read about quorums and Raft in lots of places but never seen them side by side. So I drew them together." data-say2="I did the maths for each one by hand. That&#x27;s how I know I actually get it.">
       <div class="cluster-head">
         <h3>Distributed systems</h3>
       </div>
@@ -167,7 +167,7 @@
         <li class="big">
           <a class="note" style="--r:-1.4deg" href="https://mortezakiadi.github.io/Distributed-Systems-/">
             <span class="note-title">Distributed systems, illustrated</span>
-            <span class="note-body">My guide to the ideas every large system is built on: replication, quorums, Raft, sharding, consistent hashing, distributed transactions, CRDTs, idempotency, retries and multi-region failover, with the numbers worked out.</span>
+            <span class="note-body">The ideas that keep big systems running, drawn out and worked through with real numbers. It covers replication, quorums, Raft, sharding, consistent hashing, distributed transactions, CRDTs, idempotency, retries and multi-region failover.</span>
             <span class="note-tags">Guide series, 14 parts, 96 original diagrams</span>
             <span class="note-cta">Read the guides</span>
           </a>
@@ -176,15 +176,15 @@
     </div>
   </section>
 
-  <footer class="wrap" id="contact" data-stop data-c="#FFB3CF" data-icon="mail" data-title="End of the road" data-say="Thanks for coming along! If something here helps you, I&#x27;d love to hear about it at morteza.kiadi@gmail.com." data-say2="Anything older or still messy lives on my GitHub. That&#x27;s the part of the map I haven&#x27;t tidied yet.">
+  <footer class="wrap" id="contact" data-stop data-c="#FFB3CF" data-icon="mail" data-title="End of the road" data-say="Thanks for making it this far. If any of this helped you, drop me a line at morteza.kiadi@gmail.com." data-say2="Older and messier stuff is on my GitHub.">
     <div class="foot">
       <div>
         <h2>Let's talk</h2>
-        <p>I'm always happy to compare notes on AI agents, LLM infrastructure or Kubernetes. The quickest way to reach me is by email at <a href="mailto:morteza.kiadi@gmail.com">morteza.kiadi@gmail.com</a>.</p>
+        <p>If you're working on agents, LLM infrastructure or Kubernetes, I'd like to hear about it. Email is the best way to reach me: <a href="mailto:morteza.kiadi@gmail.com">morteza.kiadi@gmail.com</a>.</p>
       </div>
       <a class="note" href="https://github.com/mortezakiadi">
         <span class="note-title">Everything else</span>
-        <span class="note-body">More repos on GitHub: GitOps, EKS, serverless, ML pipelines and older experiments.</span>
+        <span class="note-body">The rest of my repos live on GitHub. There's GitOps, EKS, serverless and ML pipeline work, and some old experiments.</span>
         <span class="note-cta">Open my GitHub</span>
       </a>
     </div>

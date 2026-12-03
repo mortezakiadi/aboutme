@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Machine learning on AWS | Morteza Kiadi</title>
-<meta name="description" content="Patterns I reuse on Amazon SageMaker: MLOps maturity, deployment strategies and a locked-down data science environment.">
+<meta name="description" content="The SageMaker setups I keep reusing. They cover how mature your MLOps is, safe ways to roll out a model, and a data science environment with no open internet.">
 <meta property="og:title" content="Morteza Kiadi">
 <meta property="og:description" content="AI agents, LLMs and the Kubernetes clusters that run them. Projects, notes and diagrams.">
 <meta property="og:type" content="website">
@@ -39,18 +39,18 @@
       <svg class="underline" viewBox="0 0 400 22" aria-hidden="true">
         <path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/>
       </svg>
-      <p class="lede">Patterns I reuse on Amazon SageMaker: MLOps maturity, deployment strategies and a locked-down data science environment.</p>
+      <p class="lede">The SageMaker setups I keep reusing. They cover how mature your MLOps is, safe ways to roll out a model, and a data science environment with no open internet.</p>
     </div>
   </header>
 
   <section class="wrap wall" id="projects" aria-labelledby="wall-title">
     <div class="wall-head">
       <h2 id="wall-title">Things I've worked on</h2>
-      <p>Each note opens the site.</p>
+      <p>Click a note to open it.</p>
     </div>
 
     <!-- AWS -->
-    <div class="cluster cluster--green" id="aws" data-stop data-c="#BDEBA3" data-icon="cloud" data-title="Machine learning on AWS" data-say="My SageMaker work was spread across many projects. I collected the patterns I kept reusing so I can find them again." data-say2="I ran each pattern myself before writing it down. Notes I haven&#x27;t tested are just guesses.">
+    <div class="cluster cluster--green" id="aws" data-stop data-c="#BDEBA3" data-icon="cloud" data-title="Machine learning on AWS" data-say="I did SageMaker work on lots of projects and kept reusing the same few patterns. These are those patterns." data-say2="I ran every one of them myself before writing it up.">
       <div class="cluster-head">
         <h3>Machine learning on AWS</h3>
         <p class="swipe">Swipe for more</p>
@@ -59,7 +59,7 @@
         <li>
           <a class="note" style="--r:1.8deg" href="https://mortezakiadi.github.io/MLOPs-Maturity/">
             <span class="note-title">MLOps maturity</span>
-            <span class="note-body">The four phases of MLOps on SageMaker, one diagram each, and a self-assessment that scores 28 practices.</span>
+            <span class="note-body">The four stages of MLOps on SageMaker, with a diagram for each. There's also a self-check that scores you on 28 practices.</span>
             <span class="note-tags">Amazon SageMaker, diagrams, self-assessment</span>
             <span class="note-cta">Open the site</span>
           </a>
@@ -67,7 +67,7 @@
         <li>
           <a class="note" style="--r:-2.2deg" href="https://mortezakiadi.github.io/SageMaker-Deployment-Patterns/">
             <span class="note-title">SageMaker deployment patterns</span>
-            <span class="note-body">A/B and shadow tests, canary, linear and rolling updates with auto-rollback, as Python functions and a CLI with a dry-run mode.</span>
+            <span class="note-body">A/B and shadow tests, plus canary, linear and rolling updates that roll back by themselves. It comes as Python functions and a CLI with a dry-run mode.</span>
             <span class="note-tags">Amazon SageMaker, Python, CLI</span>
             <span class="note-cta">Open the site</span>
           </a>
@@ -75,7 +75,7 @@
         <li>
           <a class="note" style="--r:.8deg" href="https://mortezakiadi.github.io/secured-data-science-env/">
             <span class="note-title">Secured data science environment</span>
-            <span class="note-body">SageMaker Studio with no direct internet, firewall-inspected egress, private VPC endpoints and an S3 data perimeter.</span>
+            <span class="note-body">SageMaker Studio, locked down. It has no direct internet, outbound traffic goes through a firewall, and data stays behind private VPC endpoints and an S3 perimeter.</span>
             <span class="note-tags">SageMaker Studio, AWS Network Firewall, security</span>
             <span class="note-cta">Open the site</span>
           </a>
@@ -85,15 +85,15 @@
 
   </section>
 
-  <footer class="wrap" id="contact" data-stop data-c="#FFB3CF" data-icon="mail" data-title="End of the road" data-say="Thanks for coming along! If something here helps you, I&#x27;d love to hear about it at morteza.kiadi@gmail.com." data-say2="Anything older or still messy lives on my GitHub. That&#x27;s the part of the map I haven&#x27;t tidied yet.">
+  <footer class="wrap" id="contact" data-stop data-c="#FFB3CF" data-icon="mail" data-title="End of the road" data-say="Thanks for making it this far. If any of this helped you, drop me a line at morteza.kiadi@gmail.com." data-say2="Older and messier stuff is on my GitHub.">
     <div class="foot">
       <div>
         <h2>Let's talk</h2>
-        <p>I'm always happy to compare notes on AI agents, LLM infrastructure or Kubernetes. The quickest way to reach me is by email at <a href="mailto:morteza.kiadi@gmail.com">morteza.kiadi@gmail.com</a>.</p>
+        <p>If you're working on agents, LLM infrastructure or Kubernetes, I'd like to hear about it. Email is the best way to reach me: <a href="mailto:morteza.kiadi@gmail.com">morteza.kiadi@gmail.com</a>.</p>
       </div>
       <a class="note" href="https://github.com/mortezakiadi">
         <span class="note-title">Everything else</span>
-        <span class="note-body">More repos on GitHub: GitOps, EKS, serverless, ML pipelines and older experiments.</span>
+        <span class="note-body">The rest of my repos live on GitHub. There's GitOps, EKS, serverless and ML pipeline work, and some old experiments.</span>
         <span class="note-cta">Open my GitHub</span>
       </a>
     </div>
