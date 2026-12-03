@@ -5,7 +5,7 @@ A small site about my work on AI agents, LLMs and Kubernetes. The home page is a
 
 ## Where things live
 - `index.html`: the home map, the stack diagram, skills and contact.
-- `foundations/`, `agents/`, `data/`, `llms/`, `kubernetes/`, `aws/`: one page per topic.
+- `foundations/`, `agents/`, `data/`, `llms/`, `research/`, `kubernetes/` (deep dives), `designs/`, `aws/`: one page per topic.
 - `assets/site.css`: the shared styles. `assets/road.js`: the road and the trip log.
 
 ## Adding a stop to the road
@@ -17,7 +17,7 @@ Give any section or project group `data-stop` plus a colour, an icon and two tri
 Icons: robot, db, net, chat, cloud, helm, nodes, blueprint, doc, wrench, mail.
 
 ## Making a design private
-In `kubernetes/index.html`, add `data-private` to the design's `<li>`:
+In `designs/index.html`, add `data-private` to the design's `<li>`:
 ```html
 <li id="design-sandboxing" data-private>
 ```

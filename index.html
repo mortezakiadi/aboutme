@@ -20,8 +20,8 @@
     var h = location.hash.slice(1); if (!h) return;
     var map = { agents: "agents/", data: "data/", "deep-learning": "foundations/#deep-learning", llms: "llms/",
       aws: "aws/", kubernetes: "kubernetes/", "distributed-systems": "foundations/#distributed-systems",
-      "deep-dives": "kubernetes/#deep-dives", designs: "kubernetes/#designs", publications: "llms/#publications" };
-    var to = map[h] || (/^designs?-/.test(h) ? "kubernetes/#" + h : null);
+      "deep-dives": "kubernetes/#deep-dives", designs: "designs/", publications: "research/#publications" };
+    var to = map[h] || (/^designs?-/.test(h) ? "designs/#" + h : null);
     if (to) location.replace(to);
   })();
 </script>
@@ -34,11 +34,13 @@
     <a href="foundations/">Foundations</a>
     <a href="agents/">AI agents</a>
     <a href="data/">Data</a>
-    <a href="llms/">LLMs and research</a>
-    <a href="kubernetes/">Kubernetes and GPUs</a>
+    <a href="llms/">LLMs</a>
+    <a href="research/">Research</a>
+    <a href="kubernetes/">Kubernetes deep dives</a>
+    <a href="designs/">Platform designs</a>
     <a href="aws/">AWS</a>
     <a href="#skills">Skills</a>
-    <a href="#contact">Contact</a>
+    <a href="mailto:morteza.kiadi@gmail.com">Email: morteza.kiadi@gmail.com</a>
   </nav>
 
   <header class="wrap hero">
@@ -54,7 +56,6 @@
 
       <div class="actions">
         <a class="btn btn--solid" href="https://github.com/mortezakiadi">Open my GitHub</a>
-        <a class="btn" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/">Read my Kubernetes blog</a>
         <a class="btn" href="mailto:morteza.kiadi@gmail.com">Email me</a>
         <!-- Add more when ready, for example:
         <a class="btn" href="https://www.linkedin.com/in/YOUR-NAME/">LinkedIn</a>
@@ -76,7 +77,7 @@
       <g transform="translate(0 66)">
 
       <!-- GPUs (drawn first) -->
-      <a class="layer" href="kubernetes/#designs-gpu" aria-label="GPUs: GPU scheduling, reliability and cost designs">
+      <a class="layer" href="designs/#designs-gpu" aria-label="GPUs: GPU scheduling, reliability and cost designs">
         <g transform="translate(0 66)">
           <rect class="pop f-blue" style="--d:.35s" x="47" y="290" width="288" height="54"/>
           <path class="draw" pathLength="1" style="--d:0s" d="M40 285 L331 283 L333 340 L39 341 Z"/>
@@ -106,7 +107,7 @@
       </a>
 
       <!-- Training and serving -->
-      <a class="layer" href="kubernetes/#designs-training" aria-label="Training and serving: training, post-training and serving designs">
+      <a class="layer" href="designs/#designs-training" aria-label="Training and serving: training, post-training and serving designs">
         <g transform="translate(0 66)">
           <rect class="pop f-orange" style="--d:.72s" x="47" y="92" width="288" height="54"/>
           <path class="draw" pathLength="1" style="--d:.45s" d="M40 86 L331 88 L332 142 L39 143 Z"/>
@@ -164,7 +165,7 @@
           <a class="note" style="--r:-1.2deg" href="foundations/">
             <span class="note-title">Foundations</span>
             <span class="note-body">The groundwork the rest builds on.</span>
-            <ul class="inside"><li>Illustrated PyTorch, 13 lessons</li><li>Transformer architecture, 8 parts</li><li>Distributed systems, 14 parts</li></ul>
+            <ul class="inside"><li>Illustrated Advanced Python (being written)</li><li>Illustrated PyTorch, 13 lessons</li><li>Deep learning and transformers, 8 parts</li><li>Distributed systems, 14 parts</li></ul>
             <span class="note-cta">Open the page</span>
           </a>
         </li>
@@ -205,14 +206,30 @@
 
     <div class="cluster cluster--orange" id="topic-llms" data-stop data-c="#FFC777" data-icon="chat" data-title="Large language models" data-say="My LLM notes used to live in notebooks, bookmarks and scraps of code. Putting them here gave me one place to look things up." data-say2="I trained the adapter and ran the alignment pipeline myself, so the notes match what really happened.">
       <div class="cluster-head">
-        <h3>LLMs and research</h3>
+        <h3>Large language models</h3>
       </div>
       <ul class="notes">
         <li class="big">
           <a class="note" style="--r:1.4deg" href="llms/">
-            <span class="note-title">LLMs and research</span>
-            <span class="note-body">Research notes, fine-tuning, alignment and papers.</span>
-            <ul class="inside"><li>My AI research, 20 parts</li><li>Fine-tuning LLMs on one GPU</li><li>Alignment framework</li><li>5 publications</li></ul>
+            <span class="note-title">Large language models</span>
+            <span class="note-body">Fine-tuning and aligning models, hands on.</span>
+            <ul class="inside"><li>Fine-tuning LLMs on one GPU</li><li>Alignment framework</li></ul>
+            <span class="note-cta">Open the page</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="cluster cluster--yellow" id="topic-research" data-stop data-c="#FFC777" data-icon="doc" data-title="AI research notes" data-say="Memory, precision, scaling laws and the KV cache kept coming up, and I kept redoing the same sums. These notes keep the numbers worked out." data-say2="Each part starts from a picture, because that is how I check I really understand it.">
+      <div class="cluster-head">
+        <h3>Research</h3>
+      </div>
+      <ul class="notes">
+        <li class="big">
+          <a class="note" style="--r:-1deg" href="research/">
+            <span class="note-title">Research</span>
+            <span class="note-body">Illustrated research notes and my papers.</span>
+            <ul class="inside"><li>My AI research, 20 parts</li><li>5 publications</li></ul>
             <span class="note-cta">Open the page</span>
           </a>
         </li>
@@ -221,14 +238,30 @@
 
     <div class="cluster cluster--blue" id="topic-kubernetes" data-stop data-c="#A6DCF7" data-icon="helm" data-title="Kubernetes and GPUs" data-say="The same GPU scheduling questions kept coming back. I built kube-sched-advisor so the answers live in a tool, not only in my head." data-say2="I tested both on real EKS clusters because I wanted notes I can rely on, not ones that only work on paper.">
       <div class="cluster-head">
-        <h3>Kubernetes and GPUs</h3>
+        <h3>Kubernetes deep dives</h3>
       </div>
       <ul class="notes">
         <li class="big">
-          <a class="note" style="--r:-1deg" href="kubernetes/">
-            <span class="note-title">Kubernetes and GPUs</span>
-            <span class="note-body">Scheduling, isolating and running AI on EKS.</span>
-            <ul class="inside"><li>kube-sched-advisor</li><li>18 deep dives and 7 notes on LLMs in production</li><li>40 platform designs</li></ul>
+          <a class="note" style="--r:1.6deg" href="kubernetes/">
+            <span class="note-title">Kubernetes deep dives</span>
+            <span class="note-body">How Kubernetes and EKS run AI workloads.</span>
+            <ul class="inside"><li>kube-sched-advisor</li><li>18 deep dives</li><li>7 notes on LLMs in production</li></ul>
+            <span class="note-cta">Open the page</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="cluster cluster--blue" id="topic-designs" data-stop data-c="#FFE873" data-icon="blueprint" data-title="Platform designs" data-say="Designs used to stay in my head or in scattered docs. Writing each one out keeps the reasoning and the trade-offs, not just the result." data-say2="Building 17 of them on AWS was my check that a design holds up. The blue ones are open on my blog; email me for the rest.">
+      <div class="cluster-head">
+        <h3>Platform designs</h3>
+      </div>
+      <ul class="notes">
+        <li class="big">
+          <a class="note" style="--r:-1.4deg" href="designs/">
+            <span class="note-title">Platform designs</span>
+            <span class="note-body">Complete designs, one use case at a time.</span>
+            <ul class="inside"><li>40 designs in 7 groups</li><li>17 built and tested on AWS</li></ul>
             <span class="note-cta">Open the page</span>
           </a>
         </li>
@@ -241,7 +274,7 @@
       </div>
       <ul class="notes">
         <li class="big">
-          <a class="note" style="--r:1.6deg" href="aws/">
+          <a class="note" style="--r:1.1deg" href="aws/">
             <span class="note-title">Machine learning on AWS</span>
             <span class="note-body">Patterns I reuse on Amazon SageMaker.</span>
             <ul class="inside"><li>MLOps maturity</li><li>SageMaker deployment patterns</li><li>Secured data science environment</li></ul>

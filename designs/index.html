@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform designs | Morteza Kiadi</title>
+<meta name="description" content="40 complete platform designs for training, serving and running AI on Kubernetes, 17 of them built and tested on AWS.">
+<meta property="og:title" content="Morteza Kiadi">
+<meta property="og:description" content="AI agents, LLMs and the Kubernetes clusters that run them. Projects, notes and diagrams.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFE873' transform='rotate(-7 16 16)'/%3E%3Cpath d='M9 13h13M9 18h9' stroke='%231F2A4D' stroke-width='2' stroke-linecap='round' transform='rotate(-7 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<main>
+  <nav class="wrap menu" aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../foundations/">Foundations</a>
+    <a href="../agents/">AI agents</a>
+    <a href="../data/">Data</a>
+    <a href="../llms/">LLMs</a>
+    <a href="../research/">Research</a>
+    <a href="../kubernetes/">Kubernetes deep dives</a>
+    <a href="../designs/" aria-current="page">Platform designs</a>
+    <a href="../aws/">AWS</a>
+    <a href="../#skills">Skills</a>
+    <a href="mailto:morteza.kiadi@gmail.com">Email: morteza.kiadi@gmail.com</a>
+  </nav>
+
+  <header class="wrap hero page-hero">
+    <div>
+      <a class="back" href="../">&larr; Back to the map</a>
+      <h1>Platform designs</h1>
+      <svg class="underline" viewBox="0 0 400 22" aria-hidden="true">
+        <path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/>
+      </svg>
+      <p class="lede">40 complete platform designs for training, serving and running AI on Kubernetes, 17 of them built and tested on AWS.</p>
+    </div>
+  </header>
+
+  <section class="wrap blog" id="designs" data-stop data-c="#FFE873" data-icon="blueprint" data-title="Platform designs" data-say="Designs used to stay in my head or in scattered docs. Writing each one out keeps the reasoning and the trade-offs, not just the result." data-say2="Building 17 of them on AWS was my check that a design holds up. The blue ones are open on my blog; email me for the rest." aria-labelledby="designs-title">
+    <div class="blog-head">
+      <h2 id="designs-title">Platform designs</h2>
+      <p>Complete platform designs, one use case at a time: requirements, threat model, architecture, configuration and the trade-offs behind each choice.</p>
+    </div>
+    <p class="legend"><span class="d-public">Highlighted in blue: public, read it on the blog</span><span class="d-tested">Built and tested on AWS</span></p>
+    <!--
+      To make a design private, add data-private to its <li>, for example:
+        <li id="design-sandboxing" data-private>
+      Its name stays on the page, but it stops linking to the blog and shows
+      "Contact me for more information" instead.
+    -->
+    <div class="design-groups">
+        <div class="card design-group">
+          <h3 class="group-name">Agents and sandboxes</h3>
+          <ul class="design-list">
+            <li id="design-sandboxing"><span class="d-num">01</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-sandboxing">Sandboxing and secure execution</a>
+                <span class="d-sub">Sandboxing and secure execution for agents and untrusted code</span>
+                <span class="d-meta">
+                  <span class="d-tested">Built and tested on Amazon EKS</span>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-agent-state"><span class="d-num">04</span>
+              <div class="d-body">
+                <span class="d-title">Long-running agent state</span>
+                <span class="d-sub">State management for long-running agents</span>
+                <span class="d-meta">
+                  <span class="d-tested">Built and tested on Amazon EKS</span>
+                </span>
+              </div>
+            </li>
+            <li id="design-sandbox-worlds"><span class="d-num">30</span>
+              <div class="d-body">
+                <span class="d-title">Sandboxed multi-agent worlds</span>
+                <span class="d-sub">Scalable sandboxed worlds for realistic multi-agent, multi-node, multi-user tasks</span>
+                <span class="d-meta">
+                  <span class="d-tested">Built and tested on Amazon EKS</span>
+                </span>
+              </div>
+            </li>
+            <li id="design-agent-inspection"><span class="d-num">34</span>
+              <div class="d-body">
+                <span class="d-title">Agent-assisted behavior inspection</span>
+                <span class="d-sub">Agent-assisted workflows for inspecting model behavior</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+            <li id="design-ai-for-ml-rnd"><span class="d-num">35</span>
+              <div class="d-body">
+                <span class="d-title">AI that automates ML R&amp;D</span>
+                <span class="d-sub">Autonomous agents that speed up AI research and engineering</span>
+                <span class="d-meta">
+                  <span class="d-tested">Built and tested on Amazon EKS</span>
+                </span>
+              </div>
+            </li>
+            <li id="design-coding-agents"><span class="d-num">37</span>
+              <div class="d-body">
+                <span class="d-title">Infrastructure for coding agents</span>
+                <span class="d-sub">Infrastructure for coding agents: identity, task environments, verification and a company knowledge base</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="card design-group">
+          <h3 class="group-name">Platform and networking</h3>
+          <ul class="design-list">
+            <li id="design-multicluster"><span class="d-num">02</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-multicluster">Multi-cluster CPU and GPU platform</a>
+                <span class="d-sub">Operating CPU and GPU clusters as one compute platform</span>
+                <span class="d-meta">
+                  <span class="d-tested">Built and tested on Amazon EKS</span>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-networking"><span class="d-num">05</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-networking">Networking across clouds and clusters</a>
+                <span class="d-sub">The networking layer across clouds, clusters and hosts</span>
+                <span class="d-meta">
+                  <span class="d-tested">Built and tested on AWS (EKS, Cloud WAN, VPC Lattice)</span>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-multicloud-fleet"><span class="d-num">18</span>
+              <div class="d-body">
+                <span class="d-title">Multi-cloud GPU fleet</span>
+                <span class="d-sub">A multi-cloud GPU fleet that researchers don&#x27;t have to think about</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+            <li id="design-tenant-platform"><span class="d-num">27</span>
+              <div class="d-body">
+                <span class="d-title">Multi-tenant platform services</span>
+                <span class="d-sub">A multi-tenant platform between engineers and the outside world</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="card design-group" id="designs-training">
+          <h3 class="group-name">Training and post-training</h3>
+          <ul class="design-list">
+            <li id="design-training-inference"><span class="d-num">03</span>
+              <div class="d-body">
+                <span class="d-title">Training and inference infrastructure</span>
+                <span class="d-meta">
+                  <span class="d-tested">Built and tested on Amazon EKS</span>
+                </span>
+              </div>
+            </li>
+            <li id="design-post-training"><span class="d-num">06</span>
+              <div class="d-body">
+                <span class="d-title">Post-training recipes</span>
+                <span class="d-sub">A platform for post-training recipes (SFT, RL and distillation)</span>
+                <span class="d-meta">
+                  <span class="d-tested">Built and tested on Amazon EKS</span>
+                </span>
+              </div>
+            </li>
+            <li id="design-scaling-rl"><span class="d-num">07</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-scaling-rl">Scaling RL</a>
+                <span class="d-sub">Scaling RL beyond the small-run regime</span>
+                <span class="d-meta">
+                  <span class="d-tested">Built and tested on AWS (EKS, vLLM, asynchronous GRPO)</span>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-long-horizon"><span class="d-num">08</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-long-horizon">Long-horizon reasoning</a>
+                <span class="d-sub">Training for long-horizon reasoning</span>
+                <span class="d-meta">
+                  <span class="d-tested">Built and tested on Amazon EKS</span>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+            <li id="design-off-policy"><span class="d-num">09</span>
+              <div class="d-body">
+                <span class="d-title">Off-policy and async training</span>
+                <span class="d-sub">Off-policy and asynchronous training</span>
+                <span class="d-meta">
+                  <span class="d-tested">Built and tested on AWS (EKS, vLLM, off-policy GRPO)</span>
+                </span>
+              </div>
+            </li>
+            <li id="design-multi-task"><span class="d-num">11</span>
+              <div class="d-body">
+                <span class="d-title">Multi-task post-training</span>
+                <span class="d-sub">Multi-task post-training across task families</span>
+                <span class="d-meta">
+                  <span class="d-tested">Built and tested on AWS (EKS, vLLM, multi-task GRPO)</span>
+                </span>
+              </div>
+            </li>
+            <li id="design-experiment-analysis"><span class="d-num">12</span>
+              <div class="d-body">
+                <span class="d-title">Experiment analysis and debugging</span>
+                <span class="d-sub">Experiment analysis and debugging for post-training</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+            <li id="design-end-to-end"><span class="d-num">13</span>
+              <div class="d-body">
+                <span class="d-title">End-to-end execution</span>
+                <span class="d-sub">End-to-end execution, from idea to production-scale runs</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+            <li id="design-reliable-rl-infra"><span class="d-num">14</span>
+              <div class="d-body">
+                <span class="d-title">Reliable RL infrastructure</span>
+                <span class="d-sub">Reliable infrastructure for large-scale RL training</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+            <li id="design-distributed-training"><span class="d-num">20</span>
+              <div class="d-body">
+                <span class="d-title">Distributed training, fast checkpoints</span>
+                <span class="d-sub">Distributed training on PyTorch, Ray and Megatron with fast checkpointing and model loading</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="card design-group">
+          <h3 class="group-name">Data, rewards and feedback</h3>
+          <ul class="design-list">
+            <li id="design-verification"><span class="d-num">10</span>
+              <div class="d-body">
+                <span class="d-title">Verification and reward quality</span>
+                <span class="d-meta">
+                  <span class="d-tested">Built and tested on Amazon EKS</span>
+                </span>
+              </div>
+            </li>
+            <li id="design-feedback-loop"><span class="d-num">16</span>
+              <div class="d-body">
+                <span class="d-title">Human feedback pipelines</span>
+                <span class="d-sub">Data collection and feedback pipelines: from human signal to reward models to training</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+            <li id="design-lh-data-pipelines"><span class="d-num">28</span>
+              <div class="d-body">
+                <span class="d-title">Long-horizon RL data pipelines</span>
+                <span class="d-sub">Automated data collection pipelines for long-horizon RL tasks</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+            <li id="design-reward-hacking"><span class="d-num">29</span>
+              <div class="d-body">
+                <span class="d-title">Defending against reward hacking</span>
+                <span class="d-sub">Systems that identify and prevent reward hacking</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="card design-group">
+          <h3 class="group-name">Evaluation</h3>
+          <ul class="design-list">
+            <li id="design-eval-infra"><span class="d-num">15</span>
+              <div class="d-body">
+                <span class="d-title">Evaluation and benchmarking infrastructure</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+            <li id="design-env-influence"><span class="d-num">31</span>
+              <div class="d-body">
+                <span class="d-title">Environment influence on behavior</span>
+                <span class="d-sub">Estimating how training environments shape production model behavior</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+            <li id="design-realistic-evals"><span class="d-num">32</span>
+              <div class="d-body">
+                <span class="d-title">Realistic capability evaluation</span>
+                <span class="d-sub">Evaluation frameworks that measure capabilities along realistic axes</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+            <li id="design-continuous-evals"><span class="d-num">33</span>
+              <div class="d-body">
+                <span class="d-title">Continuous evals and regression detection</span>
+                <span class="d-sub">Continuous eval pipelines and fast regression detection</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="card design-group">
+          <h3 class="group-name">Serving and inference</h3>
+          <ul class="design-list">
+            <li id="design-llm-serving"><span class="d-num">21</span>
+              <div class="d-body">
+                <span class="d-title">High-throughput LLM serving</span>
+                <span class="d-sub">Deploying and tuning high-throughput LLM serving</span>
+                <span class="d-meta">
+                  <span class="d-tested">Built and tested on AWS (EKS, vLLM, four T4 GPUs)</span>
+                </span>
+              </div>
+            </li>
+            <li id="design-serving-benchmarks"><span class="d-num">22</span>
+              <div class="d-body">
+                <span class="d-title">Serving benchmarks and baselines</span>
+                <span class="d-sub">Benchmarking and traffic replay for LLM serving, with per-config baselines</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+            <li id="design-inference-cloud-parity"><span class="d-num">39</span>
+              <div class="d-body">
+                <span class="d-title">Inference on cloud platforms in lockstep</span>
+                <span class="d-sub">Shipping inference to cloud platforms in lockstep: new architectures, feature parity, drift, CI/CD with shadow traffic, and validation on a shared accelerator pool (on AWS)</span>
+                <span class="d-meta">
+                  <span class="d-tested">Built and tested on AWS (EKS, one serving release on two platforms)</span>
+                </span>
+              </div>
+            </li>
+            <li id="design-engine-comparison"><span class="d-num">40</span>
+              <div class="d-body">
+                <a class="d-title" href="https://mortezakiadi.github.io/Kubernetes-deep-dives/#design-engine-comparison">Comparing inference engines</a>
+                <span class="d-sub">Running and comparing multiple inference engines fairly</span>
+                <span class="d-meta">
+                  <span class="d-tested">Built and tested on AWS (EKS, vLLM, SGLang and TensorRT-LLM)</span>
+                  <a class="d-contact" href="#contact">Contact me for more information</a>
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="card design-group" id="designs-gpu">
+          <h3 class="group-name">GPU scheduling, reliability and cost</h3>
+          <ul class="design-list">
+            <li id="design-gpu-scheduling"><span class="d-num">17</span>
+              <div class="d-body">
+                <span class="d-title">Scheduling that keeps accelerators busy</span>
+                <span class="d-meta">
+                  <span class="d-tested">Built and tested on Amazon EKS</span>
+                </span>
+              </div>
+            </li>
+            <li id="design-scheduling-impact"><span class="d-num">19</span>
+              <div class="d-body">
+                <span class="d-title">Proving utilization gains</span>
+                <span class="d-sub">Building a scheduling layer that measurably raises accelerator utilization</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+            <li id="design-health-remediation"><span class="d-num">23</span>
+              <div class="d-body">
+                <span class="d-title">Health checks and remediation</span>
+                <span class="d-sub">Health checks across layers and automated remediation that survives fault storms</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+            <li id="design-gpu-observability"><span class="d-num">24</span>
+              <div class="d-body">
+                <span class="d-title">GPU observability: rules and alerts</span>
+                <span class="d-sub">Instrumenting fleet utilization with DCGM, Prometheus and Grafana</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+            <li id="design-cost-capacity"><span class="d-num">25</span>
+              <div class="d-body">
+                <span class="d-title">Cost attribution and capacity</span>
+                <span class="d-sub">A warehouse for utilization and spend: attribution to teams and workloads, and capacity planning</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+            <li id="design-cost-programs"><span class="d-num">26</span>
+              <div class="d-body">
+                <span class="d-title">Cost programs with measured savings</span>
+                <span class="d-sub">Autoscaling, rightsizing and idle-capacity recovery with measurable cost results</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+            <li id="design-cross-stack"><span class="d-num">36</span>
+              <div class="d-body">
+                <span class="d-title">Cross-stack optimization</span>
+                <span class="d-sub">Closing loops across the stack: finding the highest-leverage improvements and optimizing across layers</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+            <li id="design-efficiency-programs"><span class="d-num">38</span>
+              <div class="d-body">
+                <span class="d-title">Efficiency programs and per-config baselines</span>
+                <span class="d-sub">Efficiency programs: per-config baselines, stranding, unused capacity and job-level utilization across training, inference and eval</span>
+                <span class="d-meta">
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+    </div>
+  </section>
+
+  <footer class="wrap" id="contact" data-stop data-c="#FFB3CF" data-icon="mail" data-title="End of the road" data-say="Thanks for coming along! If something here helps you, I&#x27;d love to hear about it at morteza.kiadi@gmail.com." data-say2="Anything older or still messy lives on my GitHub. That&#x27;s the part of the map I haven&#x27;t tidied yet.">
+    <div class="foot">
+      <div>
+        <h2>Let's talk</h2>
+        <p>I'm always happy to compare notes on AI agents, LLM infrastructure or Kubernetes. The quickest way to reach me is by email at <a href="mailto:morteza.kiadi@gmail.com">morteza.kiadi@gmail.com</a>.</p>
+      </div>
+      <a class="note" href="https://github.com/mortezakiadi">
+        <span class="note-title">Everything else</span>
+        <span class="note-body">More repos on GitHub: GitOps, EKS, serverless, ML pipelines and older experiments.</span>
+        <span class="note-cta">Open my GitHub</span>
+      </a>
+    </div>
+    <p class="fine">Morteza Kiadi, 2026. The source for this page lives in the <a href="https://github.com/mortezakiadi/aboutme">aboutme repo</a>.</p>
+  </footer>
+</main>
+
+<div class="triplog off" aria-live="polite"><span class="face tl-face" aria-hidden="true"><img src="../avatar.png" width="360" height="360" alt=""><img class="blink" src="../avatar-blink.png" width="360" height="360" alt=""></span><span class="tl-num"></span><span class="tl-title"></span><span class="tl-body"></span></div>
+<script src="../assets/road.js"></script>
+
+</body>
+</html>
