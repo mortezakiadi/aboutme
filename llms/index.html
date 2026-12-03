@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLMs and research | Morteza Kiadi</title>
+<meta name="description" content="My illustrated research notes on LLMs, fine-tuning and alignment projects, and my published papers.">
+<meta property="og:title" content="Morteza Kiadi">
+<meta property="og:description" content="AI agents, LLMs and the Kubernetes clusters that run them. Projects, notes and diagrams.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFE873' transform='rotate(-7 16 16)'/%3E%3Cpath d='M9 13h13M9 18h9' stroke='%231F2A4D' stroke-width='2' stroke-linecap='round' transform='rotate(-7 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<main>
+  <nav class="wrap menu" aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../foundations/">Foundations</a>
+    <a href="../agents/">AI agents</a>
+    <a href="../data/">Data</a>
+    <a href="../llms/" aria-current="page">LLMs and research</a>
+    <a href="../kubernetes/">Kubernetes and GPUs</a>
+    <a href="../aws/">AWS</a>
+    <a href="../#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header class="wrap hero page-hero">
+    <div>
+      <a class="back" href="../">&larr; Back to the map</a>
+      <h1>LLMs and research</h1>
+      <svg class="underline" viewBox="0 0 400 22" aria-hidden="true">
+        <path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/>
+      </svg>
+      <p class="lede">My illustrated research notes on LLMs, fine-tuning and alignment projects, and my published papers.</p>
+    </div>
+  </header>
+
+  <section class="wrap wall" id="projects" aria-labelledby="wall-title">
+    <div class="wall-head">
+      <h2 id="wall-title">Things I've worked on</h2>
+      <p>Each note opens the project.</p>
+    </div>
+
+    <!-- LLMs -->
+    <div class="cluster cluster--orange" id="llms" data-stop data-c="#FFC777" data-icon="chat" data-title="Large language models" data-say="My LLM notes used to live in notebooks, bookmarks and scraps of code. Putting them here gave me one place to look things up." data-say2="I trained the adapter and ran the alignment pipeline myself, so the notes match what really happened.">
+      <div class="cluster-head">
+        <h3>Large language models</h3>
+        <p class="swipe">Swipe for more</p>
+      </div>
+      <ul class="notes">
+        <li>
+          <a class="note" style="--r:-1.8deg" href="https://mortezakiadi.github.io/Research/">
+            <span class="note-title">My AI research</span>
+            <span class="note-body">My collection of illustrated notes on AI topics: memory, precision, optimizers, scaling laws, attention, the KV cache, tokenization and MoE, with the numbers worked out.</span>
+            <span class="note-tags">Guide series, 20 parts, 174 original diagrams</span>
+            <span class="note-cta">Read the guides</span>
+          </a>
+        </li>
+        <li>
+          <a class="note" style="--r:1.2deg" href="https://mortezakiadi.github.io/Fine-Tuning/">
+            <span class="note-title">Fine-tuning LLMs on one GPU</span>
+            <span class="note-body">My notes on Daniel Voigt Godoy's hands-on guide, and the Phi-3 Mini adapter I trained while reading it.</span>
+            <span class="note-tags">Book notes, PyTorch, Hugging Face</span>
+            <span class="note-cta">Read the notes</span>
+          </a>
+        </li>
+        <li>
+          <a class="note" style="--r:2.5deg" href="https://github.com/mortezakiadi/Alignment_Framework">
+            <span class="note-title">Alignment framework</span>
+            <span class="note-body">An end-to-end pipeline for aligning a model from one YAML file: SFT, preference labelling, DPO, then a helpfulness and safety evaluation.</span>
+            <span class="note-tags">Python, SFT, DPO, safety evals</span>
+            <span class="note-cta">See the repo</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </section>
+
+  <section class="wrap blog" id="publications" data-stop data-c="#BDEBA3" data-icon="doc" data-title="Publications" data-say="My research comes from the same habit: work something out carefully, then write it down so it lasts." data-say2="Three of the papers are about path planning for teams of robots. Each title opens the paper." aria-labelledby="pubs-title">
+    <div class="blog-head">
+      <h2 id="pubs-title">My publications</h2>
+      <p>My research papers on multi-robot path planning, cloud computing and machine learning. Each title opens the paper at its publisher.</p>
+    </div>
+    <div class="card">
+      <ol class="pub-list">
+        <li><span class="pub-year">2025</span>
+          <div>
+            <a class="pub-title" href="https://doi.org/10.1007/978-3-031-88634-8_2">An A*-aware coevolutionary algorithm solution for finding collision-free paths</a>
+            <span class="pub-venue"><span class="pub-kind">Book chapter</span><em>2nd International Conference on Innovation of Emerging Information and Communication Technology</em>, Signals and Communication Technology, Springer, pp. 11–19</span>
+            <span class="pub-authors">Morteza Kiadi, Enol García, José R. Villar, Amir Kiadi</span>
+          </div>
+        </li>
+        <li><span class="pub-year">2022</span>
+          <div>
+            <a class="pub-title" href="https://doi.org/10.1080/01969722.2022.2030009">A*-based co-evolutionary approach for multi-robot path planning with collision avoidance</a>
+            <span class="pub-venue"><span class="pub-kind">Journal article</span><em>Cybernetics and Systems</em>, Taylor &amp; Francis, vol. 54, no. 3, pp. 339–354</span>
+            <span class="pub-authors">Morteza Kiadi, Enol García, José R. Villar, Qing Tan</span>
+          </div>
+        </li>
+        <li><span class="pub-year">2020</span>
+          <div>
+            <a class="pub-title" href="https://doi.org/10.1007/978-3-030-57802-2_56">Synthesized A* multi-robot path planning in an indoor smart lab using distributed cloud computing</a>
+            <span class="pub-venue"><span class="pub-kind">Conference paper</span><em>15th International Conference on Soft Computing Models in Industrial and Environmental Applications (SOCO 2020)</em>, Advances in Intelligent Systems and Computing, Springer, pp. 580–589</span>
+            <span class="pub-authors">Morteza Kiadi, José Ramón Villar, Qing Tan</span>
+          </div>
+        </li>
+        <li><span class="pub-year">2018</span>
+          <div>
+            <a class="pub-title" href="https://doi.org/10.1109/ICCCBDA.2018.8386496">When cloud meets battery</a>
+            <span class="pub-venue"><span class="pub-kind">Conference paper</span><em>2018 IEEE 3rd International Conference on Cloud Computing and Big Data Analysis (ICCCBDA)</em>, IEEE, pp. 112–115</span>
+            <span class="pub-authors">Samad Barri Khojasteh, José R. Villar, Enrique de la Cal, Víctor M. González, Qing Tan, Morteza Kiadi</span>
+          </div>
+        </li>
+        <li><span class="pub-year">2018</span>
+          <div>
+            <a class="pub-title" href="https://doi.org/10.1007/978-3-319-74690-6_18">Machine learning: a convergence of emerging technologies in computing</a>
+            <span class="pub-venue"><span class="pub-kind">Conference paper</span><em>International Conference on Advanced Machine Learning Technologies and Applications (AMLTA 2018)</em>, Advances in Intelligent Systems and Computing, Springer, pp. 181–192</span>
+            <span class="pub-authors">Morteza Kiadi, Qing Tan</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <footer class="wrap" id="contact" data-stop data-c="#FFB3CF" data-icon="mail" data-title="End of the road" data-say="Thanks for coming along! If something here helps you, I&#x27;d love to hear about it at morteza.kiadi@gmail.com." data-say2="Anything older or still messy lives on my GitHub. That&#x27;s the part of the map I haven&#x27;t tidied yet.">
+    <div class="foot">
+      <div>
+        <h2>Let's talk</h2>
+        <p>I'm always happy to compare notes on AI agents, LLM infrastructure or Kubernetes. The quickest way to reach me is by email at <a href="mailto:morteza.kiadi@gmail.com">morteza.kiadi@gmail.com</a>.</p>
+      </div>
+      <a class="note" href="https://github.com/mortezakiadi">
+        <span class="note-title">Everything else</span>
+        <span class="note-body">More repos on GitHub: GitOps, EKS, serverless, ML pipelines and older experiments.</span>
+        <span class="note-cta">Open my GitHub</span>
+      </a>
+    </div>
+    <p class="fine">Morteza Kiadi, 2026. The source for this page lives in the <a href="https://github.com/mortezakiadi/aboutme">aboutme repo</a>.</p>
+  </footer>
+</main>
+
+<div class="triplog off" aria-live="polite"><span class="face tl-face" aria-hidden="true"><img src="../avatar.png" width="360" height="360" alt=""><img class="blink" src="../avatar-blink.png" width="360" height="360" alt=""></span><span class="tl-num"></span><span class="tl-title"></span><span class="tl-body"></span></div>
+<script src="../assets/road.js"></script>
+
+</body>
+</html>

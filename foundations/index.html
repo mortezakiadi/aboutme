@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundations | Morteza Kiadi</title>
+<meta name="description" content="The basics everything else is built on: PyTorch from scratch, how a transformer works, and the ideas behind large distributed systems.">
+<meta property="og:title" content="Morteza Kiadi">
+<meta property="og:description" content="AI agents, LLMs and the Kubernetes clusters that run them. Projects, notes and diagrams.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFE873' transform='rotate(-7 16 16)'/%3E%3Cpath d='M9 13h13M9 18h9' stroke='%231F2A4D' stroke-width='2' stroke-linecap='round' transform='rotate(-7 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<main>
+  <nav class="wrap menu" aria-label="Site">
+    <a href="../">Home</a>
+    <a href="../foundations/" aria-current="page">Foundations</a>
+    <a href="../agents/">AI agents</a>
+    <a href="../data/">Data</a>
+    <a href="../llms/">LLMs and research</a>
+    <a href="../kubernetes/">Kubernetes and GPUs</a>
+    <a href="../aws/">AWS</a>
+    <a href="../#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header class="wrap hero page-hero">
+    <div>
+      <a class="back" href="../">&larr; Back to the map</a>
+      <h1>Foundations</h1>
+      <svg class="underline" viewBox="0 0 400 22" aria-hidden="true">
+        <path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/>
+      </svg>
+      <p class="lede">The basics everything else is built on: PyTorch from scratch, how a transformer works, and the ideas behind large distributed systems.</p>
+    </div>
+  </header>
+
+  <section class="wrap wall" id="projects" aria-labelledby="wall-title">
+    <div class="wall-head">
+      <h2 id="wall-title">The groundwork</h2>
+      <p>Each note opens the guide.</p>
+    </div>
+
+    <!-- Illustrated PyTorch -->
+    <div class="cluster cluster--orange" id="pytorch" data-stop data-c="#FFC777" data-icon="chat" data-title="Illustrated PyTorch" data-say="Building a course from one number in a box made me prove I really understood each step, not just used it." data-say2="Every new word is explained the first time it appears, because that is where I used to get lost.">
+      <div class="cluster-head">
+        <h3>Illustrated PyTorch</h3>
+      </div>
+      <ul class="notes">
+        <li class="big">
+          <a class="note" style="--r:-1deg" href="https://mortezakiadi.github.io/pytorch/">
+            <span class="note-title">Illustrated PyTorch</span>
+            <span class="note-body">A picture-first course for complete beginners: start with one number in a box and build a small working GPT, one piece per lesson, with every new word explained.</span>
+            <span class="note-tags">Guide series, 13 lessons, 74 original diagrams, runnable code</span>
+            <span class="note-cta">Start the course</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- AI: deep learning -->
+    <div class="cluster cluster--pink" id="deep-learning" data-stop data-c="#FFB3CF" data-icon="net" data-title="Deep learning" data-say="I understood transformers in pieces, from papers, talks and code. Drawing them one part at a time was how I joined the pieces up." data-say2="Now when I need to check how attention or a mask works, I open my own diagram instead of searching again.">
+      <div class="cluster-head">
+        <h3>Deep learning and transformer architecture</h3>
+        <p class="swipe">Swipe for more</p>
+      </div>
+      <ul class="notes">
+        <li>
+          <a class="note" style="--r:-1.6deg" href="https://mortezakiadi.github.io/attention/tokenization/">
+            <span class="note-title">Tokenization and embeddings</span>
+            <span class="note-body">From text to token IDs to learned vectors, with the vocabularies of BERT and GPT-2.</span>
+            <span class="note-tags">Part 1 of 8, diagram</span>
+            <span class="note-cta">Read the guide</span>
+          </a>
+        </li>
+        <li>
+          <a class="note" style="--r:2deg" href="https://mortezakiadi.github.io/attention/positional-encoding/">
+            <span class="note-title">Positional encoding</span>
+            <span class="note-body">How a transformer knows word order: the sine and cosine waves, computed and drawn.</span>
+            <span class="note-tags">Part 2 of 8, diagram</span>
+            <span class="note-cta">Read the guide</span>
+          </a>
+        </li>
+        <li>
+          <a class="note" style="--r:-.6deg" href="https://mortezakiadi.github.io/attention/">
+            <span class="note-title">Self-attention</span>
+            <span class="note-body">Queries, keys and values with real numbers, the causal mask and multi-head attention.</span>
+            <span class="note-tags">Part 3 of 8, diagram</span>
+            <span class="note-cta">Read the guide</span>
+          </a>
+        </li>
+        <li>
+          <a class="note" style="--r:1.3deg" href="https://mortezakiadi.github.io/attention/transformer-block/">
+            <span class="note-title">The transformer block</span>
+            <span class="note-body">Attention, feed-forward, residuals and layer norm, post-LN versus pre-LN.</span>
+            <span class="note-tags">Part 4 of 8, diagram</span>
+            <span class="note-cta">Read the guide</span>
+          </a>
+        </li>
+        <li>
+          <a class="note" style="--r:-1.2deg" href="https://mortezakiadi.github.io/attention/encoder-decoder/">
+            <span class="note-title">Encoder, decoder or both</span>
+            <span class="note-body">BERT, GPT and the original Transformer, and what each mask lets a token see.</span>
+            <span class="note-tags">Part 5 of 8, diagram</span>
+            <span class="note-cta">Read the guide</span>
+          </a>
+        </li>
+        <li>
+          <a class="note" style="--r:1.8deg" href="https://mortezakiadi.github.io/Siamese-Network/">
+            <span class="note-title">Siamese networks</span>
+            <span class="note-body">One encoder used twice, trained with contrastive loss.</span>
+            <span class="note-tags">Part 6 of 8, diagram</span>
+            <span class="note-cta">Read the guide</span>
+          </a>
+        </li>
+        <li>
+          <a class="note" style="--r:-2deg" href="https://mortezakiadi.github.io/zero-shot-classification/">
+            <span class="note-title">Zero-shot classification</span>
+            <span class="note-body">Three ways to classify into labels the model never trained on.</span>
+            <span class="note-tags">Part 7 of 8, diagram</span>
+            <span class="note-cta">Read the guide</span>
+          </a>
+        </li>
+        <li>
+          <a class="note" style="--r:.8deg" href="https://mortezakiadi.github.io/encoder-customization/">
+            <span class="note-title">Encoder customization</span>
+            <span class="note-body">A decision guide: use as is, add a classifier, fine-tune, or go zero-shot.</span>
+            <span class="note-tags">Part 8 of 8, diagram</span>
+            <span class="note-cta">Read the guide</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+
+    <!-- Distributed systems -->
+    <div class="cluster cluster--pink" id="distributed-systems" data-stop data-c="#FFB3CF" data-icon="nodes" data-title="Distributed systems" data-say="Ideas like quorums and Raft were scattered across books, papers and old notes. I drew them in one place so they connect." data-say2="Working the numbers out myself is how I know I&#x27;ve understood a topic, rather than just read about it.">
+      <div class="cluster-head">
+        <h3>Distributed systems</h3>
+      </div>
+      <ul class="notes">
+        <li class="big">
+          <a class="note" style="--r:-1.4deg" href="https://mortezakiadi.github.io/Distributed-Systems-/">
+            <span class="note-title">Distributed systems, illustrated</span>
+            <span class="note-body">My guide to the ideas every large system is built on: replication, quorums, Raft, sharding, consistent hashing, distributed transactions, CRDTs, idempotency, retries and multi-region failover, with the numbers worked out.</span>
+            <span class="note-tags">Guide series, 14 parts, 96 original diagrams</span>
+            <span class="note-cta">Read the guides</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="wrap" id="contact" data-stop data-c="#FFB3CF" data-icon="mail" data-title="End of the road" data-say="Thanks for coming along! If something here helps you, I&#x27;d love to hear about it at morteza.kiadi@gmail.com." data-say2="Anything older or still messy lives on my GitHub. That&#x27;s the part of the map I haven&#x27;t tidied yet.">
+    <div class="foot">
+      <div>
+        <h2>Let's talk</h2>
+        <p>I'm always happy to compare notes on AI agents, LLM infrastructure or Kubernetes. The quickest way to reach me is by email at <a href="mailto:morteza.kiadi@gmail.com">morteza.kiadi@gmail.com</a>.</p>
+      </div>
+      <a class="note" href="https://github.com/mortezakiadi">
+        <span class="note-title">Everything else</span>
+        <span class="note-body">More repos on GitHub: GitOps, EKS, serverless, ML pipelines and older experiments.</span>
+        <span class="note-cta">Open my GitHub</span>
+      </a>
+    </div>
+    <p class="fine">Morteza Kiadi, 2026. The source for this page lives in the <a href="https://github.com/mortezakiadi/aboutme">aboutme repo</a>.</p>
+  </footer>
+</main>
+
+<div class="triplog off" aria-live="polite"><span class="face tl-face" aria-hidden="true"><img src="../avatar.png" width="360" height="360" alt=""><img class="blink" src="../avatar-blink.png" width="360" height="360" alt=""></span><span class="tl-num"></span><span class="tl-title"></span><span class="tl-body"></span></div>
+<script src="../assets/road.js"></script>
+
+</body>
+</html>
