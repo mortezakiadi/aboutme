@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Method and the Map | Agent troubleshooting lab</title>
+<meta name="description" content="Where a Claude agent can break, and a six-step way to find which part broke. Part 1 of 6 of Agent troubleshooting lab, an illustrated troubleshooting series.">
+<meta property="og:title" content="The Method and the Map">
+<meta property="og:description" content="Where a Claude agent can break, and a six-step way to find which part broke.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mortezakiadi.github.io/aboutme/agent-troubleshooting-lab/01-the-method-and-the-map/images/cover.png">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFE873' transform='rotate(-7 16 16)'/%3E%3Cpath d='M9 13h13M9 18h9' stroke='%231F2A4D' stroke-width='2' stroke-linecap='round' transform='rotate(-7 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+
+  <div class="wrap menu">
+    <a class="home" href="../">&larr; Agent troubleshooting lab</a>
+    <nav aria-label="Parts"><a href="#summary">Summary</a><a href="../../agents/index.html">AI agents</a></nav>
+  </div>
+  <header class="wrap brief-hero">
+    <p class="kicker">Part 1 of 6</p>
+    <h1>The Method and the Map</h1>
+    <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/></svg>
+    <p class="lede">Where a Claude agent can break, and a six-step way to find which part broke.</p>
+    <ul class="parts-bar" aria-label="All parts"><li><span aria-current="page">1. the method and the map</span></li><li><a href="../02-your-machine-and-the-request/">2. your machine and the request</a></li><li><a href="../03-the-response-and-the-loop/">3. the response and the loop</a></li><li><a href="../04-tools-and-resilience/">4. tools and resilience</a></li><li><a href="../05-the-latest-releases/">5. the latest releases</a></li><li><a href="../06-the-final-challenge/">6. the final challenge</a></li></ul>
+    <div class="card cover"><img src="images/cover.png" alt="Cover" width="2400" height="1040"></div>
+  </header>
+  <section class="wrap big-idea" aria-label="The big idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>Every fault in this lab is real and runs against the real Claude API, using the Messages API and the anthropic Python SDK. The trick to debugging an agent is to stop reading the code first. Read the error, decide which layer it came from, find the rule in the docs that the code breaks, make the smallest fix, and prove it with a rerun. This part draws the map and the method. The next five parts climb the ladder one fault at a time.</p></div></section>
+<section class="wrap chapter" id="where-an-agent-can-break" aria-labelledby="where-an-agent-can-break-h">
+  <div class="chapter-head"><span class="chapter-num">01</span><h2 id="where-an-agent-can-break-h">Where an agent can break</h2></div>
+  <figure class="fig" id="layers"><div class="card"><img src="images/layers.png" alt="The six layers between your code and an answer" width="2400" height="1612" loading="lazy" decoding="async"></div><figcaption><p>A request passes through six layers, numbered in the order it reaches them. Each exercise in the lab plants its fault in one of them.</p><p>Read the boxes from top to bottom. Your machine has to have the right packages and the key. The SDK client checks the shape of the call before it sends anything. The Claude API checks the key, the model, the parameters, the tools and the whole conversation. If all of that passes, you get a 200 and a response made of typed blocks. Your loop then has to read those blocks correctly, run the tools Claude asked for, and send the results back.</p><p>Two things are easy to miss. First, the API is stateless, so every request carries the whole conversation. A mistake in your loop (⑤) is reported by the API (③) on the <em>next</em> request, as a 400. A &quot;400 from Anthropic&quot; is often your loop&#x27;s fault. Second, retries live in the SDK (②), not in your code. The SDK retries 429, 5xx, 529 and connection errors with backoff before you ever see an exception.</p><p>If your company routes calls through a gateway or proxy, that is one more hop between ② and ③ that can reject a request. Exercise 19 is about that hop.</p></figcaption></figure>
+  <figure class="fig" id="when-it-fails"><div class="card"><img src="images/when-it-fails.png" alt="The earlier it fails, the less the error tells you" width="2400" height="1100" loading="lazy" decoding="async"></div><figcaption><p>Look at the kind of error before you read its message. The kind already tells you where to look.</p><p>A <code>TypeError</code> or <code>ValueError</code> with no HTTP status means nothing was sent. The problem is on your machine or in how you called the SDK, so there is no point checking Anthropic&#x27;s status page. An <code>anthropic.XxxError</code> with a status code and a <code>request_id</code> means the API answered and refused. Keep the <code>request_id</code>. A crash after a 200 means the API did its job and your code read the response wrongly. The hardest kind is the silent one: no error at all, just a wrong answer some of the time.</p><p>Read any error from the bottom up: the exception class, then the HTTP status, then <code>error.type</code>, then the message, then the <code>request_id</code>. The words in the message are usually the words on the doc page that explains it.</p></figcaption></figure>
+  <figure class="fig" id="tool-turn"><div class="card"><img src="images/tool-turn.png" alt="One tool turn, with the exercises marked where each mistake happens" width="2400" height="1392" loading="lazy" decoding="async"></div><figcaption><p>One question about two orders, followed from the first request to the final answer.</p><p>The user asks about order A-1042 and the refund for order A-0977. Claude answers with <code>stop_reason</code> set to <code>tool_use</code> and two tool calls in one turn, often after a thinking block. Your loop must append that assistant turn exactly as it came back, run both tools, and send one user message whose content starts with the two <code>tool_result</code> blocks. Then Claude writes the answer.</p><p>Each step is a place where the lab plants a fault. Forget to append Claude&#x27;s turn (Ex 11). Answer only the first of the two calls (Ex 12). Let a tool exception crash the agent (Ex 15). Put a friendly text block in front of the results (Ex 13). Read <code>content[0].text</code> when the first block is thinking (Ex 09). Ignore a <code>max_tokens</code> cut-off (Ex 10). Rebuild the system prompt between turns (Ex 21).</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="how-to-work-through-it" aria-labelledby="how-to-work-through-it-h">
+  <div class="chapter-head"><span class="chapter-num">02</span><h2 id="how-to-work-through-it-h">How to work through it</h2></div>
+  <figure class="fig" id="method"><div class="card"><img src="images/method.png" alt="The A to F method" width="2400" height="940" loading="lazy" decoding="async"></div><figcaption><p>Six steps, in the same order every time. Try each exercise for five minutes before you open a hint.</p><p><strong>Read</strong> the error bottom-up. <strong>Place</strong> it on a layer of the map. <strong>Look</strong> at what is normally invisible: the lab&#x27;s reference agent has a <code>--trace</code> flag that prints each turn&#x27;s <code>stop_reason</code>, block types and <code>request_id</code>, and <code>ANTHROPIC_LOG=debug</code> prints the raw HTTP. <strong>Doc</strong>: find the rule the code breaks. The error&#x27;s words are usually the doc page&#x27;s words. <strong>Fix</strong> with the smallest change that obeys the rule, and nothing else. <strong>Prove</strong> it by rerunning several times, because intermittent faults hide, and add a check so it can&#x27;t come back.</p><p>Step zero, before anything else, is a setup check that confirms the key, the model and the packages in the terminal you&#x27;re using.</p><p>The log you keep (symptom, layer, doc, fix) is exactly the story an interviewer wants to hear.</p></figcaption></figure>
+  <figure class="fig" id="ladder"><div class="card"><img src="images/ladder.png" alt="The ladder of exercises" width="2400" height="1832" loading="lazy" decoding="async"></div><figcaption><p>Seven rungs, each one a layer or a group of related faults, then the final challenge.</p><p>Each exercise is a small broken copy of part of one working reference agent: a shop assistant with two tools, one for shipping status and one for refund status. You run the exercise, read the error, fix it, and compare with the matching solution, where every change is marked. The default model is Claude Haiku 5.5, which is fast and cheap. The whole ladder takes fewer than 150 small requests.</p><p>Rung 7 is about the releases from July to November 2026: Python SDK 1.0 and 2.0, API version 2026-10-21, and the 5.5 models. These are the faults you will meet when you upgrade an agent that worked last month.</p></figcaption></figure>
+</section>
+  <section class="wrap big-idea" id="summary" aria-labelledby="summary-h"><div class="note note--green" style="--r:1deg"><span class="note-title" id="summary-h">Summary</span><ul><li>A request passes six layers: your machine, the SDK client, the Claude API, the response, your loop and your tools.</li><li>The kind of error tells you the layer before you read the message.</li><li>The API is stateless, so a loop bug shows up as a 400 on the next request.</li><li>Use the same six steps every time: read, place, look, doc, fix, prove.</li><li>Intermittent faults hide. Rerun before you call something fixed.</li></ul></div></section>
+  <nav class="wrap pager" aria-label="More parts">
+<div><a class="note note--blue" style="--r:-1.5deg" href="../"><span class="note-num">&larr; All parts</span><span class="note-title">Back to the series</span><span class="note-cta">See all parts</span></a></div>
+<div class="next"><a class="note note--orange" style="--r:1.5deg" href="../02-your-machine-and-the-request/"><span class="note-num">Part 2 &rarr;</span><span class="note-title">Your machine and the request</span><span class="note-cta">Read it</span></a></div>
+</nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. All diagrams are original. <a href="../../index.html">More of my work</a>.</p>
+</main>
+<div class="zoom" id="zoom" role="dialog" aria-label="Diagram, full size" hidden><img alt=""></div>
+<script>
+  // Click a diagram to see it full size; click again or press Escape to close.
+  (function () {
+    var z = document.getElementById("zoom"), zi = z.querySelector("img");
+    function close() { z.classList.remove("open"); z.hidden = true; }
+    document.querySelectorAll(".fig img, .cover img").forEach(function (img) {
+      img.addEventListener("click", function () { zi.src = img.src; zi.alt = img.alt; z.hidden = false; z.classList.add("open"); });
+    });
+    z.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+</script>
+</body>
+</html>

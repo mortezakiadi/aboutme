@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Method and the Map | Claude Agent SDK troubleshooting</title>
+<meta name="description" content="Where an Agent SDK app can break, and how to read what the SDK tells you. Part 1 of 5 of Claude Agent SDK troubleshooting, an illustrated troubleshooting series.">
+<meta property="og:title" content="The Method and the Map">
+<meta property="og:description" content="Where an Agent SDK app can break, and how to read what the SDK tells you.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mortezakiadi.github.io/aboutme/claude-agent-sdk-troubleshooting/01-the-method-and-the-map/images/cover.png">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFE873' transform='rotate(-7 16 16)'/%3E%3Cpath d='M9 13h13M9 18h9' stroke='%231F2A4D' stroke-width='2' stroke-linecap='round' transform='rotate(-7 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+
+  <div class="wrap menu">
+    <a class="home" href="../">&larr; Claude Agent SDK troubleshooting</a>
+    <nav aria-label="Parts"><a href="#summary">Summary</a><a href="../../agents/index.html">AI agents</a></nav>
+  </div>
+  <header class="wrap brief-hero">
+    <p class="kicker">Part 1 of 5</p>
+    <h1>The Method and the Map</h1>
+    <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/></svg>
+    <p class="lede">Where an Agent SDK app can break, and how to read what the SDK tells you.</p>
+    <ul class="parts-bar" aria-label="All parts"><li><span aria-current="page">1. the method and the map</span></li><li><a href="../02-async-code-and-the-stream/">2. async code and the stream</a></li><li><a href="../03-custom-tools/">3. custom tools</a></li><li><a href="../04-options-hooks-and-sessions/">4. options, hooks and sessions</a></li><li><a href="../05-the-final-challenge/">5. the final challenge</a></li></ul>
+    <div class="card cover"><img src="images/cover.png" alt="Cover" width="2400" height="1040"></div>
+  </header>
+  <section class="wrap big-idea" aria-label="The big idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>This lab takes a small stock-price agent and rebuilds it on the Claude Agent SDK. The SDK runs the agent loop, the permission checks, hooks and sessions for you, by starting the Claude Code CLI as a subprocess. Your code only configures it and reads what comes back. So the bugs move. They are no longer in tool_use and tool_result plumbing. They are in async code, in reading the message stream, in options, in custom tool names and shapes, in hooks, and in sessions.</p></div></section>
+<section class="wrap chapter" id="where-the-bugs-move" aria-labelledby="where-the-bugs-move-h">
+  <div class="chapter-head"><span class="chapter-num">01</span><h2 id="where-the-bugs-move-h">Where the bugs move</h2></div>
+  <figure class="fig" id="two-sdks"><div class="card"><img src="images/two-sdks.png" alt="The same agent on two SDKs" width="2400" height="860" loading="lazy" decoding="async"></div><figcaption><p>With the Client SDK you write the agent loop. With the Agent SDK you configure one that already exists.</p><p>The <a href="../../agent-troubleshooting-lab/">Agent troubleshooting lab</a> is about the first kind: an agent you wrote yourself on the Messages API. This lab uses the same troubleshooting method on the second kind. The stock agent and its market data are the same: synthetic closing prices for six fictional companies, so no real market data is involved.</p><p>The method doesn&#x27;t change: symptom, then layer, then the rule in the docs, then the smallest fix, then proof.</p></figcaption></figure>
+  <figure class="fig" id="architecture"><div class="card"><img src="images/architecture.png" alt="Your Python process, the Claude Code CLI subprocess and the Claude API" width="2400" height="1400" loading="lazy" decoding="async"></div><figcaption><p>Two processes. The pale one is yours to fix. The dark one is the bundled Claude Code CLI, which you configure but don&#x27;t edit.</p><p>Follow the letters. Your code starts a run with a prompt and options (A). The loop inside the CLI talks to the Claude API (B). Each tool call goes through the permission check, which asks your hooks first. Approved calls come back into <strong>your</strong> process, to the tool handler, which reads the market data and returns a result (D/E). Everything streams back to you as messages (F).</p><p>Your tools run in your process, but the CLI names them. A custom tool is called <code>mcp__&lt;server key&gt;__&lt;tool&gt;</code>, and that full name matters everywhere: in <code>allowed_tools</code>, in hook matchers and in the trace.</p><p>The Claude API box has a twin. With <code>LAB_MOCK=1</code> it is a scripted fake on localhost: the same SDK, CLI and messages, with a predictable model. That is what makes the lab&#x27;s checker free and repeatable. The fake isn&#x27;t Claude, so the checks look at what the SDK reports, not at wording, and each exercise is worth one run against the real API once it passes offline.</p></figcaption></figure>
+  <figure class="fig" id="layers"><div class="card"><img src="images/layers.png" alt="The six layers and the exercises on each" width="2400" height="1220" loading="lazy" decoding="async"></div><figcaption><p>The numbered boxes in the architecture are the layers. Every exercise lives on exactly one.</p><p>The exercises go from basic to advanced in the same order: first getting the agent to run at all, then reading its answer, then giving it tools that work, then locking it down, then guarding it, then making it remember. Options and sessions are drawn as dotted lines in the architecture because they shape the loop without ever showing up as a message. You only see their effects, in the <code>[init]</code> line, in denials and in result subtypes.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="how-to-work-through-it" aria-labelledby="how-to-work-through-it-h">
+  <div class="chapter-head"><span class="chapter-num">02</span><h2 id="how-to-work-through-it-h">How to work through it</h2></div>
+  <figure class="fig" id="method"><div class="card"><img src="images/method.png" alt="The A to F method for an Agent SDK app" width="2400" height="940" loading="lazy" decoding="async"></div><figcaption><p>The same six steps as the Client SDK lab, with one change: the trace is where most answers are.</p><p><strong>Read</strong> the exception class and message, or the answer text. <strong>Trace</strong>: rerun with <code>--trace</code> and read the <code>[init]</code> line (tools, permission mode, MCP status), each tool call&#x27;s name and input, each tool result&#x27;s <code>is_error</code>, and the <code>[result]</code> line (subtype, turns, denials). <strong>Place</strong> it on a layer. Find the <strong>rule</strong> in the Agent SDK docs; the error text often names it. <strong>Fix</strong> with one small change. <strong>Prove</strong> it with the checker on the fake API, which is free, then once on the real API.</p></figcaption></figure>
+  <figure class="fig" id="trace"><div class="card"><img src="images/trace.png" alt="How to read the --trace output" width="2400" height="1368" loading="lazy" decoding="async"></div><figcaption><p>Six kinds of line. The first and the last tell you the most.</p><p>The <code>[init]</code> line says what the agent <em>can</em> do: how many tools it has, which permission mode it runs in, and whether each MCP server connected. Three tools and <code>dontAsk</code> is what you want. Twenty-five tools and <code>bypassPermissions</code> is a problem even if the answer looks right.</p><p>Each <code>[assistant]</code> line is one AssistantMessage, and each carries exactly one block: some text, or one tool call. None of them is the answer. The <code>[tool_result]</code> lines show what Claude actually received, including <code>is_error</code>. The <code>[result]</code> line says how the run ended. A <code>success</code> with denials greater than zero is still a problem.</p></figcaption></figure>
+</section>
+  <section class="wrap big-idea" id="summary" aria-labelledby="summary-h"><div class="note note--green" style="--r:1deg"><span class="note-title" id="summary-h">Summary</span><ul><li>The Agent SDK runs the loop in a CLI subprocess. Your code configures it and reads the stream.</li><li>Custom tools are named mcp__&lt;server key&gt;__&lt;tool&gt;, and that full name is used everywhere.</li><li>Six layers: async code, the stream, options, custom tools, hooks and sessions.</li><li>Read the [init] and [result] lines of the trace first.</li><li>Prove a fix on the fake API first, then once against the real one.</li></ul></div></section>
+  <nav class="wrap pager" aria-label="More parts">
+<div><a class="note note--blue" style="--r:-1.5deg" href="../"><span class="note-num">&larr; All parts</span><span class="note-title">Back to the series</span><span class="note-cta">See all parts</span></a></div>
+<div class="next"><a class="note note--orange" style="--r:1.5deg" href="../02-async-code-and-the-stream/"><span class="note-num">Part 2 &rarr;</span><span class="note-title">Async code and the stream</span><span class="note-cta">Read it</span></a></div>
+</nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. All diagrams are original. <a href="../../index.html">More of my work</a>.</p>
+</main>
+<div class="zoom" id="zoom" role="dialog" aria-label="Diagram, full size" hidden><img alt=""></div>
+<script>
+  // Click a diagram to see it full size; click again or press Escape to close.
+  (function () {
+    var z = document.getElementById("zoom"), zi = z.querySelector("img");
+    function close() { z.classList.remove("open"); z.hidden = true; }
+    document.querySelectorAll(".fig img, .cover img").forEach(function (img) {
+      img.addEventListener("click", function () { zi.src = img.src; zi.alt = img.alt; z.hidden = false; z.classList.add("open"); });
+    });
+    z.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+</script>
+</body>
+</html>

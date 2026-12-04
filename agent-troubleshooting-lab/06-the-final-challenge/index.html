@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Final Challenge: OrderBot | Agent troubleshooting lab</title>
+<meta name="description" content="A teammate&#x27;s agent with eleven faults at once, and a fake client that makes the rare ones happen. Part 6 of 6 of Agent troubleshooting lab, an illustrated troubleshooting series.">
+<meta property="og:title" content="The Final Challenge: OrderBot">
+<meta property="og:description" content="A teammate&#x27;s agent with eleven faults at once, and a fake client that makes the rare ones happen.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mortezakiadi.github.io/aboutme/agent-troubleshooting-lab/06-the-final-challenge/images/cover.png">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFE873' transform='rotate(-7 16 16)'/%3E%3Cpath d='M9 13h13M9 18h9' stroke='%231F2A4D' stroke-width='2' stroke-linecap='round' transform='rotate(-7 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+
+  <div class="wrap menu">
+    <a class="home" href="../">&larr; Agent troubleshooting lab</a>
+    <nav aria-label="Parts"><a href="#summary">Summary</a><a href="../../agents/index.html">AI agents</a></nav>
+  </div>
+  <header class="wrap brief-hero">
+    <p class="kicker">Part 6 of 6</p>
+    <h1>The Final Challenge: OrderBot</h1>
+    <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/></svg>
+    <p class="lede">A teammate&#x27;s agent with eleven faults at once, and a fake client that makes the rare ones happen.</p>
+    <ul class="parts-bar" aria-label="All parts"><li><a href="../01-the-method-and-the-map/">1. the method and the map</a></li><li><a href="../02-your-machine-and-the-request/">2. your machine and the request</a></li><li><a href="../03-the-response-and-the-loop/">3. the response and the loop</a></li><li><a href="../04-tools-and-resilience/">4. tools and resilience</a></li><li><a href="../05-the-latest-releases/">5. the latest releases</a></li><li><span aria-current="page">6. the final challenge</span></li></ul>
+    <div class="card cover"><img src="images/cover.png" alt="Cover" width="2400" height="1040"></div>
+  </header>
+  <section class="wrap big-idea" aria-label="The big idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>The final challenge puts every layer together. A teammate&#x27;s order bot has eleven faults, and you fix it in place until a checker shows 14 out of 14. Budget 45 minutes. The interesting lesson is that three of the faults never show up when you run the normal questions. You only find them by reading the code, or by a test that forces the rare case.</p></div></section>
+<section class="wrap chapter" id="eleven-faults-in-one-agent" aria-labelledby="eleven-faults-in-one-agent-h">
+  <div class="chapter-head"><span class="chapter-num">01</span><h2 id="eleven-faults-in-one-agent-h">Eleven faults in one agent</h2></div>
+  <figure class="fig" id="orderbot-faults"><div class="card"><img src="images/orderbot-faults.png" alt="The eleven faults in OrderBot v0.3, in the order you usually find them" width="2400" height="1628" loading="lazy" decoding="async"></div><figcaption><p>Each fault hides the next one, so you meet them roughly in this order.</p><p>The first three stop the agent before it gets anywhere: a removed parameter, a hard-coded key and a retired model. Once requests go through, the loop faults appear: Claude&#x27;s turn is never appended, and only the first of two tool calls is answered. The vague tool description is silent and only shows as a wrong answer, often on the first question. The tool crash appears only when someone asks about an order that doesn&#x27;t exist.</p><p>The last three never appear on a normal run. They are the reason the checker exists.</p></figcaption></figure>
+  <figure class="fig" id="hidden-faults"><div class="card"><img src="images/hidden-faults.png" alt="Three faults the happy path never shows" width="2400" height="920" loading="lazy" decoding="async"></div><figcaption><p>Three of the eleven faults never fail when you ask the normal questions.</p><p>Dispatching with <code>globals()</code> works fine until the model names a function you never meant to expose. A <code>while True</code> loop works fine until the model keeps asking for tools and the bill keeps growing. Treating every non-<code>end_turn</code> reply as a tool call works fine until a reply is cut off by <code>max_tokens</code>. None of these show in a demo. All of them show in production.</p><p>The fixes are small: a dictionary of allowed tools, a fixed turn limit, and an explicit branch for each <code>stop_reason</code>.</p></figcaption></figure>
+  <figure class="fig" id="fake-client"><div class="card"><img src="images/fake-client.png" alt="A fake client makes the rare cases happen on demand" width="2400" height="920" loading="lazy" decoding="async"></div><figcaption><p>The checker runs the agent against scripted responses, so the rare cases happen every time.</p><p>A fake client returns exactly the reply each test needs: two tool calls in one turn, a thinking block first, a reply cut off by <code>max_tokens</code>, or a model that never stops asking for tools. No tokens are spent and the result is the same on every run. Eleven checks run offline this way, and three more run against the real API.</p><p>This technique is worth explaining in an interview. It is how you test the paths that a real model only takes once in a while.</p></figcaption></figure>
+</section>
+  <section class="wrap big-idea" id="summary" aria-labelledby="summary-h"><div class="note note--green" style="--r:1deg"><span class="note-title" id="summary-h">Summary</span><ul><li>Faults hide each other: fix the one in front of you, rerun, and read the trace again.</li><li>Three of the eleven faults only show by code review or by a test that forces the rare case.</li><li>Dispatch tools through an allow-list, cap the number of turns, and branch on every stop_reason.</li><li>A fake client with scripted replies makes rare cases happen on demand, at no cost.</li></ul></div></section>
+  <nav class="wrap pager" aria-label="More parts">
+<div><a class="note note--blue" style="--r:-1.5deg" href="../05-the-latest-releases/"><span class="note-num">&larr; Part 5</span><span class="note-title">The latest releases</span><span class="note-cta">Read it</span></a></div>
+<div class="next"><a class="note note--orange" style="--r:1.5deg" href="../../claude-agent-sdk-troubleshooting/"><span class="note-num">Next series &rarr;</span><span class="note-title">Claude Agent SDK troubleshooting</span><span class="note-cta">Read it</span></a></div>
+</nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. All diagrams are original. <a href="../../index.html">More of my work</a>.</p>
+</main>
+<div class="zoom" id="zoom" role="dialog" aria-label="Diagram, full size" hidden><img alt=""></div>
+<script>
+  // Click a diagram to see it full size; click again or press Escape to close.
+  (function () {
+    var z = document.getElementById("zoom"), zi = z.querySelector("img");
+    function close() { z.classList.remove("open"); z.hidden = true; }
+    document.querySelectorAll(".fig img, .cover img").forEach(function (img) {
+      img.addEventListener("click", function () { zi.src = img.src; zi.alt = img.alt; z.hidden = false; z.classList.add("open"); });
+    });
+    z.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+</script>
+</body>
+</html>

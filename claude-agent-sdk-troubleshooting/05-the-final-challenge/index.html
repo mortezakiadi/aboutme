@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Final Challenge: the Trading Desk | Claude Agent SDK troubleshooting</title>
+<meta name="description" content="A chat assistant with seven faults across the layers, and how they hide each other. Part 5 of 5 of Claude Agent SDK troubleshooting, an illustrated troubleshooting series.">
+<meta property="og:title" content="The Final Challenge: the Trading Desk">
+<meta property="og:description" content="A chat assistant with seven faults across the layers, and how they hide each other.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mortezakiadi.github.io/aboutme/claude-agent-sdk-troubleshooting/05-the-final-challenge/images/cover.png">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFE873' transform='rotate(-7 16 16)'/%3E%3Cpath d='M9 13h13M9 18h9' stroke='%231F2A4D' stroke-width='2' stroke-linecap='round' transform='rotate(-7 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+
+  <div class="wrap menu">
+    <a class="home" href="../">&larr; Claude Agent SDK troubleshooting</a>
+    <nav aria-label="Parts"><a href="#summary">Summary</a><a href="../../agents/index.html">AI agents</a></nav>
+  </div>
+  <header class="wrap brief-hero">
+    <p class="kicker">Part 5 of 5</p>
+    <h1>The Final Challenge: the Trading Desk</h1>
+    <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/></svg>
+    <p class="lede">A chat assistant with seven faults across the layers, and how they hide each other.</p>
+    <ul class="parts-bar" aria-label="All parts"><li><a href="../01-the-method-and-the-map/">1. the method and the map</a></li><li><a href="../02-async-code-and-the-stream/">2. async code and the stream</a></li><li><a href="../03-custom-tools/">3. custom tools</a></li><li><a href="../04-options-hooks-and-sessions/">4. options, hooks and sessions</a></li><li><span aria-current="page">5. the final challenge</span></li></ul>
+    <div class="card cover"><img src="images/cover.png" alt="Cover" width="2400" height="1040"></div>
+  </header>
+  <section class="wrap big-idea" aria-label="The big idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>The final challenge is a trading-desk chat assistant. It answers follow-up questions, looks up close prices on given dates, and must never look up the restricted ticker BRKW. It has seven faults across the layers. The lesson is in how they hide each other: with every permission bypassed, one of the faults causes no visible problem at all until you lock the agent down.</p></div></section>
+<section class="wrap chapter" id="seven-faults-in-one-agent" aria-labelledby="seven-faults-in-one-agent-h">
+  <div class="chapter-head"><span class="chapter-num">01</span><h2 id="seven-faults-in-one-agent-h">Seven faults in one agent</h2></div>
+  <figure class="fig" id="seven-faults"><div class="card"><img src="images/seven-faults.png" alt="The seven faults in the trading-desk assistant" width="2400" height="1340" loading="lazy" decoding="async"></div><figcaption><p>Each fault is one you have already fixed in an earlier exercise, now all in one file.</p><p>The server-name mismatch is Exercise 04 again, and the bare return value is Exercise 05. The missing lock-down is Exercise 07. The turn limit and the wrong message are Exercises 03 and 02. The hook matcher that never matches is Exercise 09, and the forgetful follow-up is Exercise 10. A checker runs every question and reports what still fails.</p></figcaption></figure>
+  <figure class="fig" id="hiding"><div class="card"><img src="images/hiding.png" alt="How the faults hide each other" width="2400" height="940" loading="lazy" decoding="async"></div><figcaption><p>One fault can make another invisible.</p><p>With <code>bypassPermissions</code> on, the server-name mismatch causes no denials, because nothing needs an allow rule. It only appears once you remove the built-in tools and switch to <code>dontAsk</code>. That is the pattern for every multi-fault agent: fix what is in front of you, rerun, and read the trace again before you assume you&#x27;re done.</p></figcaption></figure>
+  <figure class="fig" id="work-order"><div class="card"><img src="images/work-order.png" alt="A good order to work in" width="2400" height="1464" loading="lazy" decoding="async"></div><figcaption><p>Six steps that reach all seven faults, in the order they become visible.</p><p>Each step asks a question that exposes the next fault. The close-on-a-holiday question is the first one that calls <code>get_close</code>, so it is where the bare JSON string fails inside the SDK. The answer should be the close on the previous trading day. Asking about BRKW tests the guardrail. A follow-up tests the session.</p></figcaption></figure>
+  <figure class="fig" id="not-planted"><div class="card"><img src="images/not-planted.png" alt="Faults you will meet in real projects that aren&#x27;t planted here" width="2400" height="1100" loading="lazy" decoding="async"></div><figcaption><p>Five more symptoms from real projects, with their usual cause.</p><p>A broken install shows as <code>CLINotFoundError</code>; reinstall the SDK. A <code>ToolSearch</code> call before your tool is not a bug: tool search is on by default and loads MCP tools on demand. An external MCP server that fails to start shows as <code>failed</code> in the <code>[init]</code> line; in-process SDK servers don&#x27;t fail this way. A budget limit ends a run the same way a turn limit does. And if your behaviour differs from a colleague&#x27;s, check whether each of you is loading your own Claude Code settings.</p></figcaption></figure>
+</section>
+  <section class="wrap big-idea" id="summary" aria-labelledby="summary-h"><div class="note note--green" style="--r:1deg"><span class="note-title" id="summary-h">Summary</span><ul><li>Faults hide each other. Lock the agent down early so the hidden ones show.</li><li>Fix what stops the run first, then follow what the trace reveals.</li><li>Test every route a guardrail must cover, and test follow-ups in one session.</li><li>Start from the symptom: the [result] line, the [init] line, each tool name and each tool result.</li></ul></div></section>
+  <nav class="wrap pager" aria-label="More parts">
+<div><a class="note note--blue" style="--r:-1.5deg" href="../04-options-hooks-and-sessions/"><span class="note-num">&larr; Part 4</span><span class="note-title">Options, hooks and sessions</span><span class="note-cta">Read it</span></a></div>
+<div class="next"><a class="note note--orange" style="--r:1.5deg" href="../../agent-troubleshooting-lab/"><span class="note-num">Next series &rarr;</span><span class="note-title">Agent troubleshooting lab</span><span class="note-cta">Read it</span></a></div>
+</nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. All diagrams are original. <a href="../../index.html">More of my work</a>.</p>
+</main>
+<div class="zoom" id="zoom" role="dialog" aria-label="Diagram, full size" hidden><img alt=""></div>
+<script>
+  // Click a diagram to see it full size; click again or press Escape to close.
+  (function () {
+    var z = document.getElementById("zoom"), zi = z.querySelector("img");
+    function close() { z.classList.remove("open"); z.hidden = true; }
+    document.querySelectorAll(".fig img, .cover img").forEach(function (img) {
+      img.addEventListener("click", function () { zi.src = img.src; zi.alt = img.alt; z.hidden = false; z.classList.add("open"); });
+    });
+    z.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+</script>
+</body>
+</html>

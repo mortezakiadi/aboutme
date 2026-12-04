@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Async Code and the Message Stream | Claude Agent SDK troubleshooting</title>
+<meta name="description" content="Three faults in running the agent and reading what it sends back. Part 2 of 5 of Claude Agent SDK troubleshooting, an illustrated troubleshooting series.">
+<meta property="og:title" content="Async Code and the Message Stream">
+<meta property="og:description" content="Three faults in running the agent and reading what it sends back.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mortezakiadi.github.io/aboutme/claude-agent-sdk-troubleshooting/02-async-code-and-the-stream/images/cover.png">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFE873' transform='rotate(-7 16 16)'/%3E%3Cpath d='M9 13h13M9 18h9' stroke='%231F2A4D' stroke-width='2' stroke-linecap='round' transform='rotate(-7 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+
+  <div class="wrap menu">
+    <a class="home" href="../">&larr; Claude Agent SDK troubleshooting</a>
+    <nav aria-label="Parts"><a href="#summary">Summary</a><a href="../../agents/index.html">AI agents</a></nav>
+  </div>
+  <header class="wrap brief-hero">
+    <p class="kicker">Part 2 of 5</p>
+    <h1>Async Code and the Message Stream</h1>
+    <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/></svg>
+    <p class="lede">Three faults in running the agent and reading what it sends back.</p>
+    <ul class="parts-bar" aria-label="All parts"><li><a href="../01-the-method-and-the-map/">1. the method and the map</a></li><li><span aria-current="page">2. async code and the stream</span></li><li><a href="../03-custom-tools/">3. custom tools</a></li><li><a href="../04-options-hooks-and-sessions/">4. options, hooks and sessions</a></li><li><a href="../05-the-final-challenge/">5. the final challenge</a></li></ul>
+    <div class="card cover"><img src="images/cover.png" alt="Cover" width="2400" height="1040"></div>
+  </header>
+  <section class="wrap big-idea" aria-label="The big idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>Before any tool or option matters, the agent has to run, and your code has to read its answer from the right place. query() is an async iterator, so it needs async code that actually runs. What it yields is a log of the run, one block per message, with the answer and the status only in the last one. Limits such as max_turns end the run with an error result rather than an answer, and your code has to expect that.</p></div></section>
+<section class="wrap chapter" id="your-async-code" aria-labelledby="your-async-code-h">
+  <div class="chapter-head"><span class="chapter-num">01</span><h2 id="your-async-code-h">① Your async code</h2></div>
+  <figure class="fig" id="ex01"><div class="card"><img src="images/ex01.png" alt="Exercise 01: The agent never runs" width="2400" height="1152" loading="lazy" decoding="async"></div><figcaption><p>Make ask() return the price of NWRB, and make the script print it.</p><div class="snippet"><span class="snippet-label">What you see</span><pre class="code"><code>TypeError: &#x27;async_generator&#x27; object is not iterable
+(after that fix)  &lt;coroutine object ask at 0x…&gt;  RuntimeWarning: coroutine &#x27;ask&#x27; was never awaited</code></pre></div><p><strong>Hints, if you&#x27;re stuck.</strong> Try for five minutes before you read them.</p><ul><li>Read the exception: what kind of object is it trying to iterate?</li><li>What does query() return: a list, a generator, or an async generator?</li><li>What does calling an async def function give you?</li></ul><p><strong>Why it breaks.</strong> Two async mistakes. query() is an async generator, so a plain for loop can&#x27;t iterate it. And ask() is a coroutine: calling ask(QUESTION) only creates it; nothing runs until an event loop awaits it.</p><p><strong>What the docs say.</strong></p><ul><li><a href="https://code.claude.com/docs/en/agent-sdk/python">Agent SDK reference: Python</a>, <em>query()</em>: “Creates a new session for each interaction with Claude Code by default. Returns an async iterator that yields messages as they arrive.”</li><li><a href="https://code.claude.com/docs/en/agent-sdk/permissions">Configure permissions</a>, <em>Set permission mode (the Python example)</em>: Every Python example runs the loop as <code>async for message in query(...)</code> inside <code>async def main()</code>, started with <code>asyncio.run(main())</code>.</li></ul><p><strong>The fix.</strong> async for message in query(...) inside ask(); run it with anyio.run(ask, QUESTION) (or asyncio.run(ask(QUESTION))).</p><div class="snippet"><span class="snippet-label">Broken: ex01_never_runs.py (change 1 of 2)</span><pre class="code"><code>for message in query(prompt=question, options=options()):</code></pre></div><div class="snippet"><span class="snippet-label">Fixed</span><pre class="code"><code>async for message in query(prompt=question, options=options()):  # FIX 1: query() is an async generator: use async for</code></pre></div><div class="snippet"><span class="snippet-label">Broken: ex01_never_runs.py (change 2 of 2)</span><pre class="code"><code>print(ask(QUESTION))</code></pre></div><div class="snippet"><span class="snippet-label">Fixed</span><pre class="code"><code>print(anyio.run(ask, QUESTION))  # FIX 2: ask() is a coroutine: run it with anyio.run (or asyncio.run)</code></pre></div><p><strong>Prove it.</strong> uv run python check.py 01: ask() returns 103.71, the stream is read, and running the file prints the price. Three PASS lines. With --trace you now see the init line, the tool call and the result.</p><p><strong>An interviewer may ask.</strong></p><ul><li><em>Why is query() async at all?</em> It streams messages from a CLI subprocess as they arrive: init, each assistant block, tool results, the result. An async iterator lets your app react to each one without blocking.</li><li><em>anyio or asyncio?</em> Either. The SDK is built on anyio, so anyio.run works everywhere; asyncio.run is fine in a plain script. In Jupyter there&#x27;s already a running loop: use await directly.</li></ul><p><strong>Say it in one breath.</strong> “The first two bugs were async plumbing: query() is an async iterator, so async for; and ask() is a coroutine, so it has to be run, not called.”</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="the-message-stream" aria-labelledby="the-message-stream-h">
+  <div class="chapter-head"><span class="chapter-num">02</span><h2 id="the-message-stream-h">② The message stream</h2></div>
+  <figure class="fig" id="ex02"><div class="card"><img src="images/ex02.png" alt="Exercise 02: It prints the wrong message" width="2400" height="1152" loading="lazy" decoding="async"></div><figcaption><p>Return the final answer (103.71 for NWRB, and NWRB +4.06% for the Q3 question), not the first thing Claude says.</p><div class="snippet"><span class="snippet-label">What you see</span><pre class="code"><code>Let me look up NWRB.          (the fake API)
+AttributeError: &#x27;ToolUseBlock&#x27; object has no attribute &#x27;text&#x27;     (often, on the real API)</code></pre></div><p><strong>Hints, if you&#x27;re stuck.</strong> Try for five minutes before you read them.</p><ul><li>Add --trace. How many messages arrive, and of which types?</li><li>Which message type carries the final answer?</li><li>What happens to the agent if you return in the middle of the stream?</li></ul><p><strong>Why it breaks.</strong> The code returns the first block of the first AssistantMessage: a preamble or a tool call, never the answer. Returning there also stops reading the stream while the agent is still working.</p><p><strong>What the docs say.</strong></p><ul><li><a href="https://code.claude.com/docs/en/agent-sdk/agent-loop">How the agent loop works</a>, <em>Message types</em>: an AssistantMessage is emitted for each content block of Claude&#x27;s response (text or a tool call); the ResultMessage marks the end of the loop and carries the final text, usage, cost and session ID. Iterate the stream to completion rather than breaking early.</li><li><a href="https://code.claude.com/docs/en/agent-sdk/custom-tools">Give Claude custom tools</a>, <em>Call a custom tool (the Python example)</em>: the example prints message.result when it sees a ResultMessage with subtype &quot;success&quot;: &quot;ResultMessage is the final message after all tool calls complete&quot;.</li></ul><p><strong>The fix.</strong> Keep looping; when isinstance(message, ResultMessage), take message.result. Return after the loop ends.</p><div class="snippet"><span class="snippet-label">Broken: ex02_wrong_message.py (change 1 of 2)</span><pre class="code"><code>from claude_agent_sdk import AssistantMessage, ClaudeAgentOptions, ResultMessage, query</code></pre></div><div class="snippet"><span class="snippet-label">Fixed</span><pre class="code"><code>from claude_agent_sdk import ClaudeAgentOptions, ResultMessage, query</code></pre></div><div class="snippet"><span class="snippet-label">Broken: ex02_wrong_message.py (change 2 of 2)</span><pre class="code"><code>if isinstance(message, AssistantMessage):
+    return message.content[0].text</code></pre></div><div class="snippet"><span class="snippet-label">Fixed</span><pre class="code"><code>if isinstance(message, ResultMessage):  # FIX 1: the final answer is in the ResultMessage, at the end of the stream
+    answer = message.result  # FIX 2: keep reading to the end instead of returning mid-stream</code></pre></div><p><strong>Prove it.</strong> uv run python check.py 02: both questions answered; a ResultMessage arrived. The NWRB answer contains 103.71; the Q3 answer names NWRB with +4.06%.</p><p><strong>An interviewer may ask.</strong></p><ul><li><em>When would you look at AssistantMessages at all?</em> For progress and logging: which tools were called with what input. The trace in labkit does exactly that. The answer still comes from the result.</li><li><em>What if you need the text as it&#x27;s typed?</em> Turn on include_partial_messages and read StreamEvents. That&#x27;s for UI streaming, not for the final answer.</li></ul><p><strong>Say it in one breath.</strong> “The stream is a log of the run, not the answer. Assistant messages are one block each; the ResultMessage at the end has the answer and the status.”</p></figcaption></figure>
+  <figure class="fig" id="ex03"><div class="card"><img src="images/ex03.png" alt="Exercise 03: It crashes with ResultError" width="2400" height="1152" loading="lazy" decoding="async"></div><figcaption><p>Give the agent room to answer, and turn any error result into a clear message instead of a traceback.</p><div class="snippet"><span class="snippet-label">What you see</span><pre class="code"><code>[result] subtype=error_max_turns is_error=True turns=2
+ResultError: Claude Code returned an error result: Reached maximum number of turns (1) (exit code: 1)</code></pre></div><p><strong>Hints, if you&#x27;re stuck.</strong> Try for five minutes before you read them.</p><ul><li>Run with --trace: did the tool call work? What&#x27;s the result subtype?</li><li>How many turns does a tool question need at minimum?</li><li>The message arrives first, then the exception. Handle both.</li></ul><p><strong>Why it breaks.</strong> max_turns=1 leaves no room for the round trip after the tool call. The SDK then yields a ResultMessage with subtype error_max_turns (and no result), and raises ResultError because the CLI exits non-zero. Nothing catches either.</p><p><strong>What the docs say.</strong></p><ul><li><a href="https://code.claude.com/docs/en/agent-sdk/python">Agent SDK reference: Python</a>, <em>ClaudeAgentOptions → max_turns</em>: “Maximum agentic turns (tool-use round trips)”</li><li><a href="https://code.claude.com/docs/en/agent-sdk/agent-loop">How the agent loop works</a>, <em>Handle the result</em>: check subtype before reading result: result exists only on success. A single-shot query() yields the final error result and then raises (&quot;Reached maximum number of turns&quot;); wrap the loop in try if your code must continue.</li></ul><p><strong>The fix.</strong> A sensible default (max_turns=8); if the ResultMessage is_error, record its subtype; catch ResultError; return &quot;[agent stopped: &lt;subtype&gt;]&quot;.</p><div class="snippet"><span class="snippet-label">Broken: ex03_turn_limit.py (change 1 of 2)</span><pre class="code"><code>from claude_agent_sdk import ClaudeAgentOptions, ResultMessage, query</code></pre></div><div class="snippet"><span class="snippet-label">Fixed</span><pre class="code"><code>from claude_agent_sdk import ClaudeAgentOptions, ResultError, ResultMessage, query</code></pre></div><div class="snippet"><span class="snippet-label">Broken: ex03_turn_limit.py (change 2 of 2)</span><pre class="code"><code>async def ask(question, max_turns=1):
+    answer = None
+    async for message in query(prompt=question, options=options(max_turns)):
+        labkit.trace(message)
+        if isinstance(message, ResultMessage):
+            answer = message.result</code></pre></div><div class="snippet"><span class="snippet-label">Fixed</span><pre class="code"><code>async def ask(question, max_turns=8):  # FIX 1: room for tool calls plus the answer (1 can&#x27;t fit both)
+    answer, stopped = None, None
+    try:
+        async for message in query(prompt=question, options=options(max_turns)):
+            labkit.trace(message)
+            if isinstance(message, ResultMessage):
+                if message.is_error:  # FIX 2: an error result is not an answer
+                    stopped = message.subtype
+                else:
+                    answer = message.result
+    except ResultError as e:  # FIX 3: after an error result the CLI exits non-zero and the SDK raises
+        stopped = stopped or e.subtype
+    if stopped:
+        return f&quot;[agent stopped: {stopped}]&quot;</code></pre></div><p><strong>Prove it.</strong> uv run python check.py 03: the default answers; with max_turns=1 ask() returns a message, not a traceback. Both PASS. A limit is a safety net you can explain, not a crash.</p><p><strong>An interviewer may ask.</strong></p><ul><li><em>Why not just raise max_turns to 100?</em> It&#x27;s your runaway brake (and with max_budget_usd, your cost brake). Set it to what the task needs plus margin, and handle hitting it.</li><li><em>Which other error subtypes exist?</em> error_max_budget_usd, error_during_execution, error_max_structured_output_retries. Same pattern: is_error is True and result is empty.</li></ul><p><strong>Say it in one breath.</strong> “Limits produce error results, not answers. I check is_error and the subtype on the ResultMessage, and catch the ResultError that follows.”</p></figcaption></figure>
+</section>
+  <section class="wrap big-idea" id="summary" aria-labelledby="summary-h"><div class="note note--green" style="--r:1deg"><span class="note-title" id="summary-h">Summary</span><ul><li>query() is an async iterator: use async for, inside a coroutine you actually run.</li><li>The stream is a log of the run. The answer is ResultMessage.result, at the end.</li><li>Read the stream to the end instead of returning from the middle of it.</li><li>max_turns counts tool round trips. A tool question needs at least two turns.</li><li>Error results come as a ResultMessage then a ResultError: check is_error and the subtype, and catch the error.</li></ul></div></section>
+  <nav class="wrap pager" aria-label="More parts">
+<div><a class="note note--blue" style="--r:-1.5deg" href="../01-the-method-and-the-map/"><span class="note-num">&larr; Part 1</span><span class="note-title">The method and the map</span><span class="note-cta">Read it</span></a></div>
+<div class="next"><a class="note note--orange" style="--r:1.5deg" href="../03-custom-tools/"><span class="note-num">Part 3 &rarr;</span><span class="note-title">Custom tools</span><span class="note-cta">Read it</span></a></div>
+</nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. All diagrams are original. <a href="../../index.html">More of my work</a>.</p>
+</main>
+<div class="zoom" id="zoom" role="dialog" aria-label="Diagram, full size" hidden><img alt=""></div>
+<script>
+  // Click a diagram to see it full size; click again or press Escape to close.
+  (function () {
+    var z = document.getElementById("zoom"), zi = z.querySelector("img");
+    function close() { z.classList.remove("open"); z.hidden = true; }
+    document.querySelectorAll(".fig img, .cover img").forEach(function (img) {
+      img.addEventListener("click", function () { zi.src = img.src; zi.alt = img.alt; z.hidden = false; z.classList.add("open"); });
+    });
+    z.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+</script>
+</body>
+</html>
