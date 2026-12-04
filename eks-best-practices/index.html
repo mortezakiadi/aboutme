@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon EKS best practices | Morteza Kiadi</title>
+<meta name="description" content="A plain-words summary of the AWS Amazon EKS Best Practices Guide, one page per chapter.">
+<meta property="og:title" content="Morteza Kiadi">
+<meta property="og:description" content="AI agents, LLMs and the Kubernetes clusters that run them. Projects, notes and diagrams.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFE873' transform='rotate(-7 16 16)'/%3E%3Cpath d='M9 13h13M9 18h9' stroke='%231F2A4D' stroke-width='2' stroke-linecap='round' transform='rotate(-7 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<main>
+  <nav class="wrap menu" aria-label="Site">
+    <a href="../index.html">Home</a>
+    <a href="../foundations/index.html">Foundations</a>
+    <a href="../agents/index.html">AI agents</a>
+    <a href="../data/index.html">Data</a>
+    <a href="../llms/index.html">LLMs</a>
+    <a href="../research/index.html">Research</a>
+    <a href="../kubernetes/index.html" aria-current="page">Kubernetes deep dives</a>
+    <a href="../designs/index.html">Platform designs</a>
+    <a href="../aws/index.html">AWS</a>
+    <a href="../index.html#skills">Skills</a>
+    <a href="#contact">Contact me</a>
+  </nav>
+
+  <header class="wrap hero page-hero">
+    <div>
+      <a class="back" href="../kubernetes/index.html">&larr; Back to Kubernetes deep dives</a>
+      <h1>Amazon EKS best practices</h1>
+      <svg class="underline" viewBox="0 0 400 22" aria-hidden="true">
+        <path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/>
+      </svg>
+      <p class="lede">A summary, in my own words, of the <a href="https://docs.aws.amazon.com/eks/latest/best-practices/introduction.html">AWS Amazon EKS Best Practices Guide</a>. Each chapter of the guide gets its own page, and each page of the guide becomes one branch that links back to it.</p>
+    </div>
+  </header>
+
+  <section class="wrap wall" id="chapters-wall" aria-labelledby="wall-title">
+    <div class="wall-head">
+      <h2 id="wall-title">Chapters</h2>
+      <p>Click a note to open it.</p>
+    </div>
+
+    <div class="cluster cluster--orange" id="chapters" data-stop data-c="#FFC777" data-icon="cloud" data-title="The chapters" data-say="Each note opens one chapter of the guide as a tree you can open branch by branch." data-say2="Every branch links back to the AWS page it came from.">
+      <div class="cluster-head">
+        <h3>The chapters</h3>
+      </div>
+      <ul class="notes">
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap blog" id="introduction" data-stop data-c="#A6DCF7" data-icon="doc" data-title="About the guide" data-say="The guide is about running EKS well once the cluster is up, the day 2 work." data-say2="AWS keeps it on GitHub so it can change fast and anyone can suggest a fix." style="--c:#A6DCF7">
+    <div class="blog-head">
+      <h2>About the guide</h2>
+      <p>What the guide covers and where else to look. <a href="https://docs.aws.amazon.com/eks/latest/best-practices/introduction.html">Read the AWS guide page</a></p>
+    </div>
+    <p class="tree-tools"><button type="button" data-open>Open all</button><button type="button" data-close>Close all</button></p>
+    <ul class="tree">
+      <li><details class="method">
+        <summary><span class="m-num">1.1</span><span class="m-title">What the guide is for</span><span class="m-sum">Best practices for day 2 operations on Amazon EKS. That is the work of running a cluster after it exists.</span></summary>
+        <ul><li>AWS publishes it on GitHub. That lets them update it quickly and take in ideas from the wider community.</li><li>It has guides on security, reliability, networking, scalability and cost optimization.</li><li>Cluster autoscaling has three guides: Karpenter, Cluster Autoscaler and EKS Auto Mode.</li><li>Upgrades get two guides: one for upgrading a cluster and one for rolling a version back.</li><li>The rest cover Windows containers, hybrid deployments and AI/ML workloads.</li></ul>
+      </details></li>
+      <li><details class="method">
+        <summary><span class="m-num">1.2</span><span class="m-title">Checking a cluster with hardeneks</span><span class="m-sum">AWS also open-sourced <a href="https://github.com/aws-samples/hardeneks">hardeneks</a>, a Python command-line tool.</span></summary>
+        <ul><li>It checks a cluster against some of the guide&#x27;s recommendations, not all of them.</li></ul>
+      </details></li>
+      <li><details class="method">
+        <summary><span class="m-num">1.3</span><span class="m-title">Other guides, and how to help</span><span class="m-sum">Besides the EKS User Guide, AWS points to several other guides that help with EKS.</span></summary>
+        <ul><li><strong>Data and analytics</strong>: the EMR Containers best practices guides and Data on EKS.</li><li><strong>Observability</strong>: the AWS Observability Best Practices guide.</li><li><strong>Blueprints</strong>: Amazon EKS Blueprints for Terraform, and the EKS Blueprints Quick Start.</li><li><strong>Contributing</strong>: share a practice that worked, or report an error, with an issue or a pull request.</li></ul>
+      </details></li>
+    </ul>
+  </section>
+
+  <footer class="wrap" id="contact" data-stop data-c="#FFB3CF" data-icon="mail" data-title="End of the road" data-say="Thanks for making it this far. If any of this helped you, drop me a line at morteza.kiadi@gmail.com." data-say2="Older and messier stuff is on my GitHub.">
+    <div class="foot">
+      <div>
+        <h2>Let's talk</h2>
+        <p>If you're working on agents, LLM infrastructure or Kubernetes, I'd like to hear about it. Email is the best way to reach me: <a href="mailto:morteza.kiadi@gmail.com">morteza.kiadi@gmail.com</a>.</p>
+      </div>
+      <a class="note" href="https://github.com/mortezakiadi">
+        <span class="note-title">Everything else</span>
+        <span class="note-body">The rest of my repos live on GitHub. There's GitOps, EKS, serverless and ML pipeline work, and some old experiments.</span>
+        <span class="note-cta">Open my GitHub</span>
+      </a>
+    </div>
+    <p class="fine">Morteza Kiadi, 2026. The source for this page lives in the <a href="https://github.com/mortezakiadi/aboutme">aboutme repo</a>.</p>
+  </footer>
+</main>
+
+<div class="triplog off" aria-live="polite"><span class="face tl-face" aria-hidden="true"><img src="../avatar.png" width="360" height="360" alt=""><img class="blink" src="../avatar-blink.png" width="360" height="360" alt=""></span><span class="tl-num"></span><span class="tl-title"></span><span class="tl-body"></span></div>
+<script src="../assets/road.js"></script>
+
+<script>
+  // Open all and Close all buttons for each branch
+  document.querySelectorAll(".tree-tools").forEach(function (t) {
+    var list = t.nextElementSibling;
+    t.querySelector("[data-open]").onclick = function () { list.querySelectorAll("details").forEach(function (d) { d.open = true; }); };
+    t.querySelector("[data-close]").onclick = function () { list.querySelectorAll("details").forEach(function (d) { d.open = false; }); };
+  });
+</script>
+</body>
+</html>

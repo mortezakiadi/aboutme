@@ -511,3 +511,5 @@ section.stop, footer.stop { padding-inline: 0; max-width: none; }
 .method summary:focus-visible { outline: 3px dashed var(--red); outline-offset: 3px; }
 .tree-tools { display: flex; gap: 1rem; margin: 0 0 1.4rem; font-family: var(--hand); font-weight: 700; }
 .tree-tools button { font: inherit; color: var(--ink); background: none; border: 2px solid var(--ink); border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px; padding: .3rem .9rem; cursor: pointer; }
+/* Inline code inside tree items (EKS best practices pages) */
+.method code { font-size: .92em; background: rgba(31, 42, 77, .07); padding: 0 .25em; border-radius: 3px; }
