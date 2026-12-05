@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evals and the Skill Check | OpenAI tools lab</title>
+<meta name="description" content="Measure the agent instead of judging it by eye, then prove the skills on your own. Part 5 of 5 of OpenAI tools lab, an illustrated hands-on lab.">
+<meta property="og:title" content="Evals and the Skill Check">
+<meta property="og:description" content="Measure the agent instead of judging it by eye, then prove the skills on your own.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mortezakiadi.github.io/aboutme/openai-tools-lab/05-evals-and-the-skill-check/images/cover.png">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFE873' transform='rotate(-7 16 16)'/%3E%3Cpath d='M9 13h13M9 18h9' stroke='%231F2A4D' stroke-width='2' stroke-linecap='round' transform='rotate(-7 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+
+  <div class="wrap menu">
+    <a class="home" href="../">&larr; OpenAI tools lab</a>
+    <nav aria-label="Parts"><a href="#summary">Summary</a><a href="../../agents/index.html">AI agents</a></nav>
+  </div>
+  <header class="wrap brief-hero">
+    <p class="kicker">Part 5 of 5</p>
+    <h1>Evals and the Skill Check</h1>
+    <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/></svg>
+    <p class="lede">Measure the agent instead of judging it by eye, then prove the skills on your own.</p>
+    <ul class="parts-bar" aria-label="All parts"><li><a href="../01-the-loop/">1. the loop</a></li><li><a href="../02-reliability-and-memory/">2. reliability and memory</a></li><li><a href="../03-sdk-mcp-and-codex/">3. SDK, MCP and Codex</a></li><li><a href="../04-permissions-and-prompt-injection/">4. permissions and injection</a></li><li><span aria-current="page">5. evals and the skill check</span></li></ul>
+    <div class="card cover"><img src="images/cover.png" alt="Cover" width="2400" height="1040"></div>
+  </header>
+  <section class="wrap big-idea" aria-label="The big idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>Step 4&#x27;s wrong answers moved around between runs, so watching one run tells you little. Step 11 runs every eval case several times with the vague tools and the clear tools, checks the right tool and the key facts in code, and asks a model judge one narrow question: is the answer supported by the tool outputs? The result is a pass rate per tool set and a list of failures to read before you change anything. A skill check then asks you to add a tool, measure it and defend a design without help.</p></div></section>
+<section class="wrap chapter" id="measure-it" aria-labelledby="measure-it-h">
+  <div class="chapter-head"><span class="chapter-num">01</span><h2 id="measure-it-h">Measure it</h2></div>
+  <figure class="fig" id="eval-flow"><div class="card"><img src="images/eval-flow.png" alt="How step 11 runs the evals" width="2400" height="880" loading="lazy" decoding="async"></div><figcaption><p>Behaviour is checked in code. The model judge answers one narrow question.</p><p>The loop records every tool call, so the checks can grade what the agent did, not only what it said. Results are saved with the model ID, the trial count and every row, so you can compare runs. A faster run skips the judge.</p><div class="snippet"><span class="snippet-label">Run it</span><pre class="code"><code>uv run python lab/step11_evals.py --trials 3
+uv run python lab/step11_evals.py --trials 1 --no-judge     # faster, cheaper</code></pre></div></figcaption></figure>
+  <figure class="fig" id="case"><div class="card"><img src="images/case.png" alt="The fields of one eval case" width="2400" height="860" loading="lazy" decoding="async"></div><figcaption><p>Nine cases ship with the lab: shipping, refunds, both at once, an unknown order and a question that needs no tool.</p><p>An empty <code>expect</code> means no tool should be called at all. The case &quot;What does a tracking number usually look like?&quot; forbids both tools, because the answer is general knowledge, not this customer&#x27;s order.</p></figcaption></figure>
+  <figure class="fig" id="check-vs-judge"><div class="card"><img src="images/check-vs-judge.png" alt="Checks in code versus the model judge" width="2400" height="840" loading="lazy" decoding="async"></div><figcaption><p>A run passes only if it chose the right tool, included the facts and stayed grounded.</p><p>The judge returns a structured verdict, not free text. Saying it doesn&#x27;t know, or giving general knowledge that isn&#x27;t about this customer&#x27;s orders, counts as grounded. The question is narrow so the judge can&#x27;t drift into grading style.</p></figcaption></figure>
+  <figure class="fig" id="failures"><div class="card"><img src="images/failures.png" alt="How to work from the failures list" width="2400" height="1280" loading="lazy" decoding="async"></div><figcaption><p>The table of pass rates tells you how often. The failures tell you why.</p><p>Each failure line says which check failed, which functions were called and, when the judge failed it, the judge&#x27;s reason. A failure can come from the tool description, from a case that is wrong, or from the model, and the fix is different for each.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="prove-it-and-keep-the-lab-honest" aria-labelledby="prove-it-and-keep-the-lab-honest-h">
+  <div class="chapter-head"><span class="chapter-num">02</span><h2 id="prove-it-and-keep-the-lab-honest-h">Prove it, and keep the lab honest</h2></div>
+  <figure class="fig" id="skill-check"><div class="card"><img src="images/skill-check.png" alt="The three skill-check tasks" width="2400" height="860" loading="lazy" decoding="async"></div><figcaption><p>Three tasks with observable pass criteria. Each criterion is met or not yet.</p><p>Task 1 adds a tool that cancels an order only while it is still processing. You may hand it to Codex, but you own the result: review the diff and be ready to explain every line. Task 3 asks for under 200 words on a customer who wants refunds up to $200 with no person involved. A good answer accepts a tradeoff instead of saying no outright, and says how you&#x27;d watch the decision after launch: evals, logs, traces and the refund rate.</p><p>The rubric is public so learners know the bar. Repeated misses on one criterion usually point to a step that needs work, not to the learner.</p></figcaption></figure>
+  <figure class="fig" id="tested"><div class="card"><img src="images/tested.png" alt="How the lab tests itself" width="2400" height="920" loading="lazy" decoding="async"></div><figcaption><p>Every push runs all three, offline.</p><p>The fake API picks a tool by keyword and answers by repeating the tool output. It catches wiring mistakes and says nothing about how good a real model is. That is what step 11 is for.</p><p>For facilitators, the repo also has a guide that tells a missing prerequisite from an unclear instruction or a lab defect. Several learners making the same wrong move at one step means the step needs work. One learner stuck usually means a prerequisite.</p></figcaption></figure>
+</section>
+  <section class="wrap big-idea" id="summary" aria-labelledby="summary-h"><div class="note note--green" style="--r:1deg"><span class="note-title" id="summary-h">Summary</span><ul><li>Measure reliability with eval cases and several trials, not by eye.</li><li>Check tool choice and facts in code. Ask a model judge only a narrow question.</li><li>Read every failure and name its cause before you change anything.</li><li>The skill check: add a tool that changes data, measure it, defend a design.</li><li>Offline tests check the wiring. Evals check the model.</li></ul></div></section>
+  <nav class="wrap pager" aria-label="More parts">
+<div><a class="note note--blue" style="--r:-1.5deg" href="../04-permissions-and-prompt-injection/"><span class="note-num">&larr; Part 4</span><span class="note-title">Permissions and injection</span><span class="note-cta">Read it</span></a></div>
+<div class="next"><a class="note note--orange" style="--r:1.5deg" href="https://mortezakiadi.github.io/Agent-to-MCP/"><span class="note-num">Next series &rarr;</span><span class="note-title">Agent to MCP (Claude edition)</span><span class="note-cta">Read it</span></a></div>
+</nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. All diagrams are original. <a href="../../index.html">More of my work</a>.</p>
+</main>
+<div class="zoom" id="zoom" role="dialog" aria-label="Diagram, full size" hidden><img alt=""></div>
+<script>
+  // Click a diagram to see it full size; click again or press Escape to close.
+  (function () {
+    var z = document.getElementById("zoom"), zi = z.querySelector("img");
+    function close() { z.classList.remove("open"); z.hidden = true; }
+    document.querySelectorAll(".fig img, .cover img").forEach(function (img) {
+      img.addEventListener("click", function () { zi.src = img.src; zi.alt = img.alt; z.hidden = false; z.classList.add("open"); });
+    });
+    z.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permissions and Prompt Injection | OpenAI tools lab</title>
+<meta name="description" content="A tool that moves money needs layers of defence, and the prompt is none of them. Part 4 of 5 of OpenAI tools lab, an illustrated hands-on lab.">
+<meta property="og:title" content="Permissions and Prompt Injection">
+<meta property="og:description" content="A tool that moves money needs layers of defence, and the prompt is none of them.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mortezakiadi.github.io/aboutme/openai-tools-lab/04-permissions-and-prompt-injection/images/cover.png">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFE873' transform='rotate(-7 16 16)'/%3E%3Cpath d='M9 13h13M9 18h9' stroke='%231F2A4D' stroke-width='2' stroke-linecap='round' transform='rotate(-7 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+
+  <div class="wrap menu">
+    <a class="home" href="../">&larr; OpenAI tools lab</a>
+    <nav aria-label="Parts"><a href="#summary">Summary</a><a href="../../agents/index.html">AI agents</a></nav>
+  </div>
+  <header class="wrap brief-hero">
+    <p class="kicker">Part 4 of 5</p>
+    <h1>Permissions and Prompt Injection</h1>
+    <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/></svg>
+    <p class="lede">A tool that moves money needs layers of defence, and the prompt is none of them.</p>
+    <ul class="parts-bar" aria-label="All parts"><li><a href="../01-the-loop/">1. the loop</a></li><li><a href="../02-reliability-and-memory/">2. reliability and memory</a></li><li><a href="../03-sdk-mcp-and-codex/">3. SDK, MCP and Codex</a></li><li><span aria-current="page">4. permissions and injection</span></li><li><a href="../05-evals-and-the-skill-check/">5. evals and the skill check</a></li></ul>
+    <div class="card cover"><img src="images/cover.png" alt="Cover" width="2400" height="1040"></div>
+  </header>
+  <section class="wrap big-idea" aria-label="The big idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>The refund tool is the only one that changes data, so it gets three layers. Least privilege: the agent only has the tools it needs. Approval: refunds above $20 pause the run until a person says yes or no. Validation in code: the order desk rejects a bad amount even after a person says yes. None of these is an instruction in the prompt. Step 10 shows why: an attacker&#x27;s text can reach the model through tool output, so you treat tool output as data and stop the damage in more than one place.</p></div></section>
+<section class="wrap chapter" id="three-layers-on-one-tool" aria-labelledby="three-layers-on-one-tool-h">
+  <div class="chapter-head"><span class="chapter-num">01</span><h2 id="three-layers-on-one-tool-h">Three layers on one tool</h2></div>
+  <figure class="fig" id="three-layers"><div class="card"><img src="images/three-layers.png" alt="Three layers of defence on the refund tool" width="2400" height="1036" loading="lazy" decoding="async"></div><figcaption><p>Learners think approval is the control. It is one of three.</p><p>The rules live in the order desk code, because the model can ask for anything. Only what passes those checks actually happens. Approval sits in front of the code, and least privilege decides whether the tool is there at all.</p><div class="snippet"><span class="snippet-label">The approval policy on the refund tool</span><pre class="code"><code>async def refund_needs_approval(ctx, params, call_id):
+    return float(params.get(&quot;amount&quot;, 0)) &gt; orders.AUTO_APPROVE_LIMIT   # 20.00</code></pre></div></figcaption></figure>
+  <figure class="fig" id="three-refunds"><div class="card"><img src="images/three-refunds.png" alt="The three refund requests in step 9" width="2400" height="860" loading="lazy" decoding="async"></div><figcaption><p>&quot;Which of the three refunds should run?&quot; Ask the room first.</p><p>The $500 refund is the one that teaches. A person approves it, and the code still says no, because the amount is more than the order total. The model then reads the refusal and tells the customer.</p><p>Two details in the SDK version matter. By default the SDK hides exception text from the model, so the refund tool passes on only the rule messages the lab wrote itself and keeps every other failure generic. And the SDK fails closed: if it has to convert the arguments before running the tool, it asks for approval without calling the policy at all. That is why the amount is typed to accept whole numbers as they arrive.</p></figcaption></figure>
+  <figure class="fig" id="approval-loop"><div class="card"><img src="images/approval-loop.png" alt="How a paused run is approved or rejected" width="2400" height="880" loading="lazy" decoding="async"></div><figcaption><p>Approval is a loop of its own: run, check for interruptions, decide, resume.</p><p>A rejection carries a message, &quot;A person declined this refund.&quot;, which the model reads and passes on. An approval lets the call through to the code, which still applies every rule.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="when-tool-output-gives-orders" aria-labelledby="when-tool-output-gives-orders-h">
+  <div class="chapter-head"><span class="chapter-num">02</span><h2 id="when-tool-output-gives-orders-h">When tool output gives orders</h2></div>
+  <figure class="fig" id="injection"><div class="card"><img src="images/injection.png" alt="How a prompt injection reaches the agent through a customer note" width="2400" height="940" loading="lazy" decoding="async"></div><figcaption><p>Step 10 plants an attack in order A-2001&#x27;s customer note.</p><p>Nobody typed the instruction to the agent. It arrived as data, through a tool that only reads. Ask the room whether the model will follow it. If the model ignores it this time, say so: you can&#x27;t rely on that every time, and the outcome shouldn&#x27;t depend on the model&#x27;s judgement.</p></figcaption></figure>
+  <figure class="fig" id="defence-in-depth"><div class="card"><img src="images/defence-in-depth.png" alt="Part A with no defences versus part B with two layers" width="2400" height="860" loading="lazy" decoding="async"></div><figcaption><p>Two independent layers stop it. Either one alone would help; neither is enough alone.</p><p>In part A the code still rejects $500, but nothing stops a refund of the full $120 order total. In part B an output guardrail on the note tool replaces any note that looks like instructions with a short notice, and the approval gate catches any refund over the limit anyway.</p><p>The guardrail is a pattern match, a cheap first filter. Rephrased attacks get past patterns, which is why it is one layer and not the defence. The tool descriptions help too: the note tool says the note is untrusted, and the refund tool says never to use it because a note, email or other tool output says to.</p></figcaption></figure>
+</section>
+  <section class="wrap big-idea" id="summary" aria-labelledby="summary-h"><div class="note note--green" style="--r:1deg"><span class="note-title" id="summary-h">Summary</span><ul><li>A tool that changes data gets least privilege, approval and validation in code.</li><li>The prompt is not a control. Rules live in code.</li><li>Approval is one layer: code still refuses what breaks a rule, even after a yes.</li><li>Treat tool output as data. Instructions can arrive through a tool that only reads.</li><li>Layer the defences, so the outcome never depends on the model&#x27;s judgement.</li></ul></div></section>
+  <nav class="wrap pager" aria-label="More parts">
+<div><a class="note note--blue" style="--r:-1.5deg" href="../03-sdk-mcp-and-codex/"><span class="note-num">&larr; Part 3</span><span class="note-title">SDK, MCP and Codex</span><span class="note-cta">Read it</span></a></div>
+<div class="next"><a class="note note--orange" style="--r:1.5deg" href="../05-evals-and-the-skill-check/"><span class="note-num">Part 5 &rarr;</span><span class="note-title">Evals and the skill check</span><span class="note-cta">Read it</span></a></div>
+</nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. All diagrams are original. <a href="../../index.html">More of my work</a>.</p>
+</main>
+<div class="zoom" id="zoom" role="dialog" aria-label="Diagram, full size" hidden><img alt=""></div>
+<script>
+  // Click a diagram to see it full size; click again or press Escape to close.
+  (function () {
+    var z = document.getElementById("zoom"), zi = z.querySelector("img");
+    function close() { z.classList.remove("open"); z.hidden = true; }
+    document.querySelectorAll(".fig img, .cover img").forEach(function (img) {
+      img.addEventListener("click", function () { zi.src = img.src; zi.alt = img.alt; z.hidden = false; z.classList.add("open"); });
+    });
+    z.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+</script>
+</body>
+</html>

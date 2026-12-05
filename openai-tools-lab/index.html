@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI tools lab | Morteza Kiadi</title>
+<meta name="description" content="An illustrated hands-on lab for OpenAI agents: the Responses API loop, tool descriptions, memory, the Agents SDK, MCP with Codex, approvals, prompt injection and evals. 5 parts, 25 original diagrams.">
+<meta property="og:title" content="OpenAI tools lab">
+<meta property="og:description" content="From one Responses API call to a safe, evaluated agent that shares its tools over MCP.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mortezakiadi.github.io/aboutme/openai-tools-lab/01-the-loop/images/cover.png">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFE873' transform='rotate(-7 16 16)'/%3E%3Cpath d='M9 13h13M9 18h9' stroke='%231F2A4D' stroke-width='2' stroke-linecap='round' transform='rotate(-7 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+
+  <div class="wrap menu">
+    <a class="home" href="../agents/index.html">&larr; AI agents</a>
+    <nav aria-label="On this page">
+      <a href="#parts">The 5 parts</a>
+      <a href="#about">About the series</a>
+    </nav>
+  </div>
+  <header class="wrap hero">
+    <div>
+      <p class="kicker">An illustrated hands-on lab</p>
+      <h1><span>OpenAI</span><span>tools lab</span></h1>
+      <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/></svg>
+      <p class="lede">From one Responses API call to a safe, evaluated agent that shares its tools over MCP.</p>
+      <p class="bio">A half-day lab on a fake order desk. You write the agent loop yourself on the Responses API, make tool choice reliable, choose a memory strategy, move to the OpenAI Agents SDK, publish the tools over MCP for the SDK and Codex, put approvals and injection defences on a tool that moves money, and measure it all with evals.</p>
+      <div class="actions">
+        <a class="btn btn--solid" href="01-the-loop/">Start with Part 1</a>
+        <a class="btn" href="https://mortezakiadi.github.io/Agent-to-MCP/">The Claude edition</a>
+        <a class="btn" href="https://github.com/mortezakiadi/OpenAI-Tools">The code on GitHub</a>
+      </div>
+    </div>
+    <svg class="sketch" viewBox="0 0 480 370" role="img" aria-labelledby="sk-title sk-desc">
+<title id="sk-title">The series as steps</title><desc id="sk-desc">Five sticky notes climb like stairs: the loop, reliability and memory, the SDK with MCP and Codex, safety, and evals. A red arrow says: predict, then run.</desc>
+<defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+<rect class="pop f-yellow" style="--d:0.30s" x="16" y="296" width="196" height="60" transform="rotate(-2 114 326)"/>
+<path class="draw" pathLength="1" style="--d:0.00s" d="M10 292 L214 290 L216 358 L11 360 Z"/>
+<text class="n pop" style="--d:0.35s" x="26" y="333">1</text>
+<text class="t pop" style="--d:0.35s" x="52" y="320">The loop</text>
+<text class="s pop" style="--d:0.35s" x="52" y="342">Steps 0 to 3</text>
+<rect class="pop f-blue" style="--d:0.50s" x="72" y="224" width="196" height="60" transform="rotate(1.5 170 254)"/>
+<path class="draw" pathLength="1" style="--d:0.15s" d="M66 220 L270 218 L272 286 L67 288 Z"/>
+<text class="n pop" style="--d:0.55s" x="82" y="261">2</text>
+<text class="t pop" style="--d:0.55s" x="108" y="248">Reliable + memory</text>
+<text class="s pop" style="--d:0.55s" x="108" y="270">Steps 4 to 6</text>
+<rect class="pop f-green" style="--d:0.70s" x="128" y="152" width="196" height="60" transform="rotate(-1.5 226 182)"/>
+<path class="draw" pathLength="1" style="--d:0.30s" d="M122 148 L326 146 L328 214 L123 216 Z"/>
+<text class="n pop" style="--d:0.75s" x="138" y="189">3</text>
+<text class="t pop" style="--d:0.75s" x="164" y="176">SDK + MCP</text>
+<text class="s pop" style="--d:0.75s" x="164" y="198">Steps 7, 8, Codex</text>
+<rect class="pop f-pink" style="--d:0.90s" x="184" y="80" width="196" height="60" transform="rotate(2 282 110)"/>
+<path class="draw" pathLength="1" style="--d:0.45s" d="M178 76 L382 74 L384 142 L179 144 Z"/>
+<text class="n pop" style="--d:0.95s" x="194" y="117">4</text>
+<text class="t pop" style="--d:0.95s" x="220" y="104">Safe</text>
+<text class="s pop" style="--d:0.95s" x="220" y="126">Steps 9 and 10</text>
+<rect class="pop f-orange" style="--d:1.10s" x="240" y="8" width="196" height="60" transform="rotate(-1 338 38)"/>
+<path class="draw" pathLength="1" style="--d:0.60s" d="M234 4 L438 2 L440 70 L235 72 Z"/>
+<text class="n pop" style="--d:1.15s" x="250" y="45">5</text>
+<text class="t pop" style="--d:1.15s" x="276" y="32">Measured</text>
+<text class="s pop" style="--d:1.15s" x="276" y="54">Step 11</text>
+<path class="draw red" pathLength="1" style="--d:1.3s" d="M300 300 C 380 290, 440 220, 452 96"/>
+<path class="draw red" pathLength="1" style="--d:1.6s" d="M438 110 L452 92 L466 110"/>
+<text class="note-text pop" style="--d:1.7s" x="246" y="330">predict first,</text>
+<text class="note-text pop" style="--d:1.7s" x="246" y="354">then run</text>
+</svg>
+  </header>
+  <section class="wrap wall" id="parts" aria-labelledby="parts-title">
+    <div class="wall-head">
+      <h2 id="parts-title">The 5 parts</h2>
+      <p>Read them in order: each part builds on the one before.</p>
+    </div>
+    <ul class="notes">
+      <li>
+        <a class="note note--yellow" style="--r:-2deg" href="01-the-loop/">
+          <span class="note-num">Part 1</span>
+          <span class="note-title">The loop</span>
+          <span class="note-body">Why the model can&#x27;t see your data, what a tool request looks like, and the five parts of a loop that answers.</span>
+          <span class="note-tags">6 diagrams, Steps 0 to 3</span>
+          <span class="note-cta">Read Part 1</span>
+        </a>
+      </li>
+      <li>
+        <a class="note note--blue" style="--r:1.5deg" href="02-reliability-and-memory/">
+          <span class="note-num">Part 2</span>
+          <span class="note-title">Reliability and memory</span>
+          <span class="note-body">Two vague tools that make the model guess, the same tools described well, and three ways to remember a follow-up.</span>
+          <span class="note-tags">4 diagrams, Steps 4 to 6</span>
+          <span class="note-cta">Read Part 2</span>
+        </a>
+      </li>
+      <li>
+        <a class="note note--green" style="--r:-1deg" href="03-sdk-mcp-and-codex/">
+          <span class="note-num">Part 3</span>
+          <span class="note-title">SDK, MCP and Codex</span>
+          <span class="note-body">The same agent on the OpenAI Agents SDK, a session that resolves &quot;that one&quot;, and one MCP server serving two clients.</span>
+          <span class="note-tags">4 diagrams, Steps 7 and 8</span>
+          <span class="note-cta">Read Part 3</span>
+        </a>
+      </li>
+      <li>
+        <a class="note note--pink" style="--r:2deg" href="04-permissions-and-prompt-injection/">
+          <span class="note-num">Part 4</span>
+          <span class="note-title">Permissions and injection</span>
+          <span class="note-body">Three refunds that run, ask or get refused, and a customer note that tries to order a $500 refund.</span>
+          <span class="note-tags">5 diagrams, Steps 9 and 10</span>
+          <span class="note-cta">Read Part 4</span>
+        </a>
+      </li>
+      <li>
+        <a class="note note--orange" style="--r:-1.5deg" href="05-evals-and-the-skill-check/">
+          <span class="note-num">Part 5</span>
+          <span class="note-title">Evals and the skill check</span>
+          <span class="note-body">An eval suite that grades tool choice and facts in code, a narrow model judge, three skill-check tasks, and how the lab tests itself.</span>
+          <span class="note-tags">6 diagrams, Step 11</span>
+          <span class="note-cta">Read Part 5</span>
+        </a>
+      </li>
+      <li>
+        <a class="note note--yellow" style="--r:1deg" href="https://mortezakiadi.github.io/Agent-to-MCP/">
+          <span class="note-num">Companion</span>
+          <span class="note-title">Agent to MCP</span>
+          <span class="note-body">The same loop with the Claude API: build an agent by hand, then publish its tools as an MCP server.</span>
+          <span class="note-tags">Python, Claude tool use, MCP</span>
+          <span class="note-cta">Read the guide</span>
+        </a>
+      </li>
+      <li>
+        <a class="note note--blue" style="--r:-2deg" href="../agent-troubleshooting-lab/">
+          <span class="note-num">Related series</span>
+          <span class="note-title">Agent troubleshooting lab</span>
+          <span class="note-body">22 planted faults in an agent you write yourself on the Claude API and the Python SDK.</span>
+          <span class="note-tags">Guide series, 22 faults</span>
+          <span class="note-cta">Visit the series</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <footer class="wrap foot" id="about">
+    <div>
+      <h2>About the series</h2>
+      <p>I&#x27;m Morteza Kiadi. I build agents and the infrastructure behind them, and I learn by drawing. This lab teaches the same loop as my Claude edition, Agent to MCP, on the OpenAI platform: same concepts, different SDK calls. The code, tests, skill check and facilitator guide are in the <a href="https://github.com/mortezakiadi/OpenAI-Tools">OpenAI-Tools repo</a>.</p>
+    </div>
+    <a class="note" href="../index.html">
+      <span class="note-title">More of my work</span>
+      <span class="note-body">Agents, LLMs, Kubernetes deep dives and platform designs.</span>
+      <span class="note-cta">Visit my page</span>
+    </a>
+  </footer>
+  <p class="wrap fine">Morteza Kiadi, 2026. All diagrams are original. The source for this site lives in the <a href="https://github.com/mortezakiadi/aboutme">aboutme repo</a>.</p>
+</main>
+</body>
+</html>

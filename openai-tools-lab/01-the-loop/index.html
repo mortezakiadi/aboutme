@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Loop | OpenAI tools lab</title>
+<meta name="description" content="From one Responses API call to an agent loop you write yourself. Part 1 of 5 of OpenAI tools lab, an illustrated hands-on lab.">
+<meta property="og:title" content="The Loop">
+<meta property="og:description" content="From one Responses API call to an agent loop you write yourself.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mortezakiadi.github.io/aboutme/openai-tools-lab/01-the-loop/images/cover.png">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFE873' transform='rotate(-7 16 16)'/%3E%3Cpath d='M9 13h13M9 18h9' stroke='%231F2A4D' stroke-width='2' stroke-linecap='round' transform='rotate(-7 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+
+  <div class="wrap menu">
+    <a class="home" href="../">&larr; OpenAI tools lab</a>
+    <nav aria-label="Parts"><a href="#summary">Summary</a><a href="../../agents/index.html">AI agents</a></nav>
+  </div>
+  <header class="wrap brief-hero">
+    <p class="kicker">Part 1 of 5</p>
+    <h1>The Loop</h1>
+    <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/></svg>
+    <p class="lede">From one Responses API call to an agent loop you write yourself.</p>
+    <ul class="parts-bar" aria-label="All parts"><li><span aria-current="page">1. the loop</span></li><li><a href="../02-reliability-and-memory/">2. reliability and memory</a></li><li><a href="../03-sdk-mcp-and-codex/">3. SDK, MCP and Codex</a></li><li><a href="../04-permissions-and-prompt-injection/">4. permissions and injection</a></li><li><a href="../05-evals-and-the-skill-check/">5. evals and the skill check</a></li></ul>
+    <div class="card cover"><img src="images/cover.png" alt="Cover" width="2400" height="1040"></div>
+  </header>
+  <section class="wrap big-idea" aria-label="The big idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>The model doesn&#x27;t know your data and never runs your code. When you offer it a tool, it sends back a request: a function_call with a name, arguments and a call_id. Your code runs the tool and sends the result back with the same call_id. Do that in a loop with a turn limit and you have an agent. Every later step in this lab, the SDK, MCP, approvals and evals, sits on top of this loop.</p></div></section>
+<section class="wrap chapter" id="the-lab-at-a-glance" aria-labelledby="the-lab-at-a-glance-h">
+  <div class="chapter-head"><span class="chapter-num">01</span><h2 id="the-lab-at-a-glance-h">The lab at a glance</h2></div>
+  <figure class="fig" id="map"><div class="card"><img src="images/map.png" alt="The four modules and their steps" width="2400" height="980" loading="lazy" decoding="async"></div><figcaption><p>The lab goes from a single API call to an agent that is safe and measured. This series follows the same order.</p><p>The domain is a fake order desk with three orders: A-1042 is shipped and arrives Thursday, A-0977 was delivered and refunded $42, and A-2001 carries a customer note with a planted attack. Nobody needs real data or a real backend, so you can break things safely.</p><p>Every step follows one rhythm: <strong>predict, run, explain, change one thing</strong>. Wrong predictions are the lesson. The code is in the <a href="https://github.com/mortezakiadi/OpenAI-Tools">OpenAI-Tools repo</a>.</p></figcaption></figure>
+  <figure class="fig" id="setup"><div class="card"><img src="images/setup.png" alt="What the setup check says and what to do" width="2400" height="1100" loading="lazy" decoding="async"></div><figcaption><p>Step 0 prints a pass line, or says exactly what to fix.</p><p>It checks the Python version, prints the installed <code>openai</code>, <code>openai-agents</code> and <code>mcp</code> versions, then makes one tiny call. Each failure maps to one exception class, so a learner who is stuck on step 0 has a setup problem, not a lab problem.</p><p>Keys come from the environment and are never printed. Set <code>OPENAI_MODEL</code> to a current model ID from the OpenAI models page.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="the-model-asks-your-code-runs" aria-labelledby="the-model-asks-your-code-runs-h">
+  <div class="chapter-head"><span class="chapter-num">02</span><h2 id="the-model-asks-your-code-runs-h">The model asks, your code runs</h2></div>
+  <figure class="fig" id="ask-not-run"><div class="card"><img src="images/ask-not-run.png" alt="Step 1 with no tools versus step 2 with one tool" width="2400" height="840" loading="lazy" decoding="async"></div><figcaption><p>The first two steps make one point each.</p><p>Step 1 has no tools, so the best the model can do is say it can&#x27;t see the order. If it invents a status instead, that is the hallucination point, made live. Step 2 offers one tool, and the answer doesn&#x27;t come back at all. What comes back is a request.</p></figcaption></figure>
+  <figure class="fig" id="function-call"><div class="card"><img src="images/function-call.png" alt="The function_call output item and its fields" width="2400" height="1032" loading="lazy" decoding="async"></div><figcaption><p>A function_call has a name, the arguments as a JSON string, and a call_id.</p><p>Learners often expect the model ran the tool. It never does. The arguments come as a JSON string, so your code parses it. Because the tool is defined with <code>strict: true</code>, the arguments always match the schema: every field present and nothing extra. That lets you trust their shape, not their values. The values still get checked in code.</p><div class="snippet"><span class="snippet-label">How the lab defines a strict tool</span><pre class="code"><code>def tool_spec(name, description, properties):
+    return {
+        &quot;type&quot;: &quot;function&quot;,
+        &quot;name&quot;: name,
+        &quot;description&quot;: description,
+        &quot;strict&quot;: True,
+        &quot;parameters&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: properties,
+            &quot;required&quot;: list(properties),
+            &quot;additionalProperties&quot;: False,
+        },
+    }</code></pre></div></figcaption></figure>
+</section>
+<section class="wrap chapter" id="the-agent-loop" aria-labelledby="the-agent-loop-h">
+  <div class="chapter-head"><span class="chapter-num">03</span><h2 id="the-agent-loop-h">The agent loop</h2></div>
+  <figure class="fig" id="loop"><div class="card"><img src="images/loop.png" alt="The five parts of the agent loop" width="2400" height="880" loading="lazy" decoding="async"></div><figcaption><p>Step 3 is typed live from a starter file. These are its five parts.</p><p>The <strong>limit</strong> protects your time and money; in production add a time or cost budget too. <strong>Ask and remember</strong>: the API is stateless, so the model&#x27;s own function_call has to stay in the list you send next. <strong>Stop</strong> when the output has no function_call. <strong>Run</strong> each call through an allow-list, because the model can only trigger functions you chose to expose, and it can ask for several in one turn. <strong>Report back</strong> one <code>function_call_output</code> per call, with its <code>call_id</code>.</p><div class="snippet"><span class="snippet-label">The heart of step 3</span><pre class="code"><code>for turn in range(5):
+    response = client.responses.create(model=model, input=items, tools=tools)
+    items += response.output
+    calls = [item for item in response.output if item.type == &quot;function_call&quot;]
+    if not calls:
+        print(response.output_text)
+        break
+    for call in calls:
+        function = TOOL_FUNCTIONS.get(call.name)
+        try:
+            output = function(**json.loads(call.arguments)) if function else f&quot;Unknown tool {call.name}&quot;
+        except Exception as exc:
+            output = f&quot;Tool failed: {exc}&quot;
+        items.append({&quot;type&quot;: &quot;function_call_output&quot;, &quot;call_id&quot;: call.call_id, &quot;output&quot;: output})</code></pre></div></figcaption></figure>
+  <figure class="fig" id="items"><div class="card"><img src="images/items.png" alt="One run of the loop as a sequence" width="2400" height="1508" loading="lazy" decoding="async"></div><figcaption><p>Two calls to the model for one tool question. The second carries the whole history.</p><p>The line people forget is keeping <code>response.output</code> in the list. Without it, the result you send back answers a call the API has never seen, and it rejects the request. A tool that throws doesn&#x27;t crash the loop either: the error text goes back to the model as the output, so it can recover or tell the user.</p><p>The lab wraps this loop in a reusable function that also records every tool call, so step 11 can grade what the agent did and not only what it said.</p></figcaption></figure>
+</section>
+  <section class="wrap big-idea" id="summary" aria-labelledby="summary-h"><div class="note note--green" style="--r:1deg"><span class="note-title" id="summary-h">Summary</span><ul><li>The model never runs a tool. It returns a function_call and your code runs it.</li><li>Send each result back as a function_call_output with the same call_id.</li><li>The API is stateless: keep response.output in the items you send next.</li><li>A loop needs a turn limit, an allow-list, and errors returned to the model instead of raised.</li><li>Strict schemas let you trust the shape of the arguments, not their values.</li></ul></div></section>
+  <nav class="wrap pager" aria-label="More parts">
+<div><a class="note note--blue" style="--r:-1.5deg" href="../"><span class="note-num">&larr; All parts</span><span class="note-title">Back to the series</span><span class="note-cta">See all parts</span></a></div>
+<div class="next"><a class="note note--orange" style="--r:1.5deg" href="../02-reliability-and-memory/"><span class="note-num">Part 2 &rarr;</span><span class="note-title">Reliability and memory</span><span class="note-cta">Read it</span></a></div>
+</nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. All diagrams are original. <a href="../../index.html">More of my work</a>.</p>
+</main>
+<div class="zoom" id="zoom" role="dialog" aria-label="Diagram, full size" hidden><img alt=""></div>
+<script>
+  // Click a diagram to see it full size; click again or press Escape to close.
+  (function () {
+    var z = document.getElementById("zoom"), zi = z.querySelector("img");
+    function close() { z.classList.remove("open"); z.hidden = true; }
+    document.querySelectorAll(".fig img, .cover img").forEach(function (img) {
+      img.addEventListener("click", function () { zi.src = img.src; zi.alt = img.alt; z.hidden = false; z.classList.add("open"); });
+    });
+    z.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+</script>
+</body>
+</html>
