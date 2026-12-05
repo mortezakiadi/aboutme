@@ -6,7 +6,7 @@
 <title>OpenAI tools lab | Morteza Kiadi</title>
 <meta name="description" content="An illustrated hands-on lab for OpenAI agents: the Responses API loop, tool descriptions, memory, the Agents SDK, MCP with Codex, approvals, prompt injection and evals. 5 parts, 25 original diagrams.">
 <meta property="og:title" content="OpenAI tools lab">
-<meta property="og:description" content="From one Responses API call to a safe, evaluated agent that shares its tools over MCP.">
+<meta property="og:description" content="Build a working OpenAI agent, break the weak parts on purpose, and leave with one you can test and trust.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://mortezakiadi.github.io/aboutme/openai-tools-lab/01-the-loop/images/cover.png">
 <meta name="theme-color" content="#F5F7F9">
@@ -31,8 +31,8 @@
       <p class="kicker">An illustrated hands-on lab</p>
       <h1><span>OpenAI</span><span>tools lab</span></h1>
       <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/></svg>
-      <p class="lede">From one Responses API call to a safe, evaluated agent that shares its tools over MCP.</p>
-      <p class="bio">A half-day lab on a fake order desk. You write the agent loop yourself on the Responses API, make tool choice reliable, choose a memory strategy, move to the OpenAI Agents SDK, publish the tools over MCP for the SDK and Codex, put approvals and injection defences on a tool that moves money, and measure it all with evals.</p>
+      <p class="lede">Build a working OpenAI agent, break the weak parts on purpose, and leave with one you can test and trust.</p>
+      <p class="bio">This is a half-day, hands-on lab built around a fake order desk. You begin with one Responses API call and write the loop yourself. Then you make tool choice predictable, compare memory options, move the loop to the Agents SDK, share the tools over MCP with Codex, protect refunds with real controls, and finish by measuring the agent instead of trusting a good-looking demo.</p>
       <div class="actions">
         <a class="btn btn--solid" href="01-the-loop/">Start with Part 1</a>
         <a class="btn" href="https://mortezakiadi.github.io/Agent-to-MCP/">The Claude edition</a>
@@ -83,7 +83,7 @@
         <a class="note note--yellow" style="--r:-2deg" href="01-the-loop/">
           <span class="note-num">Part 1</span>
           <span class="note-title">The loop</span>
-          <span class="note-body">Why the model can&#x27;t see your data, what a tool request looks like, and the five parts of a loop that answers.</span>
+          <span class="note-body">Start with a model that knows nothing about your orders. By the end, it can ask for a tool, use the result, and stop cleanly.</span>
           <span class="note-tags">6 diagrams, Steps 0 to 3</span>
           <span class="note-cta">Read Part 1</span>
         </a>
@@ -92,7 +92,7 @@
         <a class="note note--blue" style="--r:1.5deg" href="02-reliability-and-memory/">
           <span class="note-num">Part 2</span>
           <span class="note-title">Reliability and memory</span>
-          <span class="note-body">Two vague tools that make the model guess, the same tools described well, and three ways to remember a follow-up.</span>
+          <span class="note-body">Watch vague tools make the model guess, fix the interface without touching the functions, then compare three ways to remember a follow-up.</span>
           <span class="note-tags">4 diagrams, Steps 4 to 6</span>
           <span class="note-cta">Read Part 2</span>
         </a>
@@ -101,7 +101,7 @@
         <a class="note note--green" style="--r:-1deg" href="03-sdk-mcp-and-codex/">
           <span class="note-num">Part 3</span>
           <span class="note-title">SDK, MCP and Codex</span>
-          <span class="note-body">The same agent on the OpenAI Agents SDK, a session that resolves &quot;that one&quot;, and one MCP server serving two clients.</span>
+          <span class="note-body">Replace your hand-written loop with the Agents SDK, keep a real conversation in a session, and let both the SDK and Codex use one MCP server.</span>
           <span class="note-tags">4 diagrams, Steps 7 and 8</span>
           <span class="note-cta">Read Part 3</span>
         </a>
@@ -110,7 +110,7 @@
         <a class="note note--pink" style="--r:2deg" href="04-permissions-and-prompt-injection/">
           <span class="note-num">Part 4</span>
           <span class="note-title">Permissions and injection</span>
-          <span class="note-body">Three refunds that run, ask or get refused, and a customer note that tries to order a $500 refund.</span>
+          <span class="note-body">Follow three refund requests through least privilege, human approval, and business rules, then send a prompt injection through a customer note.</span>
           <span class="note-tags">5 diagrams, Steps 9 and 10</span>
           <span class="note-cta">Read Part 4</span>
         </a>
@@ -119,7 +119,7 @@
         <a class="note note--orange" style="--r:-1.5deg" href="05-evals-and-the-skill-check/">
           <span class="note-num">Part 5</span>
           <span class="note-title">Evals and the skill check</span>
-          <span class="note-body">An eval suite that grades tool choice and facts in code, a narrow model judge, three skill-check tasks, and how the lab tests itself.</span>
+          <span class="note-body">Turn the lab into an experiment: repeat each case, grade tool use and facts, inspect every failure, then complete a practical skill check.</span>
           <span class="note-tags">6 diagrams, Step 11</span>
           <span class="note-cta">Read Part 5</span>
         </a>
@@ -148,7 +148,7 @@
   <footer class="wrap foot" id="about">
     <div>
       <h2>About the series</h2>
-      <p>I&#x27;m Morteza Kiadi. I build agents and the infrastructure behind them, and I learn by drawing. This lab teaches the same loop as my Claude edition, Agent to MCP, on the OpenAI platform: same concepts, different SDK calls. The code, tests, skill check and facilitator guide are in the <a href="https://github.com/mortezakiadi/OpenAI-Tools">OpenAI-Tools repo</a>.</p>
+      <p>I built this lab for engineers who need to explain not only that an agent works, but why it is safe to run. The order data is fake, the failure modes are deliberate, and every step leaves something you can inspect: a tool call, an approval, a blocked attack, or an eval result. The complete runnable code, tests, skill check, and teaching notes are in the <a href="https://github.com/mortezakiadi/OpenAI-Tools">OpenAI-Tools repo</a>.</p>
     </div>
     <a class="note" href="../index.html">
       <span class="note-title">More of my work</span>
