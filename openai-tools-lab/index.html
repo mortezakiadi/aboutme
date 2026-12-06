@@ -6,7 +6,7 @@
 <title>OpenAI tools lab | Morteza Kiadi</title>
 <meta name="description" content="An illustrated hands-on lab for OpenAI agents: the Responses API loop, tool descriptions, memory, the Agents SDK, MCP with Codex, approvals, prompt injection and evals. 5 parts, 25 original diagrams.">
 <meta property="og:title" content="OpenAI tools lab">
-<meta property="og:description" content="Build a working OpenAI agent, break the weak parts on purpose, and leave with one you can test and trust.">
+<meta property="og:description" content="Build the agent once by hand. Then improve it until you can explain why it deserves to run.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://mortezakiadi.github.io/aboutme/openai-tools-lab/01-the-loop/images/cover.png">
 <meta name="theme-color" content="#F5F7F9">
@@ -31,11 +31,11 @@
       <p class="kicker">An illustrated hands-on lab</p>
       <h1><span>OpenAI</span><span>tools lab</span></h1>
       <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/></svg>
-      <p class="lede">Build a working OpenAI agent, break the weak parts on purpose, and leave with one you can test and trust.</p>
-      <p class="bio">This is a half-day, hands-on lab built around a fake order desk. You begin with one Responses API call and write the loop yourself. Then you make tool choice predictable, compare memory options, move the loop to the Agents SDK, share the tools over MCP with Codex, protect refunds with real controls, and finish by measuring the agent instead of trusting a good-looking demo.</p>
+      <p class="lede">Build the agent once by hand. Then improve it until you can explain why it deserves to run.</p>
+      <p class="bio">I use a tiny order desk because it makes every decision visible. The first version is one Responses API call. Then I add the loop, fix tool choice, compare memory options, move to the Agents SDK, publish the tools over MCP, and put real controls around refunds. The last part runs evals against the whole thing. Nothing is hidden behind a finished demo; you see each layer arrive and the problem it solves.</p>
       <div class="actions">
         <a class="btn btn--solid" href="01-the-loop/">Start with Part 1</a>
-        <a class="btn" href="https://mortezakiadi.github.io/Agent-to-MCP/">The Claude edition</a>
+        <a class="btn" href="https://github.com/mortezakiadi/OpenAI-Tools#setup-once">Run the lab</a>
         <a class="btn" href="https://github.com/mortezakiadi/OpenAI-Tools">The code on GitHub</a>
       </div>
     </div>
@@ -125,21 +125,21 @@
         </a>
       </li>
       <li>
-        <a class="note note--yellow" style="--r:1deg" href="https://mortezakiadi.github.io/Agent-to-MCP/">
-          <span class="note-num">Companion</span>
-          <span class="note-title">Agent to MCP</span>
-          <span class="note-body">The same loop with the Claude API: build an agent by hand, then publish its tools as an MCP server.</span>
-          <span class="note-tags">Python, Claude tool use, MCP</span>
-          <span class="note-cta">Read the guide</span>
+        <a class="note note--yellow" style="--r:1deg" href="https://github.com/mortezakiadi/OpenAI-Tools">
+          <span class="note-num">Source</span>
+          <span class="note-title">OpenAI-Tools repository</span>
+          <span class="note-body">Run every step, inspect the tests, and use the fake API for offline checks.</span>
+          <span class="note-tags">Python, Responses API, Agents SDK, MCP</span>
+          <span class="note-cta">Open the repository</span>
         </a>
       </li>
       <li>
-        <a class="note note--blue" style="--r:-2deg" href="../agent-troubleshooting-lab/">
-          <span class="note-num">Related series</span>
-          <span class="note-title">Agent troubleshooting lab</span>
-          <span class="note-body">22 planted faults in an agent you write yourself on the Claude API and the Python SDK.</span>
-          <span class="note-tags">Guide series, 22 faults</span>
-          <span class="note-cta">Visit the series</span>
+        <a class="note note--blue" style="--r:-2deg" href="https://github.com/mortezakiadi/OpenAI-Tools/blob/main/docs/SKILL_CHECK.md">
+          <span class="note-num">Skill check</span>
+          <span class="note-title">Build the next tool</span>
+          <span class="note-body">Add cancellation, measure it with new eval cases, and defend an automatic-refund design.</span>
+          <span class="note-tags">Three practical tasks</span>
+          <span class="note-cta">Open the skill check</span>
         </a>
       </li>
     </ul>
@@ -148,7 +148,7 @@
   <footer class="wrap foot" id="about">
     <div>
       <h2>About the series</h2>
-      <p>I built this lab for engineers who need to explain not only that an agent works, but why it is safe to run. The order data is fake, the failure modes are deliberate, and every step leaves something you can inspect: a tool call, an approval, a blocked attack, or an eval result. The complete runnable code, tests, skill check, and teaching notes are in the <a href="https://github.com/mortezakiadi/OpenAI-Tools">OpenAI-Tools repo</a>.</p>
+      <p>I wanted a lab where every claim could be checked in the code or in a run. The order data is fake, but the engineering decisions are the ones that matter in real systems: tool boundaries, memory, permissions, untrusted output, and evaluation. The <a href="https://github.com/mortezakiadi/OpenAI-Tools">OpenAI-Tools repo</a> contains the runnable scripts, tests, skill check, and teaching notes.</p>
     </div>
     <a class="note" href="../index.html">
       <span class="note-title">More of my work</span>
