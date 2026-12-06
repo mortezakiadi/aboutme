@@ -6,7 +6,7 @@
 <title>Agent troubleshooting lab | Morteza Kiadi</title>
 <meta name="description" content="An illustrated troubleshooting lab for Claude agents: 22 planted faults on the Claude API and Python SDK, each with the error, the layer, the doc rule, the fix and the proof. 6 parts, 32 original diagrams.">
 <meta property="og:title" content="Agent troubleshooting lab">
-<meta property="og:description" content="Debug a broken Claude agent from A to Z, one planted fault at a time.">
+<meta property="og:description" content="I debug Claude agents by locating the failing layer before I touch the code.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://mortezakiadi.github.io/aboutme/agent-troubleshooting-lab/01-the-method-and-the-map/images/cover.png">
 <meta name="theme-color" content="#F5F7F9">
@@ -31,8 +31,8 @@
       <p class="kicker">An illustrated troubleshooting series</p>
       <h1><span>Agent</span><span>troubleshooting lab</span></h1>
       <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/></svg>
-      <p class="lede">Debug a broken Claude agent from A to Z, one planted fault at a time.</p>
-      <p class="bio">22 single-fault exercises on the Claude API and the anthropic Python SDK, from a missing package to the breaking changes in SDK 2.x and the 5.5 models, then a final challenge with 11 faults at once. For every fault there is the error, the layer it lives on, the doc rule the code breaks, the fix and how to prove it.</p>
+      <p class="lede">I debug Claude agents by locating the failing layer before I touch the code.</p>
+      <p class="bio">I built one small shop assistant, then broke it 22 different ways. Each exercise gives me one symptom and one rule to recover. I start with missing packages and rejected requests, move through response blocks and tool loops, and finish with SDK upgrades and a bot carrying eleven faults at once. The aim is not to memorize errors. It is to learn where to look first.</p>
       <div class="actions">
         <a class="btn btn--solid" href="01-the-method-and-the-map/">Start with Part 1</a>
         <a class="btn" href="../claude-agent-sdk-troubleshooting/">The Agent SDK lab</a>
@@ -82,7 +82,7 @@
         <a class="note note--yellow" style="--r:-2deg" href="01-the-method-and-the-map/">
           <span class="note-num">Part 1</span>
           <span class="note-title">The method and the map</span>
-          <span class="note-body">The six layers a request passes through, what each kind of error tells you, and the method used on every exercise.</span>
+          <span class="note-body">I draw the six places a request can fail, then use the same debugging routine on every exercise.</span>
           <span class="note-tags">5 diagrams</span>
           <span class="note-cta">Read Part 1</span>
         </a>
@@ -91,7 +91,7 @@
         <a class="note note--blue" style="--r:1.5deg" href="02-your-machine-and-the-request/">
           <span class="note-num">Part 2</span>
           <span class="note-title">Your machine and the request</span>
-          <span class="note-body">Missing packages, a key in the wrong place, required and removed parameters, retired models, prefill and forced tools.</span>
+          <span class="note-body">I work from a missing package to a rejected request, using the error to tell local failures from API failures.</span>
           <span class="note-tags">8 diagrams, Ex 01 to 08</span>
           <span class="note-cta">Read Part 2</span>
         </a>
@@ -100,7 +100,7 @@
         <a class="note note--green" style="--r:-1deg" href="03-the-response-and-the-loop/">
           <span class="note-num">Part 3</span>
           <span class="note-title">The response and the loop</span>
-          <span class="note-body">Thinking blocks that come first, cut-off replies, a missing history, half-answered parallel calls and blocks in the wrong order.</span>
+          <span class="note-body">Thinking can come first, replies can be cut off, and one turn can contain several tool calls. The loop has to handle all of them.</span>
           <span class="note-tags">5 diagrams, Ex 09 to 13</span>
           <span class="note-cta">Read Part 3</span>
         </a>
@@ -109,7 +109,7 @@
         <a class="note note--pink" style="--r:2deg" href="04-tools-and-resilience/">
           <span class="note-num">Part 4</span>
           <span class="note-title">Tools and resilience</span>
-          <span class="note-body">Tool names the API rejects, a tool error that kills the agent, vague descriptions that pick the wrong tool, and retries.</span>
+          <span class="note-body">I fix invalid names, turn exceptions into useful tool results, sharpen vague descriptions, and separate retryable failures from bugs.</span>
           <span class="note-tags">4 diagrams, Ex 14 to 17</span>
           <span class="note-cta">Read Part 4</span>
         </a>
@@ -118,7 +118,7 @@
         <a class="note note--orange" style="--r:-1.5deg" href="05-the-latest-releases/">
           <span class="note-num">Part 5</span>
           <span class="note-title">The latest releases</span>
-          <span class="note-body">What broke between July and November 2026: MessageParam, Bearer keys, one credential, prefix-bound thinking and an old pinned SDK.</span>
+          <span class="note-body">I trace the changes in SDK 2.x, the newer API version, authentication headers, credential handling, thinking blocks, and old pins.</span>
           <span class="note-tags">7 diagrams, Ex 18 to 22</span>
           <span class="note-cta">Read Part 5</span>
         </a>
@@ -127,7 +127,7 @@
         <a class="note note--yellow" style="--r:1deg" href="06-the-final-challenge/">
           <span class="note-num">Part 6</span>
           <span class="note-title">The final challenge</span>
-          <span class="note-body">OrderBot v0.3 has eleven faults across every layer. Three of them never show on the happy path.</span>
+          <span class="note-body">I repair one teammate&#x27;s bot in place, then use scripted responses to expose the faults a happy-path demo never reaches.</span>
           <span class="note-tags">3 diagrams</span>
           <span class="note-cta">Read Part 6</span>
         </a>
@@ -156,7 +156,7 @@
   <footer class="wrap foot" id="about">
     <div>
       <h2>About the series</h2>
-      <p>I&#x27;m Morteza Kiadi. I build agents and the infrastructure behind them, and I learn by drawing. I wrote this lab to practise debugging a Claude agent the way you would in production or in an interview: from the error, through the layer and the docs, to the smallest fix.</p>
+      <p>I learn debugging faster when I can isolate one failure and follow it all the way from symptom to proof. This lab turns that process into a repeatable routine: read the error, place it on the map, inspect the hidden state, find the broken rule, make the smallest change, and rerun the case that failed.</p>
     </div>
     <a class="note" href="../index.html">
       <span class="note-title">More of my work</span>

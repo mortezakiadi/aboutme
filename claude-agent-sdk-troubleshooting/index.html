@@ -6,7 +6,7 @@
 <title>Claude Agent SDK troubleshooting | Morteza Kiadi</title>
 <meta name="description" content="An illustrated troubleshooting lab for apps built on the Claude Agent SDK: 10 planted faults in async code, the message stream, options, custom tools, hooks and sessions. 5 parts, 19 original diagrams.">
 <meta property="og:title" content="Claude Agent SDK troubleshooting">
-<meta property="og:description" content="When the agent loop is built in, the bugs move. Here is where they go.">
+<meta property="og:description" content="I debug the Agent SDK by reading the trace as a record of what actually ran.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://mortezakiadi.github.io/aboutme/claude-agent-sdk-troubleshooting/01-the-method-and-the-map/images/cover.png">
 <meta name="theme-color" content="#F5F7F9">
@@ -31,8 +31,8 @@
       <p class="kicker">An illustrated troubleshooting series</p>
       <h1><span>Claude Agent SDK</span><span>troubleshooting</span></h1>
       <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/></svg>
-      <p class="lede">When the agent loop is built in, the bugs move. Here is where they go.</p>
-      <p class="bio">Ten planted faults in a stock-price agent built on the Claude Agent SDK, from async code and the message stream to custom tools, options, hooks and sessions, then a final challenge with seven faults at once. Each one has the symptom, the layer, the rule in the docs, the fix and how to prove it.</p>
+      <p class="lede">I debug the Agent SDK by reading the trace as a record of what actually ran.</p>
+      <p class="bio">I rebuilt the same stock agent on the Claude Agent SDK and planted ten faults in the code that remains mine: async execution, stream handling, options, custom tools, hooks, and sessions. The final trading desk combines seven of them. I use the trace to separate what the agent said from what the runtime actually did.</p>
       <div class="actions">
         <a class="btn btn--solid" href="01-the-method-and-the-map/">Start with Part 1</a>
         <a class="btn" href="../agent-troubleshooting-lab/">The Client SDK lab</a>
@@ -82,7 +82,7 @@
         <a class="note note--yellow" style="--r:-2deg" href="01-the-method-and-the-map/">
           <span class="note-num">Part 1</span>
           <span class="note-title">The method and the map</span>
-          <span class="note-body">Why the bugs move when the loop is built in, the two processes involved, the six layers, and how to read the trace.</span>
+          <span class="note-body">I compare the two SDKs, trace the subprocess boundary, and build a six-layer map for the faults that are still mine.</span>
           <span class="note-tags">5 diagrams</span>
           <span class="note-cta">Read Part 1</span>
         </a>
@@ -91,7 +91,7 @@
         <a class="note note--blue" style="--r:1.5deg" href="02-async-code-and-the-stream/">
           <span class="note-num">Part 2</span>
           <span class="note-title">Async code and the stream</span>
-          <span class="note-body">An agent that never runs, an answer read from the wrong message, and a turn limit that crashes instead of reporting.</span>
+          <span class="note-body">I fix a coroutine that never runs, an answer read from the wrong message, and a turn limit reported as success.</span>
           <span class="note-tags">3 diagrams, Ex 01 to 03</span>
           <span class="note-cta">Read Part 2</span>
         </a>
@@ -100,7 +100,7 @@
         <a class="note note--green" style="--r:-1deg" href="03-custom-tools/">
           <span class="note-num">Part 3</span>
           <span class="note-title">Custom tools</span>
-          <span class="note-body">A permission that never matches, a tool that returns the wrong shape, and an error message that says only a ticker.</span>
+          <span class="note-body">I line up the full tool name, return MCP content blocks, and make failures useful to the model.</span>
           <span class="note-tags">3 diagrams, Ex 04 to 06</span>
           <span class="note-cta">Read Part 3</span>
         </a>
@@ -109,7 +109,7 @@
         <a class="note note--pink" style="--r:2deg" href="04-options-hooks-and-sessions/">
           <span class="note-num">Part 4</span>
           <span class="note-title">Options, hooks and sessions</span>
-          <span class="note-body">An agent that can run shell commands, an answer parsed from prose, a guardrail that never fires, and a follow-up that forgets.</span>
+          <span class="note-body">I remove tools the agent never needed, make the output structural, repair a hook matcher, and keep a follow-up in the same session.</span>
           <span class="note-tags">4 diagrams, Ex 07 to 10</span>
           <span class="note-cta">Read Part 4</span>
         </a>
@@ -118,7 +118,7 @@
         <a class="note note--orange" style="--r:-1.5deg" href="05-the-final-challenge/">
           <span class="note-num">Part 5</span>
           <span class="note-title">The final challenge</span>
-          <span class="note-body">A trading-desk chat assistant with follow-ups, close prices and a compliance rule, broken in seven places.</span>
+          <span class="note-body">I repair follow-ups, close prices, tool results, permissions, and a compliance rule while each fix exposes the next fault.</span>
           <span class="note-tags">4 diagrams</span>
           <span class="note-cta">Read Part 5</span>
         </a>
@@ -147,7 +147,7 @@
   <footer class="wrap foot" id="about">
     <div>
       <h2>About the series</h2>
-      <p>I&#x27;m Morteza Kiadi. I build agents and the infrastructure behind them, and I learn by drawing. This lab is the follow-up to my Client SDK troubleshooting lab: the same agent and the same method, on an SDK that runs the loop for you.</p>
+      <p>The Agent SDK saves me from writing the loop, but it also puts important behavior behind a subprocess and a message stream. I wrote this lab to make that behavior visible. Each exercise begins with the trace, isolates one broken contract, and ends with a check that proves the runtime now did what I intended.</p>
     </div>
     <a class="note" href="../index.html">
       <span class="note-title">More of my work</span>
