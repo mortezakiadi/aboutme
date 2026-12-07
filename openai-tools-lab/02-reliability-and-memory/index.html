@@ -35,27 +35,27 @@
 <section class="wrap chapter" id="break-it-then-fix-it" aria-labelledby="break-it-then-fix-it-h">
   <div class="chapter-head"><span class="chapter-num">01</span><h2 id="break-it-then-fix-it-h">Break it, then fix it</h2></div>
   <figure class="fig" id="vague-vs-clear"><div class="card"><img src="images/vague-vs-clear.png" alt="The vague tools from step 4 and the clear tools from step 5" width="2400" height="980" loading="lazy" decoding="async"></div><figcaption><p>First I make the tools intentionally bad. Then I fix only the words the model sees.</p><p>Both vague tools call perfectly good functions. Their names and descriptions are the problem. Run them a few times and the agent may look correct once, then swap shipping and refund data on the next run. The clear version keeps the same functions and gives the model an honest choice.</p><div class="snippet"><span class="snippet-label">Steps 4 and 5 · same functions, a better interface</span><pre class="code"><code>VAGUE_TOOLS = [
-    tool_spec(&quot;lookup&quot;, &quot;Gets order info.&quot;, schema),
-    tool_spec(&quot;check&quot;, &quot;Gets order info.&quot;, schema),
+<span class="code-focus tone-red">    tool_spec(&quot;lookup&quot;, &quot;Gets order info.&quot;, schema),</span>
+<span class="code-focus tone-red">    tool_spec(&quot;check&quot;, &quot;Gets order info.&quot;, schema),</span>
 ]
 
-SHIPPING_TOOL = tool_spec(
-    &quot;orders_get_shipping_status&quot;,
-    &quot;Use for shipping. Do not use for refunds.&quot;,
+<span class="code-focus tone-green">SHIPPING_TOOL = tool_spec(</span>
+<span class="code-focus tone-green">    &quot;orders_get_shipping_status&quot;,</span>
+<span class="code-focus tone-green">    &quot;Use for shipping. Do not use for refunds.&quot;,</span>
     schema,
-)</code></pre></div><p><strong>Open the complete code:</strong> <a href="https://github.com/mortezakiadi/OpenAI-Tools/blob/main/lab/tool_specs.py">Vague and clear tool definitions</a></p></figcaption></figure>
+)</code></pre></div><div class="code-explain tone-red"><p>The red tools are vague and nearly identical, so the model has to guess.</p></div><div class="code-explain tone-green"><p>The green tool names one job and clearly says where its boundary is.</p></div><p><strong>Open the complete code:</strong> <a href="https://github.com/mortezakiadi/OpenAI-Tools/blob/main/lab/tool_specs.py">Vague and clear tool definitions</a></p></figcaption></figure>
   <figure class="fig" id="description"><div class="card"><img src="images/description.png" alt="What a good tool description says" width="2400" height="1096" loading="lazy" decoding="async"></div><figcaption><p>A tool description is part of the interface, not documentation added after the fact.</p><p>The shipping tool says what it returns, which questions it answers, and where its boundary is. That last sentence matters most when two tools sound similar. I also keep the wrapper thin: the model-facing description lives here, while order rules stay in the order system.</p><p><strong>Open the complete code:</strong> <a href="https://github.com/mortezakiadi/OpenAI-Tools/blob/main/lab/tool_specs.py">Complete tool definitions</a></p></figcaption></figure>
 </section>
 <section class="wrap chapter" id="memory-is-a-design-choice" aria-labelledby="memory-is-a-design-choice-h">
   <div class="chapter-head"><span class="chapter-num">02</span><h2 id="memory-is-a-design-choice-h">Memory is a design choice</h2></div>
-  <figure class="fig" id="memory"><div class="card"><img src="images/memory.png" alt="Three ways to handle a follow-up question" width="2400" height="920" loading="lazy" decoding="async"></div><figcaption><p>I ask the same follow-up three times and change only where the earlier turn comes from.</p><p>The fresh call has no memory. The manual version receives the history I choose to send. The chained version points to a stored response. Both remembered versions work, but they hand control and retention to different places. The SDK session in the next part is a fourth option, not a universal replacement.</p><div class="snippet"><span class="snippet-label">Step 6 · three calls, three memory choices</span><pre class="code"><code>fresh = client.responses.create(model=model, input=FOLLOW_UP)
+  <figure class="fig" id="memory"><div class="card"><img src="images/memory.png" alt="Three ways to handle a follow-up question" width="2400" height="920" loading="lazy" decoding="async"></div><figcaption><p>I ask the same follow-up three times and change only where the earlier turn comes from.</p><p>The fresh call has no memory. The manual version receives the history I choose to send. The chained version points to a stored response. Both remembered versions work, but they hand control and retention to different places. The SDK session in the next part is a fourth option, not a universal replacement.</p><div class="snippet"><span class="snippet-label">Step 6 · three calls, three memory choices</span><pre class="code"><code><span class="code-focus tone-red">fresh = client.responses.create(model=model, input=FOLLOW_UP)</span>
 
-history = [first_question, *first.output, follow_up]
-manual = client.responses.create(model=model, input=history)
+<span class="code-focus tone-blue">history = [first_question, *first.output, follow_up]</span>
+<span class="code-focus tone-blue">manual = client.responses.create(model=model, input=history)</span>
 
-chained = client.responses.create(
-    model=model, input=FOLLOW_UP, previous_response_id=first.id
-)</code></pre></div><p><strong>Open the complete code:</strong> <a href="https://github.com/mortezakiadi/OpenAI-Tools/blob/main/lab/step6_context_memory.py">Complete step 6</a></p></figcaption></figure>
+<span class="code-focus tone-green">chained = client.responses.create(</span>
+<span class="code-focus tone-green">    model=model, input=FOLLOW_UP, previous_response_id=first.id</span>
+)</code></pre></div><div class="code-explain tone-red"><p>The red call starts fresh, so the follow-up has no earlier order to refer to.</p></div><div class="code-explain tone-blue"><p>The blue lines send the earlier turn again. Your application owns and can trim that history.</p></div><div class="code-explain tone-green"><p>The green call points to a stored response, so the API carries the earlier context.</p></div><p><strong>Open the complete code:</strong> <a href="https://github.com/mortezakiadi/OpenAI-Tools/blob/main/lab/step6_context_memory.py">Complete step 6</a></p></figcaption></figure>
   <figure class="fig" id="memory-cost"><div class="card"><img src="images/memory-cost.png" alt="What each memory option costs" width="2400" height="980" loading="lazy" decoding="async"></div><figcaption><p>There is no free memory setting. Each option moves cost, control, and retention somewhere else.</p><p>Sending the history yourself gives you the most control, including the option to trim or summarize it, but the input grows with the conversation. Chaining by response ID is simpler and depends on stored responses. I print the input-token count for all three calls because the trade-off is easier to understand when it has a number beside it.</p><p><strong>Open the complete code:</strong> <a href="https://github.com/mortezakiadi/OpenAI-Tools/blob/main/lab/step6_context_memory.py">Complete step 6</a></p></figcaption></figure>
 </section>
   <section class="wrap big-idea" id="summary" aria-labelledby="summary-h"><div class="note note--green" style="--r:1deg"><span class="note-title" id="summary-h">Summary</span><ul><li>The model picks a tool from its name and description. Vague tools force it to guess.</li><li>A good description says what the tool does, when to use it and when not to.</li><li>Fix the interface first: same functions, better words.</li><li>Every call starts from nothing unless you carry the context forward.</li><li>Sending history costs tokens; previous_response_id depends on stored responses.</li></ul></div></section>

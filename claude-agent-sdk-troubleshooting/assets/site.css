@@ -292,3 +292,41 @@ a.note:hover, a.note:focus-visible {
 .fig figcaption .snippet-label { display: block; margin-bottom: .35rem; font-family: var(--hand); font-weight: 700; font-size: 1rem; color: var(--ink-soft); }
 .fig figcaption .snippet-label a { color: inherit; text-underline-offset: 3px; }
 .fig figcaption .code { font-size: .86rem; white-space: pre; }
+
+/* ---------- Important code lines, explained in the same colour ---------- */
+.tone-blue   { --tone: #59C3F0; --tone-bg: #E8F7FD; --tone-ink: #075C7A; --tone-code: #16475C; }
+.tone-green  { --tone: #63C174; --tone-bg: #ECF9EE; --tone-ink: #176226; --tone-code: #1D4B2C; }
+.tone-orange { --tone: #F0A33B; --tone-bg: #FFF5E5; --tone-ink: #7A4400; --tone-code: #59401E; }
+.tone-red    { --tone: #EC6A6A; --tone-bg: #FFF0F0; --tone-ink: #852020; --tone-code: #572929; }
+.tone-purple { --tone: #A98BEA; --tone-bg: #F4EFFF; --tone-ink: #56348F; --tone-code: #413360; }
+.code .code-focus {
+  display: block;
+  margin: .12rem -.45rem;
+  padding: .05rem .45rem .08rem .7rem;
+  color: #fff;
+  background: var(--tone-code);
+  border-left: 4px solid var(--tone);
+  border-radius: 3px;
+}
+.code-explain {
+  margin: .55rem 0 1rem;
+  padding: .8rem 1rem .85rem;
+  color: var(--tone-ink);
+  background: var(--tone-bg);
+  border-left: 5px solid var(--tone);
+  border-radius: 0 7px 7px 0;
+}
+.code-explain::before {
+  content: "Why the highlighted line matters";
+  display: block;
+  margin-bottom: .2rem;
+  font-family: var(--hand);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--tone-ink);
+}
+.code-explain p { margin: 0 !important; font-size: 1rem !important; line-height: 1.5 !important; font-weight: 500 !important; }
+@media (max-width: 640px) {
+  .code .code-focus { margin-inline: -.25rem; padding-left: .5rem; }
+  .code-explain { padding: .7rem .8rem .75rem; }
+}
