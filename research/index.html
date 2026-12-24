@@ -73,9 +73,9 @@
         </li>
         <li class="big">
           <a class="note" style="--r:-1.2deg" href="https://github.com/mortezakiadi/RL-Gym-Harbor">
-            <span class="note-title">RL Gym and Harbor on Amazon EKS</span>
-            <span class="note-body">I built the whole RL loop on Kubernetes, one layer at a time: sandboxed trials that scale from a queue, a model server on a GPU, and a GRPO trainer that sends new weights back every step. Then I measured what the model really learned.</span>
-            <span class="note-tags">Build log, 6 guides, real screenshots, results and analysis</span>
+            <span class="note-title">An on-call agent trained with RL on Amazon EKS</span>
+            <span class="note-body">I trained Qwen2.5-7B with GRPO to find the cause of an incident in a 13-service shop, where faults cascade and harmless changes look suspicious. Each try runs in its own Nitro Sandbox. In a short real run, the agent named the right service in 48% of held-out tries instead of 20%, and the exact cause in 11% instead of 5%.</span>
+            <span class="note-tags">600 generated incidents, baselines from programs and hosted models, design documents, real results</span>
             <span class="note-cta">Read the research</span>
           </a>
         </li>
