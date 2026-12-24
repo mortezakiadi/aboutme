@@ -286,6 +286,10 @@ a.d-title:hover { text-decoration: underline wavy; text-underline-offset: 4px; }
 .d-tested::before { content: "\2713  "; }
 .d-tested:hover { text-decoration: underline; }
 .d-contact { display: none; color: var(--red); }
+.d-canvas { display: block; color: #1d4ed8; text-decoration: none; font-size: .92rem; }
+.d-canvas::before { content: "\2192  "; }
+.d-canvas:hover { text-decoration: underline; }
+li[data-private] .d-canvas { display: none; }
 /* A design with a link is public on the blog: it gets a blue marker highlight and a "Read it on the blog" tag */
 .design-list li:has(> .d-body > a.d-title) {
   background: linear-gradient(100deg, rgba(166,220,247,.55), rgba(166,220,247,.25));
